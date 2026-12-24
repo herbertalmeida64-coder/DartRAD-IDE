@@ -1,0 +1,92 @@
+// Copiar os dois .in para build/i153_prova/ sem o sufixo .in numa pasta nova.
+// Na raiz, flutter test --no-pub por ficheiro, primeiro gerar_test.dart e depois comparar_test.dart.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'forms/form_oficina.dart';
+import 'forms/form_tipos.dart';
+import 'original.dart';
+import 'tipos.dart';
+
+void main() {
+  for (final largura in [400.0, 800.0]) {
+    testWidgets('a linha tipada mantém a caixa e as restrições do filho a $largura', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1440, 900);
+      addTearDown(tester.view.reset);
+      Future<(Rect, double, double, double, double)> medir(Widget pagina) async {
+        await tester.pumpWidget(MaterialApp(
+          home: Align(alignment: Alignment.topLeft, child: SizedBox(width: largura, height: 800, child: pagina)),
+        ));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final linha = find.byWidgetPredicate((w) => w is Row && w.children.length == 1 && w.children.single is SizedBox);
+        expect(linha, findsOneWidget);
+        final filho = tester.widget<Row>(linha).children.single as SizedBox;
+        expect(filho.width, largura > 600 ? 12 : 8);
+        final alvo = find.byWidget(filho);
+        expect(alvo, findsOneWidget);
+        final c = tester.renderObject<RenderBox>(alvo).constraints;
+        final area = tester.getRect(alvo);
+        expect(area.width, largura > 600 ? 12 : 8);
+        await tester.pumpWidget(const SizedBox.shrink());
+        return (area, c.minWidth, c.maxWidth, c.minHeight, c.maxHeight);
+      }
+
+      final original = await medir(const Tipos());
+      expect(await medir(TFormTipos().widget()), original);
+    });
+  }
+
+  testWidgets('ocultar o intervalo no desenhador não interrompe a linha', (tester) async {
+    final form = TFormOficina();
+    form.spacer1.visible = false;
+    await tester.pumpWidget(MaterialApp(home: form.widget()));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('B'), findsOneWidget);
+    expect(tester.getTopLeft(find.text('light')).dx, tester.getTopRight(find.text('A')).dx);
+  });
+
+  for (final altura in [300.0, 800.0]) {
+    for (final largura in [400.0, 600.0, 600.5, 1280.0]) {
+      testWidgets('caixa local $largura × $altura numa janela de 1440', (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(1440, 900);
+        addTearDown(tester.view.reset);
+        final largo = largura > 600;
+        Future<List<(Rect, double, double, double, double)>> medir(Widget pagina) async {
+          toques = 0;
+          await tester.pumpWidget(MaterialApp(
+            home: Material(child: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(width: largura, height: altura, child: pagina),
+            )),
+          ));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(find.text(largo ? 'C' : 'A'), findsNothing);
+          final textos = largo ? ['A', 'light', 'B'] : ['C'];
+          final medidas = <(Rect, double, double, double, double)>[];
+          for (final texto in textos) {
+            final alvo = find.text(texto);
+            expect(alvo, findsOneWidget);
+            final c = tester.renderObject<RenderBox>(alvo).constraints;
+            medidas.add((tester.getRect(alvo), c.minWidth, c.maxWidth, c.minHeight, c.maxHeight));
+          }
+          await tester.tap(find.text(textos.first));
+          await tester.pumpAndSettle();
+          expect(toques, largo ? 1 : 10);
+          expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox.shrink());
+          return medidas;
+        }
+
+        final original = await medir(const Oficina());
+        final form = TFormOficina();
+        if (altura == 300) form.height = altura;
+        expect(await medir(form.widget()), original);
+      });
+    }
+  }
+}

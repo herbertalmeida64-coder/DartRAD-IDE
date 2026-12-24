@@ -1,0 +1,95 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'forms/form_consulta.dart';
+import 'original.dart';
+import 'pecas.dart';
+
+void main() {
+  for (final remontar in [true, false]) {
+    testWidgets('primeiro desenho com outra origem, remontar: $remontar', (tester) async {
+      final a = Store(const Estado('Antiga'));
+      final b = Store(const Estado('Atual'));
+      addTearDown(a.eventos.close);
+      addTearDown(b.eventos.close);
+      final filho = Material(child: TFormConsulta().widget());
+      Widget app(Store<Estado> origem) => MaterialApp(
+        home: StoreProvider<Estado>(store: origem, child: filho),
+      );
+      leituras = 0;
+      toques.clear();
+      await tester.pumpWidget(app(a));
+      expect(find.text('Antiga'), findsOneWidget);
+      expect(leituras, 1);
+      if (remontar) {
+        await tester.pumpWidget(const SizedBox.shrink());
+        expect(a.eventos.hasListener, isFalse);
+      }
+      await tester.pumpWidget(app(b));
+      // Antes de qualquer pump adicional, com o mesmo filho nos dois casos.
+      expect(find.text('Antiga'), findsNothing);
+      expect(find.text('Atual'), findsOneWidget);
+      expect(leituras, 2);
+      expect(a.eventos.hasListener, isFalse);
+      expect(b.eventos.hasListener, isTrue);
+      await tester.tap(find.widgetWithText(TextButton, 'Atual'));
+      expect(toques, ['Atual']);
+      a.emitir(const Estado('Ignorada'));
+      await tester.pumpAndSettle();
+      expect(leituras, 2);
+      expect(find.text('Atual'), findsOneWidget);
+      b.emitir(const Estado('Seguinte'));
+      await tester.pumpAndSettle();
+      expect(leituras, 3);
+      expect(find.text('Seguinte'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Seguinte'));
+      expect(toques, ['Atual', 'Seguinte']);
+      await tester.pumpWidget(const SizedBox.shrink());
+      expect(b.eventos.hasListener, isFalse);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final largura in [400.0, 1280.0]) {
+    testWidgets('estado, toque e cancelamento a $largura', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(largura, 800);
+      addTearDown(tester.view.reset);
+      Future<List<Rect>> medir(Widget pagina) async {
+        final origem = Store(const Estado('Inicial'));
+        addTearDown(origem.eventos.close);
+        leituras = 0;
+        toques.clear();
+        await tester.pumpWidget(MaterialApp(
+          home: StoreProvider<Estado>(store: origem, child: Material(child: pagina)),
+        ));
+        await tester.pumpAndSettle();
+        expect(origem.eventos.hasListener, isTrue);
+        final areas = <Rect>[];
+        const titulos = ['Inicial', 'Segunda versão', 'Última'];
+        for (final (i, titulo) in titulos.indexed) {
+          if (i > 0) origem.emitir(Estado(titulo));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(leituras, i + 1);
+          expect(find.text(titulo), findsOneWidget);
+          final botao = find.byType(TextButton);
+          areas.add(tester.getRect(botao));
+          await tester.tap(botao);
+          await tester.pumpAndSettle();
+          expect(toques, titulos.take(i + 1).toList());
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpAndSettle();
+        expect(origem.eventos.hasListener, isFalse);
+        origem.emitir(const Estado('Fechado'));
+        await tester.pump();
+        expect(leituras, 3);
+        expect(tester.takeException(), isNull);
+        return areas;
+      }
+
+      final antes = await medir(const Consulta());
+      expect(await medir(TFormConsulta().widget()), antes);
+    });
+  }
+}

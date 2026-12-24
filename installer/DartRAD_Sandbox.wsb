@@ -1,0 +1,28 @@
+<!--
+  Windows Sandbox para verificar o setup do DartRAD Studio (ver LISTA_VERIFICACAO.md).
+
+  Antes de abrir: em <HostFolder> põe a pasta onde está o DartRAD_Studio_<versão>_setup.exe.
+  O caminho tem de ser completo e a pasta tem de existir, senão o Sandbox não arranca.
+
+  A pasta aparece no ambiente de trabalho do Sandbox como "setup", só para leitura: nada do que se
+  fizer lá dentro chega ao teu computador. Fechar a janela do Sandbox apaga tudo.
+
+  Memória: 8 GB, o mínimo que o setup pede (com menos, o setup avisa logo ao abrir).
+  Rede ligada: o setup descarrega o Flutter, o Git e as ferramentas C++.
+-->
+<Configuration>
+  <MemoryInMB>8192</MemoryInMB>
+  <Networking>Enable</Networking>
+  <vGPU>Enable</vGPU>
+  <ClipboardRedirection>Enable</ClipboardRedirection>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\Projetos\DartRAD Studio\worktrees\setup\installer\Output</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\setup</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>explorer.exe C:\Users\WDAGUtilityAccount\Desktop\setup</Command>
+  </LogonCommand>
+</Configuration>

@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoF2", "dir": "{{pasta}}"}},
+    {"writeFile": {"path": "lib/conta.dart", "text": "int soma() {\n  final total = 1;\n  return total + 1;\n}\n"}},
+    {"writeFile": {"path": "lib/cliente.dart", "text": "class Cliente {}\n"}},
+    {"writeFile": {"path": "lib/usa.dart", "text": "final c = Cliente();\n"}},
+    {"openFile": "lib/conta.dart"},
+    {"wait": 20000},
+    {"cursor": "total"},
+    {"rename": {"to": "valor"}},
+    {"save": true},
+    {"expectFile": {"path": "lib/conta.dart", "contains": "return valor + 1;"}},
+    {"expectEditor": "return valor + 1;"},
+    {"screenshot": "f2-feito.png"},
+    {"openFile": "lib/usa.dart"},
+    {"wait": 5000},
+    {"cursor": "Cliente"},
+    {"quickFix": {"title": "Import library"}},
+    {"save": true},
+    {"expectFile": {"path": "lib/usa.dart", "contains": "import"}},
+    {"expectEditor": "import"},
+    {"screenshot": "ctrl-ponto-feito.png"},
+    {"close": true}
+  ]
+}

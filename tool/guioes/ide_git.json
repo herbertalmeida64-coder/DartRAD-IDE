@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoGit", "dir": "{{pasta}}"}},
+    {"save": true},
+    {"expectTrusted": true},
+    {"gitInit": true},
+    {"expectGit": {"commits": 0}},
+    {"gitCommit": {"message": "primeiro", "paths": ["lib/main.dart"]}},
+    {"expectGit": {"commits": 1}},
+    {"writeFile": {"path": "lib/extra.dart", "text": "int extra = 1;\n"}},
+    {"gitCommit": {"message": "o extra", "paths": ["lib/extra.dart"]}},
+    {"gitRename": {"from": "lib/extra.dart", "to": "nome.dart"}},
+    {"gitCommit": {"message": "mudou o nome", "paths": ["lib/extra.dart", "lib/nome.dart"]}},
+    {"expectGit": {"commits": 3}},
+    {"menu": "git:historico"},
+    {"expectVisible": "git-history"},
+    {"wait": 500},
+    {"screenshot": "git-historico.png"},
+    {"menu": "git:commit"},
+    {"expectVisible": "git-commit"},
+    {"wait": 500},
+    {"screenshot": "git-commit.png"},
+    {"close": true}
+  ]
+}

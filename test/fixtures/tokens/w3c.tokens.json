@@ -1,0 +1,65 @@
+{
+  "color": {
+    "$type": "color",
+    "palette": {
+      "purple": {
+        "100": { "$value": "#F1E4F5" },
+        "600": { "$value": "#6C217E" },
+        "900": { "$value": "#3A0F45" }
+      },
+      "gold": {
+        "500": { "$value": "#C4A501" }
+      },
+      "teal": {
+        "500": {
+          "$value": { "colorSpace": "srgb", "components": [0, 0.537, 0.482], "alpha": 1, "hex": "#00897B" }
+        }
+      },
+      "red": {
+        "600": { "$value": "rgb(198, 40, 40)" }
+      },
+      "white": { "$value": "#fff" },
+      "ink": { "$value": "#1C1B1FCC" }
+    },
+    "brand": {
+      "primary": {
+        "$value": "{color.palette.purple.600}",
+        "$description": "Cor da marca: botões, realces.",
+        "$extensions": { "mode": { "dark": "{color.palette.purple.100}" } }
+      },
+      "on-primary": { "$value": "{color.palette.white}" },
+      "secondary": { "$value": "{color.palette.gold.500}" },
+      "accent": { "$value": "{color.palette.teal.500}" }
+    },
+    "feedback": {
+      "danger": { "$value": "{color.palette.red.600}" },
+      "success": { "$value": "#2E7D32" }
+    },
+    "background": {
+      "primary": {
+        "$value": "{color.palette.white}",
+        "$extensions": { "mode": { "dark": "#121212" } }
+      }
+    },
+    "text": {
+      "primary": { "$value": "{color.palette.ink}" }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "body": { "$value": ["Geist", "Helvetica Neue", "sans-serif"] },
+      "mono": { "$value": "JetBrains Mono" }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "md": { "$value": { "value": 8, "unit": "px" } }
+  },
+  "typography": {
+    "heading": {
+      "$type": "typography",
+      "$value": { "fontFamily": "{font.family.body}", "fontSize": "28px", "fontWeight": 700 }
+    }
+  }
+}

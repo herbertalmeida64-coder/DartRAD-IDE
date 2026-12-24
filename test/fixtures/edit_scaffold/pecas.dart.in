@@ -1,0 +1,46 @@
+// Componentes sintéticos da prova. Não dependem do projeto medido.
+import 'package:flutter/material.dart';
+
+int gravacoes = 0;
+
+class EditScaffold extends StatelessWidget {
+  const EditScaffold({super.key, required this.body, required this.onSavePressed, this.appBarBottom});
+  final Widget? appBarBottom;
+  final Widget body;
+  final VoidCallback onSavePressed;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    child: Column(children: [
+      if (appBarBottom != null) appBarBottom!,
+      TextButton(onPressed: onSavePressed, child: const Text('Guardar')),
+      Expanded(child: body),
+    ]),
+  );
+}
+
+class AppTabForm extends StatelessWidget {
+  const AppTabForm({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => children.single;
+}
+
+class ScrollableListView extends StatelessWidget {
+  const ScrollableListView({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(12), children: children);
+}
+
+class FormCard extends StatelessWidget {
+  const FormCard({super.key, required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: Column(mainAxisSize: MainAxisSize.min, children: children),
+  );
+}

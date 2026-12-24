@@ -1,0 +1,5 @@
+# Projetos do modo rápido do portão (tool/portao.dart --rapido).
+# Um caminho por linha; # = comentário. Caminhos relativos contam a partir desta pasta.
+# Os nomes têm de ser os mesmos de projetos.txt: a linha de base é uma só.
+
+padroes

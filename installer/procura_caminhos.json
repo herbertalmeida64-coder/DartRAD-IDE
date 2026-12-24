@@ -1,0 +1,24 @@
+{
+  "_leia": "Lista de chaves do compilar_pasta_neutra.ps1 (passo 4): textos procurados, em ASCII e UTF-16, sem distinguir maiúsculas, no app.so, nos exe e nas DLL de cada candidata. {repo} é a pasta do repositório, {perfil} o perfil do utilizador e {conta} o nome da conta. Os 'graves' fazem falhar; os 'avisos' só se escrevem.",
+  "graves": [
+    "C:\\Projetos",
+    "C:/Projetos",
+    "Projetos%20",
+    "\\Projetos\\",
+    "/Projetos/",
+    "worktrees\\",
+    "worktrees/",
+    "{repo}",
+    "-----BEGIN PRIVATE KEY",
+    "-----BEGIN OPENSSH PRIVATE KEY",
+    "-----BEGIN RSA PRIVATE KEY",
+    "-----BEGIN EC PRIVATE KEY"
+  ],
+  "avisos": [
+    "Pub\\Cache",
+    "Pub/Cache",
+    "{perfil}",
+    "\\Users\\{conta}\\",
+    "/Users/{conta}/"
+  ]
+}

@@ -1,0 +1,2998 @@
+[
+{
+"chave": "LayoutBuilder",
+"ganhoProvavel": 3.8
+},
+{
+"chave": "EditScaffold",
+"ganhoProvavel": 1.7
+},
+{
+"chave": "ListScaffold",
+"ganhoProvavel": 0.5
+},
+{
+"chave": "FutureBuilder",
+"ganhoProvavel": 1.2
+},
+{
+"chave": "StoreConnector",
+"ganhoProvavel": 0.8
+},
+{
+"chave": "Stack",
+"ganhoProvavel": 1.1
+},
+{
+"chave": "Builder",
+"ganhoProvavel": 1.0
+},
+{
+"chave": "PopScope",
+"ganhoProvavel": 0.9
+},
+{
+"chave": "ValueListenableBuilder",
+"ganhoProvavel": 0.8
+},
+{
+"chave": "Obx",
+"ganhoProvavel": 1.0
+},
+{
+"chave": "AvesScaffold",
+"ganhoProvavel": 0.8
+},
+{
+"chave": "ThunderListOption",
+"ganhoProvavel": 0.7
+},
+{
+"chave": "BlocConsumer",
+"ganhoProvavel": 0.8
+},
+{
+"chave": "AppDropdownButton",
+"ganhoProvavel": 0.7
+},
+{
+"chave": "AvesDialog",
+"ganhoProvavel": 0.7
+},
+{
+"chave": "DecoratedFormField",
+"ganhoProvavel": 0.8
+},
+{
+"chave": "BlocListener",
+"ganhoProvavel": 0.3
+},
+{
+"chave": "Column",
+"ganhoProvavel": 0.6
+},
+{
+"chave": "StreamBuilder",
+"ganhoProvavel": 0.4
+},
+{
+"chave": "AnimatedContainer",
+"ganhoProvavel": 0.4
+},
+{
+"chave": "StoreProvider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AlertDialog",
+"ganhoProvavel": 0.6
+},
+{
+"chave": "PopupMenuButton",
+"ganhoProvavel": 0.4
+},
+{
+"chave": "AppBar",
+"ganhoProvavel": 0.4
+},
+{
+"chave": "Selector",
+"ganhoProvavel": 0.3
+},
+{
+"chave": "MultiBlocProvider",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "Consumer",
+"ganhoProvavel": 0.3
+},
+{
+"chave": "BlocBuilder",
+"ganhoProvavel": 0.3
+},
+{
+"chave": "FormCard",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "Text.rich",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "RichText",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AnimatedBuilder",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "MediaQueryDataProvider",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "BlocSelector",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "NotificationListener",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ThunderToggleOption",
+"ganhoProvavel": 0.4
+},
+{
+"chave": "MultiProvider",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "BlocProvider",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "StoreBuilder",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "ScrollableListViewBuilder",
+"ganhoProvavel": 0.3
+},
+{
+"chave": "ViewScaffold",
+"ganhoProvavel": 0.3
+},
+{
+"chave": "SliverSafeArea",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "SizedBox",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "ThunderSettingsTile",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "VisibilityDetector",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "ListView.builder",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "MultiBlocListener",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "UserSettingsPageScaffold",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AspectRatio",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ExpandableNotifier",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "Navigator",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "SingleChildScrollView",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ReorderableListView.builder",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "ThunderSidebarStat",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AnimatedCrossFade",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "DataTable",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "BottomAppBar",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AppButton",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "DropdownButton",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "SliverPersistentHeader",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ListenableProvider.value",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TweenAnimationBuilder",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "shrink",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "AdaptiveAlertDialog",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "SliverList",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "MultiRepositoryProvider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EntityDropdown",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "<chamada a método local _x()>",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "SelectableText.rich",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TabBar",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "Gap",
+"ganhoProvavel": 0.2
+},
+{
+"chave": "CustomField",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "BoolDropdownButton",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ListDivider",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ScopedModelDescendant",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "EntitiesListTile",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "<filhos: if com for/spread>",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "DatePicker",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AppTabBar",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "SetSwitchItem",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "FullscreenKeyboardListener",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderIconLabel",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "GetMaterialApp",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Html",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MagnifierGestureDetectorScope",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ResponsiveLayoutBuilder",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "MouseRegion",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "DropDownMultiSelect",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "MaterialApp",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<switch expression>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Listener",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "Align",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "IoFlipScaffold",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "BackdropFilter",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "Provider",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "OpenContainer",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "FractionalTranslation",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "FittedBox",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "CustomPaint",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderScalableText",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ReorderableListView",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AvesColorsProvider",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "<expressão binária (?? …)>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Container",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "<filhos: ...x.map(...)>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Expandable",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ListView.separated",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "NullableValueListenableBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DragTarget",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EntityHeader",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ThunderBottomNavigationBar",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AvesPopScope",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "CachedNetworkImage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RoundedButton.text",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TaxRateDropdown",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "SliverStickyHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CenteredBox",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LoadingIndicator",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "InfoRowGroup",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HelpText",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "FormField",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AccountSettingsListener",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "SelectionProvider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderBottomSheetAction",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ApplyTextOptions",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AnimationConfiguration.toStaggeredList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DocumentGrid",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PaginatedDataTable",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderExpandableOption",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Image.asset",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "SliverBackgroundColor",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FilterChip",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "OverflowView.flexible",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InputDecorator",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EntityListTile",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "CommunityFullNameWidget",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ListView",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "AppButton.smallRedWine",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "List.generate",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FocusTraversalGroup",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Badge",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DownloadButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EntityStateLabel",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "NavigationRail",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IgnorePointer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<condicional ?:>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MaterialApp.router",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SimpleButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExpandablePanel",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RadioListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FadeInImagePlaceholder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HeaderForm",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ActionButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PageView.builder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UserFullNameWidget",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FloatingNavBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MenuMask",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IconMessage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Transform.translate",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FieldGrid",
+"ganhoProvavel": 0.1
+},
+{
+"chave": "ExpansionPanelList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StartGameListener",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CTAMedium",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GridView.builder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MultiSelectList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PopoverScaffold",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ElevatedButtonTheme",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StatView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderPickerItem",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SwipePicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IconText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SelectableRegion",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoAlertDialog",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExcludeSemantics",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Slidable",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "YoutubePlayerControllerProvider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DesignPicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ProxyProvider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ScrollableListView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AvesAppBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RawAutocomplete",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderComposerBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Sweeper",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .fade()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DynamicColorBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppImage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .toggle()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareDialog",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommunityAvatar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DynamicSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StatefulBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AdaptiveSwitchListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "OpeningCard",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TypeAheadField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StatDanMu",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "NetworkImgLayer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoTextField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TabWithSidebar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<filhos: ...spread>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RoundedButton.svg",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WonderIllustrationBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderDivider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .fadeIn()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ImageFade",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DownloadedItemsTitle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderConditionalParent",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppPageView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AvesExpansionTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PinballButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SliverReorderableList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Animate",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppBorder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderSectionHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DownloadedItemsList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .scale()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SvgPicture.asset",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WheelSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FocusScope",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DropdownButtonFormField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ProjectPicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Wrap",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppButton.smallOutlineTransparent",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "YaruPopupMenuButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UserAvatar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppTextField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppButton.darkAqua",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SliverList.list",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Transform.scale",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderAvatar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BottomNavigationBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareStateListener",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RoundedButton.image",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IoFlipBottomBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ModelBinding",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SimpleFlow",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RoundedButton.icon",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShaderMask",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IoFlipLogo",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .slide()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Localizations",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PdfPreview",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UserPicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoContextMenu",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SearchAnchor.bar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TimePicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CachedNetworkAvifImage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MarkdownBody",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SlideTransition",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoSearchTextField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FinampExtendedFloatingActionButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UncontrolledProviderScope",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LiveText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InputChip",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ToggleableListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WondersTimelineBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SliverMasonryGrid.count",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RawGestureDetector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommonMarkdownBody",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AvesOutlinedButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<filhos: NullAwareElementImpl>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HowToPlayStyledText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoScrollbar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoTabScaffold",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UserAccountsDrawerHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ScrollDecorator.shadow",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PageTransitionSwitcher",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderSplitActionRow",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Chip",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WillPopScope",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderMultiPickerItem",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TrackListItem",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Camera",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PresetChips",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ArrowWidget",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThinDivider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GridFolders",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostCommunityAndAuthor",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ListenableBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UniIcon",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "YaruExpandable",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Positioned.fromRect",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WonderIllustration",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VideoProgressIndicator",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoTheme",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AutoSizeText.rich",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GestureFab",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ParticleField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientPicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GestureDetector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoSlider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppBtn",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PBadge",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ToolbarIconButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MediaView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Image",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IconTheme",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoButton.filled",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ProviderScope",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .wrapGestureDetector()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PinballDpadButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FormColorPicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Tab",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TaxRateField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ChangeHighlightText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Marquee",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DurationPicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppBtn.from",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DraggableThumbLabel",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HtmlElementView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppTooltipButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BalancedText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MetaData",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "OutlinedText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BackButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WebViewWidget",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Flex",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppTextButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InkWell",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppButton.smallDarkAqua",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VendorPicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostFlairTags",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IntlPhoneField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExtendedMarkdownBody",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .custom()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MapTheme",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BackdropFilter.grouped",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LinkInformation",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FinampIcon",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Image.network",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ContentThemeOverrideBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderStateView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InstanceAvatar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TwoPane",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TabBarView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LanguagePostCardMetaData",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Padding",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MenuRow",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Provider.value",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InkResponse",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IconTheme.merge",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostCardTitle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BlocProvider.value",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderStateActions",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderStateView.loading",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "QueueRestoreTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ColoredBox",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IconButtonWithSemantics",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ArticleContentLoaderItem",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CustomSurcharges",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DiscountField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ScalableImageWidget.fromSISource",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AvesDonut",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Positioned.fill",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BlankScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LeaderboardPlayers",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CircularProgressIndicator.adaptive",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Directionality",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppWebView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TrackpadListener",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderSwipeActionBackground",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TermsOfServiceBody",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GameCard",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ActionChip",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ProfileTrailingAction",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VtGradient",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SliverList.builder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GenericImageSizeSlider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AGestureDetector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderMetadataRow",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TileExtentControllerProvider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ProfileInstanceStatusAvatar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FadeWidget",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostPageFeedEnd",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppPageIndicator",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppBtn.basic",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VectorTileLayer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AudioToggleButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThumbnailScroller",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SyncingButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HomeLayoutButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HistoryDrawerBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CharactersCaption",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ProgressSlider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UserChip",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UserIndicator",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommunityHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "YaruTheme",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "YaruBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "QuickActionEditorPage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AlbumImage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PageView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GridView.count",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GenreChips",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MarkdownToolbar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderMediaPreviewError",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DateTimePostCardMetaData",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VerticalDivider",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FaqListView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostCard",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SystemLogViewer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AnimatedList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UserHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoUiCompatibilityBridge",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClipRect",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AnimatedPositioned",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DrawerEditorBanner",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DecoratedThumbnail",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ScaleTransition",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FeatureDiscoveryController",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareLogsButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CompactThumbnailPreview",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostCardMetadata",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HighlightTitle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PasswordFormField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostPageAppBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EntityTopFilterHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppToggleButtons",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareImagePreview",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppPinput",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GatewayConfigField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DynamicPanel",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MergeableMaterial",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WonderTitleText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AuthorPanel",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Content",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ActionPanel",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WonderDetailsTabMenu",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WonderEvents",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ArtifactCarouselScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VideoCardH",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HttpError",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PhotoGallery",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WonderEditorialScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "NoData",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BlendMask",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DashedLine",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ZanButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "WonderousLogo",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EmotePanel",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ReplyItem",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SizeTransition",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Drawer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Positioned",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InteractiveViewer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HzGradient",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PopNavigatorUnderlay",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AvesLogo",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExpandingTimeRangeSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GoogleMap",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "IndexedStack",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RawKeyboardListener",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppReference.buildLinks",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CollectibleItem",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "QrImageView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppIcon",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MobileDpad",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "JsonViewer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SpriteAnimationWidget",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AnimatedEllipsisText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AboutSectionTitle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StickersTabs",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ActionMenuButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClearStickersConfirmButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClearStickersCancelButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EntityStatusChip",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientViewScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VendorViewScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Placeholder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AnimatedPulse",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StickersDrawerLayer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PhotoboothBackground",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareErrorSubheading",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareErrorHeading",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareSuccessCaption",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareCopyableLink",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareSubheading",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExampleEditor",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareSuccessSubheading",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PurchaseOrderPdfScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CreditPdfScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "QuotePdfScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InvoicePdfScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareHeading",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShareSuccessHeading",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SearchText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AnimatedPhotoboothPhoto",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AnimatedPhotoIndicator",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StickersLayer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SettingsScreenBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CharactersLayer",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BetaPromoSidebarTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PreviewImage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Pinput",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppTooltip.custom",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LandingTakePhotoButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CardFan",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CardMaster",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InitialsForm",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppTitleBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StyledText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SuitIcon.metal",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SignInWithAppleButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SuitIcon.earth",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SuitIcon.air",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SuitIcon.water",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SuitIcon.fire",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InfoButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InheritedProvider.value",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MobileProductCard",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientEditDetails",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientEditNotes",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientEditContactsScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientEditSettings",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientEditBillingAddress",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientEditShippingAddress",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ProfileAvatar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RallyLineChart",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "HighlightFocus",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExcludeFocus",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClientViewFullwidth",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Header",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RestorationScope",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TokenMeta",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PortalLinks",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Backdrop",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ColorPicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Slideshow",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BangumiPanel",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoSlidingSegmentedControl",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SidebarScaffold",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DashboardPanels",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DashboardActivity",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DashboardSystemLogs",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoSegmentedControl",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VariablesHelp",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CupertinoActivityIndicator",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BottomButtons",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExpenseEditDetails",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExpenseEditNotes",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExpenseEditSettings",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MultichannelHandlingSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DownloadBitrateSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InvoiceEditContactsScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DownloadTranscodeCodecDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CreditEditItemsScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "QuoteEditItemsScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InvoiceEditItemsScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RecurringInvoiceEditItemsScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PurchaseOrderEditItemsScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DownloadTranscodeEnableDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InvoiceItemListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ReportCharts",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppPaginatedDataTable",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "NavDrawerSubscribe",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BitrateSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StreamingTranscodingFormatDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TranscodeSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DiscordRpcIconSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ListFilterMessage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EnabledDiscordRpc",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PlayOnReconnectionDelayEditor",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "GrowableFormField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BoardView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PlayOnStaleDelayEditor",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VendorEditDetails",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VendorEditNotes",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VendorEditContactsScreen",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VendorEditSettings",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VendorEditAddress",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VendorViewFullwidth",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ReportQueueToServerToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Follower.withAligner",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CanvasImage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PeriodicPlaybackSessionUpdateFrequencyEditor",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InnerCanvas",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ColorFiltered",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SliverAlignedGrid.count",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EnablePlayonToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PlaybackHistoryList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LocalNetworkAddressSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LocalNetworkSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AdaptiveLinearProgressIndicator",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PublicAddressSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ActiveNetworkDisplay",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SettingsDropdown",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AdaptiveToggleButtons",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AutoOfflineSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LyricsFontSizeSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LyricsAlignmentSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowLyricsScreenAlbumPreludeToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CanvasImageDialog",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SizePicker",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowLyricsTimestampsToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DynamicMaterialApp",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BrowseSortButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "_LyricsScreenContent",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LogsView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PathComponents",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SliverPadding",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VerboseLoggingSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LoginFlow",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ResponsiveNavbar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LanguageList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StartMinimizedToTrayToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MinimizeToTrayToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CloseToTrayToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PreviousTracksPersistenceModeSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderSkeletonBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderSliverAdapter",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RememberLastUsedPlaybackActionRowPageToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PreferNextUpPrependingToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PreferAddingToFavoritesOverPlaylistsToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderBottomSheetHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "KeepScreenOnWhilePluggedInSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "KeepScreenOnDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowDeleteFromServerOptionToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AutoExpandPlayerScreenSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FastScrollSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AutoSwitchItemCurationTypeToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SearchPage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AccountPage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "InboxPage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SettingsPage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ApplyFilterOnGenreChipTapSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StartInstantMixForIndividualTracksSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderStateIcon",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderStateText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ItemSwipeRightToLeftActionDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LoginInstanceHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LoginInstanceField",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LoginCredentialsFields",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LoginActionButtons",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ItemSwipeLeftToRightActionDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ConcurentDownloadsSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DownloadWorkersSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "VideoContent",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RedownloadTranscodesSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PreferQuickSyncsSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SyncOnStartupSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SyncFavoritesSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RequireWifiSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DownloadLocationList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommentContent",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommentCardButtonActions",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommentCardHeader",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderPreviewActionRow",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TileAdditionalInfoTypeTitleListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommentCard",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ReleaseDateFormatDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommunityHeaderActions",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "OneLineMarqueeTextSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowSeekControlsOnMediaNotificationToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowFavoriteButtonOnMediaNotificationToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowShuffleButtonOnMediaNotificationToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowStopButtonOnMediaNotificationToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PlaybackSpeedControlVisibilityDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TileAdditionalInfoTypeDropdownListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MaxQueueSizeListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ClearQueueOnStopToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AutoReloadQueueToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostCardActions",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AutoplayRestoredQueueToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FeedReachedEnd",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "LoadQueueOnStartupSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FeedCommentCardList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FeedPostCardList",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BufferDisableSizeConstraintsSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BufferDurationListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ModalBarrier",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FeedFAB",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TagLine",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "BufferSizeListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "loading",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FeedPostCardListItem",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AudioFadeOutDurationListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AccountPageAppBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FeedPageAppBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AudioFadeInDurationListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommunitySelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "TrackShuffleItemCountEditor",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ModlogItemContextCard",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ForceAudioOffloadingOnAndroidToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EnableDuckingOnInterruptionsToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CrossPostMetaData",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "StopForegroundSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowCoversOnAlbumScreenToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UrlPostCardMetaData",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommentCountPostCardMetaData",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DisableVibrationSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommunityChip",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostBody",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostViewAllCommentsBanner",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "DisableGestureSelector",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UseHighContrastColorsToggle",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CommentNavigatorFab",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CopyLogsButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostPageFAB",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ExportLogsButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PostPageContentSlivers",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PlayerButtons",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FeatureChips",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Material",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SettingProfile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SubtitleWithMoreInfoDialog",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FavoriteButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ActionColorSettingWidget",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "CTAHuge",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "JellyfinUserWidget",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "EmptyContent",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "PageEntryBuilder",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Focus",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "post",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SettingsSelectionListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AutoSizeText",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "UserHeaderActions",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FadeTransition",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThunderFabActionButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AvesMessageDialog.info",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ThumbnailImage",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "QueryBar",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "NavDrawerSections",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MediaTypeBadge",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "SettingsSwitchListTile",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ErrorThumbnail",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ImagePreview",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "AppLogo.light",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "OverlayCoordinateFilterChip",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "OverlayButton",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .svg()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "RotationTransition",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ColorIndicator",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "FadingLine",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ArticleComments",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "MagicLinkPromptView",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "Localizations.override",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "ShowPlaylistTracksSwitch",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .builder()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .Material()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .DataTable()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<variável/campo>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<IndexExpression>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .image()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<invocação de função>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<chamada .swap()>",
+"ganhoProvavel": 0.0
+},
+{
+"chave": "<PostfixExpression>",
+"ganhoProvavel": 0.0
+}
+]

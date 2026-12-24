@@ -1,0 +1,78 @@
+// Copiar para test/align_material_ui_test.dart na cópia isolada do projeto
+// material_ui_example gerado pelo portão. Usa o código real dos dois lados.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as ui;
+
+import '../lib/animated_icon/animated_icon.0.dart' as animacao;
+import '../lib/checkbox/checkbox.0.dart' as caixa;
+import '../lib/forms/form_animated_icon_app.dart';
+import '../lib/forms/form_checkbox_example_app.dart';
+import '../lib/forms/form_menu_app.dart';
+import '../lib/forms/form_text_field_examples_app.dart';
+import '../lib/forms/form_text_magnifier_example_app.dart';
+import '../lib/menu_anchor/checkbox_menu_button.0.dart' as menu;
+import '../lib/text_field/text_field.2.dart' as campos;
+import '../lib/text_field/text_field_magnifier.0.dart' as lupa;
+
+typedef _Medida = ({Rect area, double minWidth, double maxWidth, double minHeight, double maxHeight});
+
+Future<List<_Medida>> _medir(WidgetTester tester, Widget pagina, List<Finder> alvos, {bool tocar = false}) async {
+  await tester.pumpWidget(MaterialApp(debugShowCheckedModeBanner: false, home: pagina));
+  // O ícone repete a animação indefinidamente.
+  await tester.pump(const Duration(milliseconds: 100));
+  expect(tester.takeException(), isNull);
+  final medidas = <_Medida>[];
+  for (final alvo in alvos) {
+    expect(alvo, findsOneWidget);
+    final caixa = tester.renderObject<RenderBox>(alvo);
+    expect(caixa.size.isEmpty, isFalse);
+    // O Scaffold pode fornecer _BodyBoxConstraints e o Align, BoxConstraints.
+    // Comparamos os quatro limites geométricos sem depender da classe privada.
+    final limites = caixa.constraints;
+    medidas.add((
+      area: tester.getRect(alvo),
+      minWidth: limites.minWidth,
+      maxWidth: limites.maxWidth,
+      minHeight: limites.minHeight,
+      maxHeight: limites.maxHeight,
+    ));
+  }
+  if (tocar) {
+    final seletor = find.byType(ui.Checkbox);
+    expect(tester.widget<ui.Checkbox>(seletor).value, isFalse);
+    await tester.tap(seletor);
+    await tester.pumpAndSettle();
+    expect(tester.widget<ui.Checkbox>(seletor).value, isTrue);
+  }
+  await tester.pumpWidget(const SizedBox.shrink());
+  expect(tester.takeException(), isNull);
+  return medidas;
+}
+
+void main() {
+  for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+    void comparar(String nome, Widget Function() original, Widget Function() convertido, List<Finder> alvos,
+        {bool tocar = false}) {
+      testWidgets('$nome a $tamanho mantém posição, tamanho e restrições', (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = tamanho;
+        addTearDown(tester.view.reset);
+        final referencia = await _medir(tester, original(), alvos, tocar: tocar);
+        expect(await _medir(tester, convertido(), alvos, tocar: tocar), referencia);
+      });
+    }
+
+    comparar('Center e toque', () => const caixa.CheckboxExampleApp(), () => TFormCheckboxExampleApp().widget(),
+        [find.byType(caixa.CheckboxExample), find.byType(ui.Checkbox)], tocar: true);
+    comparar('SafeArea', () => const menu.MenuApp(), () => TFormMenuApp().widget(),
+        [find.byType(menu.MyCheckboxMenu), find.byType(ui.TextButton)]);
+    comparar('Column entre espaçadores', () => const campos.TextFieldExamplesApp(),
+        () => TFormTextFieldExamplesApp().widget(),
+        [find.byType(campos.FilledTextFieldExample), find.byType(campos.OutlinedTextFieldExample)]);
+    comparar('Padding horizontal', () => const lupa.TextMagnifierExampleApp(text: 'Amostra'),
+        () => (TFormTextMagnifierExampleApp()..text = 'Amostra').widget(), [find.byType(ui.TextField)]);
+    comparar('Scaffold interior', () => const animacao.AnimatedIconApp(), () => TFormAnimatedIconApp().widget(),
+        [find.byType(animacao.AnimatedIconExample), find.byType(ui.AnimatedIcon)]);
+  }
+}

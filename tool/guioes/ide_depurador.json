@@ -1,0 +1,15 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoDepurar", "dir": "{{pasta}}"}},
+    {"save": true},
+    {"breakpoint": {"file": "lib/main.dart", "text": "WidgetsFlutterBinding.ensureInitialized"}},
+    {"debugStart": true},
+    {"expectDebug": "paused"},
+    {"wait": 1000},
+    {"screenshot": "depurador-parado.png"},
+    {"debugStop": true},
+    {"expectDebug": "off"},
+    {"screenshot": "depurador-parado-fim.png"},
+    {"close": true}
+  ]
+}

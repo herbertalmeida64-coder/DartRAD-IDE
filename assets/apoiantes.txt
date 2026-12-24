@@ -1,0 +1,6 @@
+# Apoiantes do DartRAD IDE, mostrados no "Acerca de" (Ajuda > Sobre o DartRAD IDE).
+# Entregue pelo marketing em cada build. Linhas começadas por # são comentários; linhas vazias ignoram-se.
+# Duas secções, [fundadores] (fecha na 1.0) e [apoiantes]: um nome por linha, tal como deve aparecer.
+# Secção vazia ou ausente: o título dela não aparece. As duas vazias: a parte toda não aparece.
+[fundadores]
+[apoiantes]

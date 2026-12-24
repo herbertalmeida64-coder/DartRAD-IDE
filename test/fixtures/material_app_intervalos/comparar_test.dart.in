@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'forms/form_sombra.dart';
+import 'forms/form_temas.dart';
+import 'original.dart';
+import 'sombra.dart' show Sombra;
+
+void main() {
+  testWidgets('a chamada ao método SizedBox conserva o texto original', (tester) async {
+    for (final pagina in [const Sombra(), TFormSombra().widget()]) {
+      await tester.pumpWidget(MaterialApp(home: pagina));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Conte\u00fado'), findsOneWidget, reason: pagina.runtimeType.toString());
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
+
+  for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+    testWidgets('tema escuro, posição e toque em cada botão a $tamanho', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = tamanho;
+      addTearDown(tester.view.reset);
+      Future<List<Rect>> medir(Widget pagina, double intervalo) async {
+        toques.clear();
+        await tester.pumpWidget(MaterialApp(home: pagina));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final areas = <Rect>[];
+        for (final nome in ['Abrir', 'Fechar']) {
+          final botao = find.widgetWithText(TextButton, nome);
+          expect(botao, findsOneWidget);
+          expect(Theme.of(tester.element(botao)).brightness, Brightness.dark);
+          areas.add(tester.getRect(botao));
+          await tester.tap(botao);
+          await tester.pumpAndSettle();
+        }
+        expect(toques, ['Abrir', 'Fechar']);
+        expect(areas.last.top - areas.first.bottom, closeTo(intervalo, 0.01));
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+        return areas;
+      }
+
+      final antes = await medir(const Temas(), 10);
+      expect(await medir(TFormTemas().widget(), 10), antes);
+      final sem = TFormTemas()..spacer1.visible = false;
+      final depois = await medir(sem.widget(), 0);
+      expect(depois.first, antes.first.shift(const Offset(0, 5)));
+      expect(depois.last, antes.last.shift(const Offset(0, -5)));
+    });
+  }
+}

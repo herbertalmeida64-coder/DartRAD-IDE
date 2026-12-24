@@ -1,0 +1,52 @@
+{
+  "format": "dartrad-form/1",
+  "form": {
+    "type": "TForm",
+    "name": "FormRail",
+    "props": {
+      "Caption": "Navegação",
+      "Width": 720,
+      "Height": 480
+    },
+    "children": [
+      {
+        "type": "TNavigationRail",
+        "name": "Rail1",
+        "props": {
+          "Align": "alLeft",
+          "Width": 256,
+          "Extended": true,
+          "IndicatorColor": "clPrimaryContainer"
+        },
+        "children": [
+          {
+            "type": "TNavItem",
+            "name": "Inicio",
+            "props": {
+              "Caption": "Início",
+              "Icon": "home_outlined",
+              "SelectedIcon": "home"
+            }
+          },
+          {
+            "type": "TNavItem",
+            "name": "Agenda",
+            "props": {
+              "Caption": "Agenda",
+              "Icon": "calendar_today",
+              "Badge": "2"
+            }
+          }
+        ]
+      },
+      {
+        "type": "TLabel",
+        "name": "Titulo",
+        "props": {
+          "Caption": "Escolha um destino",
+          "Align": "alClient"
+        }
+      }
+    ]
+  }
+}

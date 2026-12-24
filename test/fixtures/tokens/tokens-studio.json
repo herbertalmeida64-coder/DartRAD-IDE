@@ -1,0 +1,55 @@
+{
+  "core": {
+    "colors": {
+      "blue": {
+        "200": { "value": "#90CAF9", "type": "color" },
+        "500": { "value": "#1565C0", "type": "color" }
+      },
+      "orange": {
+        "500": { "value": "#EF6C00", "type": "color" }
+      },
+      "red": {
+        "300": { "value": "#E57373", "type": "color" },
+        "500": { "value": "#D32F2F", "type": "color" }
+      },
+      "grey": {
+        "50": { "value": "#FAFAFA", "type": "color" },
+        "900": { "value": "#121212", "type": "color" }
+      }
+    },
+    "fontFamilies": {
+      "sans": { "value": "Inter", "type": "fontFamilies" }
+    },
+    "typography": {
+      "body": {
+        "value": { "fontFamily": "{fontFamilies.sans}", "fontWeight": "400", "fontSize": "16" },
+        "type": "typography"
+      }
+    },
+    "borderRadius": {
+      "md": { "value": "8", "type": "borderRadius" }
+    },
+    "spacing": {
+      "base": { "value": "4", "type": "spacing" }
+    }
+  },
+  "light": {
+    "primary": { "value": "{colors.blue.500}", "type": "color" },
+    "secondary": { "value": "{colors.orange.500}", "type": "color" },
+    "error": { "value": "{colors.red.500}", "type": "color" },
+    "surface": { "value": "{colors.grey.50}", "type": "color" }
+  },
+  "dark": {
+    "primary": { "value": "{colors.blue.200}", "type": "color" },
+    "secondary": { "value": "{colors.orange.500}", "type": "color" },
+    "error": { "value": "{colors.red.300}", "type": "color" },
+    "surface": { "value": "{colors.grey.900}", "type": "color" }
+  },
+  "$themes": [
+    { "id": "t-light", "name": "Light", "selectedTokenSets": { "core": "source", "light": "enabled" } },
+    { "id": "t-dark", "name": "Dark", "selectedTokenSets": { "core": "source", "dark": "enabled" } }
+  ],
+  "$metadata": {
+    "tokenSetOrder": ["core", "light", "dark"]
+  }
+}

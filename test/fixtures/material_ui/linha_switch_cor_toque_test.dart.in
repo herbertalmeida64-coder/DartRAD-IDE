@@ -1,0 +1,58 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart' as sdk;
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as origem;
+
+import '../lib/forms/form_switch_list_tile_example3.dart';
+import '../lib/switch_list_tile/switch_list_tile.snippet.0.dart' as exemplo;
+
+void main() {
+  for (final tamanho in [const sdk.Size(400, 1000), const sdk.Size(1280, 900)]) {
+    testWidgets('a tinta e o estado persistem após dois toques a $tamanho', (tester) async {
+      await tester.binding.setSurfaceSize(tamanho);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      for (final convertida in [false, true]) {
+        final key = sdk.GlobalKey();
+        await tester.pumpWidget(sdk.RepaintBoundary(
+          key: key,
+          child: sdk.MaterialApp(
+            localizationsDelegates: const [origem.DefaultMaterialLocalizations.delegate],
+            home: origem.Theme(
+              data: origem.ThemeData(),
+              child: convertida ? TFormSwitchListTileExample3().widget() : const exemplo.SwitchListTileExample(),
+            ),
+          ),
+        ));
+        await tester.pumpAndSettle();
+        final titulo = find.text('SwitchListTile with red background');
+        final linha = convertida ? find.byType(sdk.SwitchListTile) : find.byType(origem.SwitchListTile);
+        for (var toques = 0; toques <= 2; toques++) {
+          expect(tester.takeException(), isNull);
+          final valor = convertida
+              ? tester.widget<sdk.SwitchListTile>(linha).value
+              : tester.widget<origem.SwitchListTile>(linha).value;
+          expect(valor, isTrue, reason: 'Após $toques toques, convertida=$convertida');
+          final superficie = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final p = superficie.globalToLocal(sdk.Offset(tester.getTopLeft(linha).dx + 4, tester.getCenter(titulo).dy));
+          final rgba = await tester.runAsync(() async {
+            final imagem = await superficie.toImage(pixelRatio: 1);
+            try {
+              final bytes = (await imagem.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+              return bytes.getUint32(4 * (p.dy.floor() * imagem.width + p.dx.floor()));
+            } finally {
+              imagem.dispose();
+            }
+          });
+          expect(rgba, 0xf44336ff);
+          if (toques < 2) {
+            await tester.tap(titulo);
+            await tester.pumpAndSettle();
+          }
+        }
+        await tester.pumpWidget(const sdk.SizedBox());
+      }
+    });
+  }
+}

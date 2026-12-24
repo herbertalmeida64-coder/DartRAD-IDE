@@ -1,0 +1,93 @@
+import 'dart:ui' as ui;
+
+import 'package:cupertino_ui/cupertino_ui.dart' as origem;
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../lib/forms/form_list_section_base_example.dart';
+import '../lib/forms/form_list_section_inset_example.dart';
+import '../lib/list_section/list_section_base.0.dart' as base;
+import '../lib/list_section/list_section_inset.0.dart' as inset;
+import '../lib/rad/dartrad.dart' show radNavigatorKey;
+
+void main() {
+  const titulos = ['Open pull request', 'Push to master', 'View last commit'];
+  for (final (nome, original, copia) in <(String, Widget Function(), Widget Function())>[
+    ('base', () => const base.ListSectionBaseExample(), () => TFormListSectionBaseExample().widget()),
+    ('inset', () => const inset.ListSectionInsetExample(), () => TFormListSectionInsetExample().widget()),
+  ]) {
+    for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+      testWidgets('lembretes $nome a $tamanho: recuos, cores e destinos', (tester) async {
+        await tester.binding.setSurfaceSize(tamanho);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        for (final brilho in [Brightness.light, Brightness.dark]) {
+          final medidas = <List<double>>[];
+          final cores = <List<int>>[];
+          final desvios = <Offset>[];
+          for (final (pagina, primeira) in [(original, true), (copia, false)]) {
+            final chave = GlobalKey();
+            await tester.pumpWidget(RepaintBoundary(
+              key: chave,
+              child: MaterialApp(
+                navigatorKey: radNavigatorKey,
+                theme: ThemeData(brightness: brilho),
+                home: origem.CupertinoTheme(data: origem.CupertinoThemeData(brightness: brilho), child: pagina()),
+              ),
+            ));
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+            final header = find.text('My Reminders');
+            final labels = titulos.map((t) => find.text(t)).toList();
+            final pos = labels.map(tester.getTopLeft).toList();
+            medidas.add([
+              pos[0].dx - tester.getTopLeft(header).dx,
+              pos[1].dy - pos[0].dy,
+              pos[2].dy - pos[1].dy,
+            ]);
+            expect(find.text('Not available'), findsOneWidget);
+            expect(find.text('12 days ago'), findsOneWidget);
+            if (primeira) {
+              const tintas = [origem.CupertinoColors.activeGreen, origem.CupertinoColors.systemRed, origem.CupertinoColors.activeOrange];
+              for (var i = 0; i < tintas.length; i++) {
+                final caixa = find.byWidgetPredicate((w) => w is Container && w.color == tintas[i]);
+                expect(caixa, findsOneWidget);
+                desvios.add(tester.getCenter(caixa) - pos[i]);
+              }
+            }
+            final rep = chave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+            final pixels = [for (var i = 0; i < pos.length; i++) rep.globalToLocal(pos[i] + desvios[i])];
+            final amostra = await tester.runAsync(() async {
+              final img = await rep.toImage(pixelRatio: 1);
+              try {
+                final bytes = (await img.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+                return [for (final p in pixels) bytes.getUint32(4 * (p.dy.floor() * img.width + p.dx.floor()))];
+              } finally {
+                img.dispose();
+              }
+            });
+            cores.add(amostra!);
+            await tester.tap(labels[1]);
+            await tester.pumpAndSettle();
+            expect(header, findsOneWidget);
+            for (final (linha, destino) in [(2, 'Last commit'), (0, 'Open pull request')]) {
+              await tester.tap(labels[linha]);
+              await tester.pumpAndSettle();
+              expect(header, findsNothing);
+              expect(find.text(destino), findsOneWidget);
+              Navigator.of(tester.element(find.text(destino))).pop();
+              await tester.pumpAndSettle();
+              expect(header, findsOneWidget);
+            }
+            await tester.pumpWidget(const SizedBox());
+          }
+          expect(cores.first.toSet(), hasLength(3));
+          expect(cores.last, cores.first);
+          for (var i = 0; i < medidas.first.length; i++) {
+            expect(medidas.last[i], closeTo(medidas.first[i], 1));
+          }
+        }
+      });
+    }
+  }
+}

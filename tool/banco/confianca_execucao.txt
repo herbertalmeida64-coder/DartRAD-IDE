@@ -1,0 +1,13 @@
+# A lista de confiança da execução no portão. O flutter test e o build_runner correm código do projeto
+# nesta máquina: só correm nas pastas daqui (elas e o que está dentro delas). Os corpora de terceiros
+# (biblioteca\corpora) nunca, mesmo que alguém os ponha aqui: ficam "medidos sem execução" (o portão só
+# converte e analisa, sem os plugins do analisador). Até haver um sandbox.
+# Uma pasta por linha; # = comentário; as relativas contam a partir desta pasta (como no projetos.txt).
+
+# Os casos reduzidos do próprio portão e o corpus do repositório
+padroes
+..\..\test\importador_corpus
+
+# Os exemplos oficiais de flutter/packages, se os acrescentares aqui, só correm pelo tool/exemplos_oficiais.dart:
+# numa cópia em TEMP, com o lock guardado (--enforce-lockfile no exemplos_oficiais.dart; no caminho oficial do portão, o pinnedLockViolation com o lock do DartRAD), só --offline no caminho oficial (exemplos_oficiais.dart, fidelidade e portão com --execucao-oficial; o portão normal faz o seu pub get com rede, sem executar), sem build_runner e com a
+# verificação dos hook/.

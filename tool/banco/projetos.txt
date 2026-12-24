@@ -1,0 +1,7 @@
+# Projetos para o banco de importação (tool/banco_importacao.dart).
+# Um caminho por linha; # = comentário. Caminhos relativos contam a partir desta pasta
+# (assim uma cópia do repositório mede a sua fixture e não a do original). Os originais nunca são alterados
+# (tudo corre numa cópia na pasta --saida). Acrescenta aqui os teus projetos.
+
+# Padrões reais reduzidos (cartões com funções locais, molduras, slivers, Provider do ecrã, abas)
+padroes

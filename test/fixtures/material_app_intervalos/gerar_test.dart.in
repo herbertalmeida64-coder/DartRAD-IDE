@@ -1,0 +1,26 @@
+// Copiar os dois .in sem a extensão .in para build/i158_prova novo.
+// Primeiro gerar, depois comparar, sempre por ficheiro com --no-pub.
+import 'dart:io';
+import 'package:dartrad_studio/core/codegen.dart';
+import 'package:dartrad_studio/core/flutter_import.dart';
+import 'package:flutter_test/flutter_test.dart';
+import '../../test/importador_material_app_intervalos_test.dart' show fonteSombra, fonteTemas;
+
+void main() {
+  test('gera a aplicação com tema e intervalo editável', () {
+    const pasta = 'build/i158_prova';
+    final fonte = fonteTemas();
+    final s = importFlutterSource(fonte, sourceImport: '../original.dart').screens.single;
+    expect('.buildSlot('.allMatches(s.code), hasLength(1));
+    Directory('$pasta/forms').createSync();
+    Directory('$pasta/rad').createSync();
+    File('$pasta/original.dart').writeAsStringSync(fonte);
+    File('$pasta/forms/form_temas.dart').writeAsStringSync(s.code);
+    File('$pasta/forms/form_temas.g.dart').writeAsStringSync(generateFormBase(s.form));
+    final sombra = importFlutterSource(fonteSombra, sourceImport: '../sombra.dart').screens.single;
+    File('$pasta/sombra.dart').writeAsStringSync(fonteSombra);
+    File('$pasta/forms/form_sombra.dart').writeAsStringSync(sombra.code);
+    File('$pasta/forms/form_sombra.g.dart').writeAsStringSync(generateFormBase(sombra.form));
+    File('$pasta/rad/dartrad.dart').writeAsStringSync("export 'package:dartrad_studio/runtime/dartrad.dart';");
+  });
+}

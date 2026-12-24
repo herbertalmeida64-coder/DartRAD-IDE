@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../lib/forms/form_infinite_table_example.dart';
+import '../lib/forms/form_table_example.dart';
+import '../lib/table_view/infinite_table.dart' as origem_infinita;
+import '../lib/table_view/simple_table.dart' as origem_simples;
+
+void main() {
+  for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+    for (final infinita in [false, true]) {
+      final nome = infinita ? 'FormInfiniteTableExample' : 'FormTableExample';
+      testWidgets('$nome a ${tamanho.width} mantém as caixas e os toques no tema de teste', (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = tamanho;
+        addTearDown(tester.view.reset);
+        Finder texto(String valor) => find.text(valor, findRichText: true);
+
+        Future<void> tocar(String valor) async {
+          expect(texto(valor).hitTestable(), findsOneWidget, reason: valor);
+          await tester.tap(texto(valor));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        }
+
+        Future<({List<Rect> caixas, List<bool> acoesTocaveis})> medir(String lado, Widget pagina) async {
+          await tester.pumpWidget(MaterialApp(home: pagina));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          final rotulos = infinita
+              ? ['Column count is infinite', 'Make columns fixed', 'Row count is infinite', 'Make rows fixed']
+              : ['Selection', 'Multi-Cell', 'Single-Cell', 'Disabled', 'Jump to Top', 'Jump to Bottom', 'Add 10 Rows'];
+          final caixas = <Rect>[];
+          final acoesTocaveis = <bool>[];
+          final tabelaInfinitaEstreita = infinita && tamanho.width == 400;
+          for (final rotulo in rotulos) {
+            expect(texto(rotulo), findsOneWidget);
+            final caixa = tester.getRect(texto(rotulo));
+            if (!tabelaInfinitaEstreita) {
+              expect((Offset.zero & tamanho).intersect(caixa), caixa, reason: rotulo);
+            }
+            caixas.add(caixa);
+          }
+          if (infinita) {
+            for (final eixo in ['columns', 'rows']) {
+              final contador = eixo == 'columns' ? 'Column' : 'Row';
+              final acao = 'Make $eixo fixed';
+              final tocavel = texto(acao).hitTestable().evaluate().isNotEmpty;
+              acoesTocaveis.add(tocavel);
+              debugPrint('$lado $nome $tamanho (tema de teste): $acao tocável=$tocavel');
+              if (tabelaInfinitaEstreita && !tocavel) {
+                continue;
+              }
+              await tocar(acao);
+              expect(texto('$contador count is 50  '), findsOneWidget);
+              await tocar('Make $eixo infinite');
+              expect(texto('$contador count is infinite'), findsOneWidget);
+            }
+          } else {
+            final celula = texto('Tile c: 0, r: 0');
+            await tocar('Single-Cell');
+            expect(find.ancestor(of: celula, matching: find.byType(SelectionArea)), findsOneWidget);
+            await tocar('Disabled');
+            expect(find.ancestor(of: celula, matching: find.byType(SelectionArea)), findsNothing);
+            await tocar('Jump to Bottom');
+            expect(texto('Tile c: 0, r: 19').hitTestable(), findsOneWidget);
+            await tocar('Add 10 Rows');
+            await tocar('Jump to Bottom');
+            expect(texto('Tile c: 0, r: 29').hitTestable(), findsOneWidget);
+            await tocar('Jump to Top');
+            expect(celula.hitTestable(), findsOneWidget);
+          }
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pumpAndSettle();
+          return (caixas: caixas, acoesTocaveis: acoesTocaveis);
+        }
+
+        final original = await medir(
+          'original',
+          infinita ? const origem_infinita.InfiniteTableExample() : const origem_simples.TableExample(),
+        );
+        final copia = await medir(
+          'cópia',
+          infinita ? TFormInfiniteTableExample().widget() : TFormTableExample().widget(),
+        );
+        expect(copia.acoesTocaveis, original.acoesTocaveis);
+        for (var i = 0; i < original.caixas.length; i++) {
+          final esperado = original.caixas[i];
+          final obtido = copia.caixas[i];
+          expect(obtido.left, closeTo(esperado.left, 1));
+          expect(obtido.top, closeTo(esperado.top, 1));
+          expect(obtido.width, closeTo(esperado.width, 1));
+          expect(obtido.height, closeTo(esperado.height, 1));
+        }
+      });
+    }
+  }
+}

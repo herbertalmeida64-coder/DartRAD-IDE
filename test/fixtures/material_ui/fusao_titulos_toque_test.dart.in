@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart' as sdk;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as origem;
+
+import '../lib/forms/form_progress_indicator_example.dart';
+import '../lib/forms/form_progress_indicator_example4.dart';
+import '../lib/forms/form_slider_example.dart';
+import '../lib/progress_indicator/circular_progress_indicator.0.dart' as circular;
+import '../lib/progress_indicator/linear_progress_indicator.0.dart' as linear;
+import '../lib/slider/slider.0.dart' as slider;
+
+void main() {
+  for (final (nome, original, copia) in <(String, sdk.Widget Function(), sdk.Widget Function())>[
+    ('circular', () => const circular.ProgressIndicatorExample(), () => TFormProgressIndicatorExample().widget()),
+    ('linear', () => const linear.ProgressIndicatorExample(), () => TFormProgressIndicatorExample4().widget()),
+    ('slider', () => const slider.SliderExample(), () => TFormSliderExample().widget()),
+  ]) {
+    for (final tamanho in [const sdk.Size(400, 1000), const sdk.Size(1280, 900)]) {
+      testWidgets('$nome a $tamanho alterna o título e o interruptor uma vez por toque', (tester) async {
+        await tester.binding.setSurfaceSize(tamanho);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        for (final convertida in [false, true]) {
+          await tester.pumpWidget(sdk.MaterialApp(
+            localizationsDelegates: const [origem.DefaultMaterialLocalizations.delegate],
+            home: origem.Theme(data: origem.ThemeData(), child: convertida ? copia() : original()),
+          ));
+          // Os indicadores têm uma animação contínua. Avança apenas os fotogramas de cada interação.
+          for (var toques = 0; toques <= 2; toques++) {
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 300));
+            expect(tester.takeException(), isNull);
+            final marcado = toques.isEven;
+            const atual = 'Switch to latest M3 style', anterior = 'Switch to year2023 M3 style';
+            final titulo = find.text(marcado ? atual : anterior);
+            expect(titulo, findsOneWidget);
+            expect(find.text(marcado ? anterior : atual), findsNothing);
+            final linha = convertida ? find.byType(sdk.SwitchListTile) : find.byType(origem.SwitchListTile);
+            final valor = convertida
+                ? tester.widget<sdk.SwitchListTile>(linha).value
+                : tester.widget<origem.SwitchListTile>(linha).value;
+            expect(valor, marcado);
+            if (toques < 2) {
+              await tester.ensureVisible(titulo);
+              await tester.tap(titulo);
+            }
+          }
+          await tester.pumpWidget(const sdk.SizedBox());
+        }
+      });
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoIcones", "dir": "{{pasta}}"}},
+    {"expectMessage": "GuiaoIcones"},
+
+    {"menu": "paleta:Standard"},
+    {"wait": 500},
+    {"screenshot": "paleta-standard.png"},
+    {"menu": "paleta:Additional"},
+    {"wait": 500},
+    {"screenshot": "paleta-additional.png"},
+    {"menu": "paleta:Layout"},
+    {"wait": 500},
+    {"screenshot": "paleta-layout.png"},
+    {"menu": "paleta:Data"},
+    {"wait": 500},
+    {"screenshot": "paleta-data.png"},
+    {"menu": "paleta:System"},
+    {"wait": 500},
+    {"screenshot": "paleta-system.png"},
+
+    {"addComponent": {"type": "TButton", "x": 16, "y": 16}},
+    {"addComponent": {"type": "TLabel", "x": 16, "y": 64}},
+    {"addComponent": {"type": "TEdit", "x": 16, "y": 96}},
+    {"addComponent": {"type": "TCheckBox", "x": 16, "y": 136}},
+    {"addComponent": {"type": "TImage", "x": 200, "y": 16}},
+    {"addComponent": {"type": "TPanel", "x": 200, "y": 136}},
+    {"addComponent": {"type": "TListView", "x": 16, "y": 200}},
+    {"addComponent": {"type": "TTimer", "x": 400, "y": 16}},
+    {"save": true},
+    {"wait": 500},
+    {"screenshot": "estrutura-icones.png"},
+
+    {"menu": "iconeApp"},
+    {"wait": 1000},
+    {"expectVisible": "AlertDialog"},
+    {"screenshot": "icone-da-app.png"},
+    {"close": true}
+  ]
+}

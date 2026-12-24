@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {"menu": "avisoFlutterEmFalta"},
+    {"expectVisible": "missing-flutter"},
+    {"expectVisible": "missing-flutter-choose"},
+    {"expectVisible": "missing-flutter-site"},
+    {"expectMessage": "precisa do Flutter SDK"},
+    {"wait": 500},
+    {"screenshot": "flutter-em-falta.png"},
+    {"close": true}
+  ]
+}

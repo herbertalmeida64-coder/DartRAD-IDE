@@ -1,0 +1,18 @@
+import 'package:flutter/material.dart';
+
+bool permitido = true;
+int toques = 0;
+
+class ListScaffold extends StatelessWidget {
+  const ListScaffold({super.key, required this.appBarTitle, required this.body, this.floatingActionButton});
+  final Widget appBarTitle;
+  final Widget body;
+  final Widget? floatingActionButton;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: appBarTitle),
+    body: body,
+    floatingActionButton: floatingActionButton,
+  );
+}

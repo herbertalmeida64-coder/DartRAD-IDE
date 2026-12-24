@@ -1,0 +1,26 @@
+// Copiar os dois .in para build/i153_prova/ sem o sufixo .in numa pasta nova.
+// Na raiz, flutter test --no-pub por ficheiro, primeiro gerar_test.dart e depois comparar_test.dart.
+import 'dart:io';
+import 'package:dartrad_studio/core/codegen.dart';
+import 'package:dartrad_studio/core/flutter_import.dart';
+import 'package:flutter_test/flutter_test.dart';
+import '../../test/importador_layout_linha_test.dart' show fonteLinha, fonteTipos;
+
+void main() {
+  test('gera a prova de Oficina', () {
+    const pasta = 'build/i153_prova';
+    final fonte = fonteLinha('const SizedBox(width: 12), Text(Theme.of(context).brightness.name), SizedBox(width: 7.5), SizedBox(width: 8)');
+    final s = importFlutterSource(fonte, sourceImport: '../original.dart').screens.single;
+    expect(s.code, contains('.buildSlot('));
+    Directory('$pasta/forms').createSync();
+    Directory('$pasta/rad').createSync();
+    File('$pasta/original.dart').writeAsStringSync(fonte);
+    File('$pasta/forms/form_oficina.dart').writeAsStringSync(s.code);
+    File('$pasta/forms/form_oficina.g.dart').writeAsStringSync(generateFormBase(s.form));
+    final tipos = importFlutterSource(fonteTipos, sourceImport: '../tipos.dart').screens.single;
+    File('$pasta/tipos.dart').writeAsStringSync(fonteTipos);
+    File('$pasta/forms/form_tipos.dart').writeAsStringSync(tipos.code);
+    File('$pasta/forms/form_tipos.g.dart').writeAsStringSync(generateFormBase(tipos.form));
+    File('$pasta/rad/dartrad.dart').writeAsStringSync("export 'package:dartrad_studio/runtime/dartrad.dart';");
+  });
+}

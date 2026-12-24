@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart' as sdk;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as origem;
+
+import '../lib/forms/form_navigation_drawer_section.dart';
+import '../lib/forms/form_navigation_drawers.dart';
+import '../lib/src/component_screen.dart' show NavigationDrawerSection, NavigationDrawers;
+
+void main() {
+  for (final tamanho in [const sdk.Size(400, 1000), const sdk.Size(1280, 900)]) {
+    for (final naMoldura in [false, true]) {
+      final nome = naMoldura ? 'FormNavigationDrawers' : 'FormNavigationDrawerSection';
+      testWidgets('$nome abre com a altura da lista do original a $tamanho', (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = tamanho;
+        addTearDown(tester.view.reset);
+        final alturas = <double>[];
+        for (final copia in [false, true]) {
+          final chave = sdk.GlobalKey<origem.ScaffoldState>();
+          final sdk.Widget pagina;
+          if (copia) {
+            pagina = naMoldura
+                ? (TFormNavigationDrawers()..scaffoldKey = chave).widget()
+                : TFormNavigationDrawerSection().widget();
+          } else {
+            pagina = origem.Scaffold(body: naMoldura
+                ? NavigationDrawers(scaffoldKey: chave)
+                : const NavigationDrawerSection());
+          }
+          await tester.pumpWidget(sdk.MaterialApp(
+            localizationsDelegates: const [origem.DefaultMaterialLocalizations.delegate],
+            home: origem.Theme(data: origem.ThemeData(), child: pagina),
+          ));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          final gaveta = copia ? find.byType(sdk.NavigationDrawer) : find.byType(origem.NavigationDrawer);
+          expect(gaveta, findsOneWidget);
+          final lista = find.descendant(of: gaveta, matching: find.byType(sdk.Scrollable));
+          final posicao = tester.stateList<sdk.ScrollableState>(lista)
+              .map((s) => s.position).singleWhere((p) => p.axis == sdk.Axis.vertical);
+          expect(posicao.hasContentDimensions, isTrue);
+          alturas.add(posicao.viewportDimension);
+          expect(posicao.viewportDimension, greaterThanOrEqualTo(30), reason: 'altura útil de $nome');
+          await tester.pumpWidget(const sdk.SizedBox());
+        }
+        expect(alturas[1], closeTo(alturas[0], 1), reason: 'altura da lista na cópia de $nome');
+      });
+    }
+
+    testWidgets('a gaveta conserva a disposição e muda o destino entre grupos a $tamanho', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = tamanho;
+      addTearDown(tester.view.reset);
+      const nomes = ['Mail', 'Inbox', 'Outbox', 'Favorites', 'Trash', 'Labels', 'Family', 'School', 'Work'];
+      final centros = <String, sdk.Offset>{};
+      for (final convertida in [false, true]) {
+        final form = convertida ? TFormNavigationDrawerSection() : null;
+        final pagina = form?.widget() ?? const NavigationDrawerSection();
+        await tester.pumpWidget(sdk.MaterialApp(
+          localizationsDelegates: const [origem.DefaultMaterialLocalizations.delegate],
+          home: origem.Theme(data: origem.ThemeData(), child: pagina),
+        ));
+        await tester.pumpAndSettle();
+        for (final nome in nomes) {
+          final centro = tester.getCenter(find.text(nome));
+          if (convertida) {
+            expect(centro.dx, closeTo(centros[nome]!.dx, 1), reason: nome);
+            expect(centro.dy, closeTo(centros[nome]!.dy, 1), reason: nome);
+          } else {
+            centros[nome] = centro;
+          }
+        }
+        int? indice() => form?.navDrawerIndex ??
+            tester.widget<origem.NavigationDrawer>(find.byType(origem.NavigationDrawer)).selectedIndex;
+        expect(indice(), 0);
+        expect(find.byIcon(sdk.Icons.inbox), findsOneWidget);
+        await tester.tap(find.text('School'));
+        await tester.pumpAndSettle();
+        expect(indice(), 5);
+        expect(find.byIcon(sdk.Icons.inbox_outlined), findsOneWidget);
+        expect(find.byIcon(sdk.Icons.bookmark), findsOneWidget);
+        expect(tester.getCenter(find.byIcon(sdk.Icons.bookmark)).dy,
+            closeTo(tester.getCenter(find.text('School')).dy, 1));
+        await tester.tap(find.text('Outbox'));
+        await tester.pumpAndSettle();
+        expect(indice(), 1);
+        expect(find.byIcon(sdk.Icons.send), findsOneWidget);
+        expect(find.byIcon(sdk.Icons.bookmark), findsNothing);
+        await tester.pumpWidget(const sdk.SizedBox());
+      }
+    });
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "dartrad-form/1",
+  "form": {
+    "type": "TForm",
+    "name": "FormToolBar",
+    "props": {
+      "Caption": "ToolBar",
+      "Width": 480,
+      "Height": 360
+    },
+    "children": [
+      {
+        "type": "TToolBar",
+        "name": "ToolBar1",
+        "props": {
+          "Width": 460,
+          "Height": 60,
+          "Align": "alTop",
+          "Gap": 4
+        },
+        "children": [
+          {
+            "type": "TButton",
+            "name": "OpenButton",
+            "props": {
+              "Caption": "Abrir",
+              "Width": 90,
+              "Height": 36
+            }
+          },
+          {
+            "type": "TButton",
+            "name": "SaveButton",
+            "props": {
+              "Caption": "Gravar",
+              "Width": 90,
+              "Height": 36
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

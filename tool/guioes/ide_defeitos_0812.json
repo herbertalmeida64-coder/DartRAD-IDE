@@ -1,0 +1,19 @@
+{
+  "_comentario": "Os defeitos do relatório de 08/12 (verificacoes/relatorio-maquina-1-0812.md, secção 4). 1: criar projeto sem mensagem; 3: Flutter doctor sem projeto sem nada à vista; 4: manual com markdown cru (9 capítulos). O 2 (dart.exe apagado pelo antivírus) e o 5 (apoiantes vazios) têm teste: ajuda_verificacao_1_0_test e supporters_test.",
+  "steps": [
+    {"menu": "doctor"},
+    {"expectVisible": "MessagesView|AlertDialog"},
+    {"helpTables": "01-comecar"},
+    {"helpTables": "02-o-ide"},
+    {"helpTables": "04-codigo-e-eventos"},
+    {"helpTables": "08-listas-e-dados"},
+    {"helpTables": "09-tema-linguas-arranque"},
+    {"helpTables": "10-unidades-opcionais"},
+    {"helpTables": "12-executar-e-compilar"},
+    {"helpTables": "14-do-delphi-para-o-dartrad"},
+    {"helpTables": "atalhos"},
+    {"newProject": {"name": "Verificacao1", "dir": "{{pasta}}"}},
+    {"expectMessage": "Verificacao1"},
+    {"close": true}
+  ]
+}

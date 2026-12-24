@@ -1,0 +1,144 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart' as sdk;
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as origem;
+
+import '../lib/forms/form_nav_rail_example.dart';
+import '../lib/navigation_rail/navigation_rail.0.dart' as exemplo;
+
+typedef Estado = ({int? indice, String? etiquetas, bool leading, bool trailing, double? elevacao, int pontos, int contadores});
+typedef Leitura = ({Estado estado, List<double> geometria, bool nativa});
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final root = Platform.environment['FLUTTER_ROOT'];
+    final artefactos = root == null
+        ? File(Platform.resolvedExecutable).parent.parent.parent
+        : Directory('$root/bin/cache/artifacts');
+    final roboto = FontLoader('Roboto');
+    for (final peso in ['regular', 'medium', 'bold', 'italic', 'light', 'black', 'thin']) {
+      final file = File('${artefactos.path}/material_fonts/roboto-$peso.ttf');
+      roboto.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
+    }
+    await roboto.load();
+  });
+
+  for (final size in [const sdk.Size(400, 1000), const sdk.Size(1280, 900)]) {
+    testWidgets('a seleção, os distintivos, os comandos e os alinhamentos a $size', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      addTearDown(tester.view.reset);
+      final rail = find.byWidgetPredicate((w) => w is origem.NavigationRail || w is sdk.NavigationRail);
+      Finder inside(Finder finder) => find.descendant(of: rail, matching: finder);
+      Leitura read() {
+        expect(rail, findsOneWidget);
+        final w = tester.widget(rail);
+        final (index, labels) = switch (w) {
+          origem.NavigationRail() => (w.selectedIndex, w.labelType?.name),
+          sdk.NavigationRail() => (w.selectedIndex, w.labelType?.name),
+          _ => throw StateError('NavigationRail esperada'),
+        };
+        final icons = [
+          index == 0 ? origem.Icons.favorite : origem.Icons.favorite_border,
+          index == 1 ? origem.Icons.book : origem.Icons.bookmark_border,
+          index == 2 ? origem.Icons.star : origem.Icons.star_border,
+        ];
+        final rect = tester.getRect(rail);
+        final dots = inside(find.byWidgetPredicate((b) =>
+            b is origem.Badge && b.label == null || b is sdk.Badge && b.label == null));
+        final fab = inside(find.byWidgetPredicate((b) => b is origem.FloatingActionButton || b is sdk.FloatingActionButton));
+        final elevation = switch (fab.evaluate().singleOrNull?.widget) {
+          origem.FloatingActionButton(:final elevation) => elevation,
+          sdk.FloatingActionButton(:final elevation) => elevation,
+          _ => null,
+        };
+        return (
+          nativa: w is sdk.NavigationRail,
+          estado: (indice: index, etiquetas: labels,
+              leading: inside(find.byIcon(origem.Icons.add)).hitTestable().evaluate().isNotEmpty,
+              trailing: inside(find.byIcon(origem.Icons.more_horiz_rounded)).hitTestable().evaluate().isNotEmpty,
+              elevacao: elevation, pontos: dots.evaluate().length, contadores: inside(find.text('4')).evaluate().length),
+          geometria: [rect.left, rect.top, rect.right, rect.bottom,
+            for (final icon in icons) ...[
+              tester.getCenter(inside(find.byIcon(icon))).dx, tester.getCenter(inside(find.byIcon(icon))).dy,
+            ]],
+        );
+      }
+
+      Future<Map<String, Leitura?>> visit(sdk.Widget page, String name) async {
+        await tester.pumpWidget(sdk.MaterialApp(localizationsDelegates: const [origem.DefaultMaterialLocalizations.delegate],
+            home: origem.Theme(data: origem.ThemeData(), child: page)));
+        await tester.pumpAndSettle();
+        final samples = <String, Leitura?>{'início': read()};
+        Future<void> tap(String step, Finder target) async {
+          final items = target.hitTestable();
+          if (items.evaluate().isEmpty) {
+            sdk.debugPrint('$name $size $step: toque não alcançável');
+            samples[step] = null;
+            return;
+          }
+          expect(items, findsOneWidget, reason: '$name $step');
+          await tester.tap(items);
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$name $step');
+          samples[step] = read();
+        }
+
+        await tap('segundo destino', inside(find.byIcon(origem.Icons.bookmark_border)));
+        await tap('terceiro destino', inside(find.byIcon(origem.Icons.star_border)));
+        for (final label in ['None', 'Selected', 'All', 'Show Leading', 'Show Trailing']) {
+          await tap(label, find.text(label));
+        }
+        await tap('ação do FAB', inside(find.byIcon(origem.Icons.add)));
+        await tap('ação final', inside(find.byIcon(origem.Icons.more_horiz_rounded)));
+        await tap('Hide Leading', find.text('Hide Leading'));
+        await tap('Hide Trailing', find.text('Hide Trailing'));
+        await tap('grupo ao fundo', find.text('Bottom'));
+        await tap('grupo ao centro', find.text('Center').first);
+        await tap('grupo no topo', find.text('Top'));
+        await tap('eixo ao centro', find.text('Center').last);
+        for (final label in ['Start', 'End', 'Space Evenly', 'Space Between', 'Space Around', 'Default']) {
+          await tap(label, find.text(label));
+        }
+        sdk.debugPrint('$name $size: $samples');
+        await tester.pumpWidget(const sdk.SizedBox());
+        return samples;
+      }
+
+      final original = await visit(const exemplo.NavRailExample(), 'original');
+      final copy = await visit(TFormNavRailExample().widget(), 'cópia');
+      expect(original['início']!.estado, (indice: 0, etiquetas: 'all', leading: false, trailing: false, elevacao: null, pontos: 1, contadores: 1));
+      expect(original['segundo destino']?.estado.indice, 1);
+      expect(original['terceiro destino']?.estado.indice, 2);
+      if (size.width == 1280) {
+        expect(original.values, everyElement(isNotNull));
+        expect(original['Show Leading']!.estado.leading, true);
+        expect(original['Show Leading']!.estado.elevacao, 0);
+        expect(original['Show Trailing']!.estado.trailing, true);
+        expect(original['Hide Leading']!.estado.trailing, true);
+        expect(original['Hide Trailing']!.estado.trailing, false);
+        for (final mode in ['None', 'Selected', 'All']) {
+          expect(original[mode]!.estado.etiquetas, mode.toLowerCase());
+        }
+      }
+      for (final key in original.keys) {
+        final a = original[key], b = copy[key];
+        expect(b?.estado, a?.estado, reason: '$size $key');
+        if (a == null || b == null) continue;
+        for (var i = 0; i < a.geometria.length; i++) {
+          expect(b.geometria[i], closeTo(a.geometria[i], 1), reason: '$size $key posição $i');
+        }
+      }
+      for (final entry in copy.entries) {
+        final b = entry.value;
+        if (b == null) continue;
+        expect(b.nativa, !const {'Space Evenly', 'Space Between', 'Space Around'}.contains(entry.key),
+            reason: '$size ${entry.key}: componente nativo ou widget original');
+      }
+    });
+  }
+}

@@ -1,0 +1,53 @@
+﻿DartRAD IDE - requisitos mínimos
+====================================
+
+Este instalador é "leve": traz o DartRAD IDE e, se o escolher, o assistente LaLa com as
+bibliotecas. As outras ferramentas (Flutter SDK, Git, ferramentas do LaLa, ferramentas C++ do
+Visual Studio) são descarregadas durante a instalação, só as que escolher e que ainda não
+estiverem no computador. Cada descarga é verificada antes de ser instalada (pelo SHA-256; a
+da Microsoft, pela assinatura digital). Se uma descarga falhar, o instalador diz qual foi e o
+DartRAD IDE fica instalado na mesma.
+
+SISTEMA
+  Windows 10 de 64 bits, versão 1809 ou mais recente, ou Windows 11 (x64).
+  Instala só para o utilizador atual, sem administrador. Só as ferramentas C++ do Visual
+  Studio pedem administrador.
+
+PROCESSADOR
+  Mínimo: x64 com 2 núcleos.  Recomendado: 4 núcleos ou mais.
+
+MEMÓRIA (RAM)
+  Mínimo: 8 GB.  Recomendado: 16 GB.
+  Com o LaLa a correr os modelos neste computador: 16 GB e uma placa gráfica com 8 GB de
+  memória de vídeo (sem ela os modelos correm no processador, muito mais devagar).
+
+ECRÃ
+  Mínimo: 1366 x 768.  Recomendado: 1920 x 1080.
+
+APPS PARA WINDOWS COM PLUGINS
+  Compilar para Windows um projeto que usa plugins (TOpenDialog, TAudioPlayer, TAudioRecorder,
+  TMapView) pede o Modo de programador do Windows ligado: Definições ▸ Sistema ▸ Para
+  programadores ▸ Modo de programador. O setup não o liga, porque é uma definição de segurança
+  do teu Windows; liga-o tu, se precisares.
+
+INTERNET
+  Precisa de ligação para descarregar as ferramentas escolhidas, e depois para os pacotes
+  das apps (pub.dev). As descargas são temporárias e precisam de espaço livre na pasta TEMP
+  (até 4 GB com o Flutter e o Ollama).
+
+ESPAÇO EM DISCO (depois de instalado; entre parênteses, o que se descarrega)
+  DartRAD IDE ......................................... 45 MB  (vem no instalador)
+    inclui o runtime do Visual C++ da Microsoft (msvcp140, vcruntime140, vcruntime140_1,
+    14.51.36247.0, do Visual Studio 2026): não precisa do redistribuível; SHA-256 no THIRD-PARTY.txt
+  Flutter SDK 3.47.8 ................................. 3,3 GB  (1,9 GB)
+  Git portátil (MinGit) .............................. 300 MB  (50 MB)
+  Ferramentas C++ do Visual Studio (apps Windows) .... cerca de 7 GB  (cerca de 2 GB)
+  LaLa e bibliotecas DartRAD e Flutter ............... 300 MB  (vem no instalador)
+  Ferramentas do LaLa: Python 3.12, uv e Ollama ...... cerca de 5 GB  (2 GB)
+  Modelos do LaLa (descarregados depois, no
+  "Configurar o LaLa", perguntando antes) ............ 2,6 a 7,2 GB, conforme o modelo
+
+PARA CADA TIPO DE APP
+  Windows:  as ferramentas C++ do Visual Studio (componente opcional deste instalador).
+  Web:      Chrome ou Edge.
+  Android:  Android Studio com o Android SDK (não incluído: android.com/studio).

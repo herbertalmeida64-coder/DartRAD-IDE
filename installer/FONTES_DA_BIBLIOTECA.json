@@ -1,0 +1,9 @@
+{
+  "flutter": "3.47.8",
+  "fontes": [
+    { "pasta": "flutter-docs", "repo": "flutter/website", "commit": "15998bf", "data": "2026-12-02" },
+    { "pasta": "dart-docs", "repo": "dart-lang/site-www", "commit": "4df9c2e", "data": "2026-12-02" },
+    { "pasta": "exemplos", "repo": "flutter/samples", "commit": "a5bccd2", "data": "2026-11-17" },
+    { "pasta": "pacotes", "repo": "flutter/packages", "commit": "10dde5d", "data": "2026-12-03" }
+  ]
+}

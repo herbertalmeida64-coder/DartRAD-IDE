@@ -1,0 +1,30 @@
+{
+  "format": "dartrad-form/1",
+  "form": {
+    "type": "TForm",
+    "name": "FormStatusBar",
+    "props": {
+      "Caption": "StatusBar",
+      "Width": 480,
+      "Height": 360
+    },
+    "children": [
+      {
+        "type": "TStatusBar",
+        "name": "StatusBar1",
+        "props": {
+          "Align": "alBottom",
+          "Height": 32,
+          "Panels": [
+            "Pronto",
+            "Linha 3",
+            "Coluna 10"
+          ]
+        },
+        "events": {
+          "OnPanelClick": "statusBar1PanelClick"
+        }
+      }
+    ]
+  }
+}

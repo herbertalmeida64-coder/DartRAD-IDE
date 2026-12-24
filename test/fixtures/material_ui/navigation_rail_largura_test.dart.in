@@ -1,0 +1,87 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart' as sdk;
+import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as origem;
+
+import '../lib/forms/form_my_navigation_rail.dart';
+import '../lib/navigation_rail/navigation_rail.extended_animation.0.dart' as exemplo;
+
+typedef Medida = ({double direita, double centroIcone, int linhas});
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final sdkRoot = Platform.environment['FLUTTER_ROOT'];
+    final artefactos = sdkRoot == null
+        ? File(Platform.resolvedExecutable).parent.parent.parent
+        : Directory('$sdkRoot/bin/cache/artifacts');
+    final roboto = FontLoader('Roboto');
+    for (final peso in ['regular', 'medium', 'bold', 'italic', 'light', 'black', 'thin']) {
+      final fonte = File('${artefactos.path}/material_fonts/roboto-$peso.ttf');
+      roboto.addFont(Future.value(ByteData.sublistView(fonte.readAsBytesSync())));
+    }
+    await roboto.load();
+  });
+
+  for (final tamanho in [const sdk.Size(400, 1000), const sdk.Size(1280, 900)]) {
+    testWidgets('a barra conserva a largura e o texto ao abrir e fechar a ${tamanho.width}', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = tamanho;
+      addTearDown(tester.view.reset);
+      const instrucao = 'Tap on FloatingActionButton to expand';
+
+      Medida medir() {
+        expect(tester.takeException(), isNull);
+        final barra = find.byWidgetPredicate((w) => w is origem.NavigationRail || w is sdk.NavigationRail);
+        expect(barra, findsOneWidget);
+        final texto = tester.renderObject<RenderParagraph>(find.text(instrucao));
+        final caixas = texto.getBoxesForSelection(sdk.TextSelection(baseOffset: 0, extentOffset: instrucao.length));
+        return (
+          direita: tester.getRect(barra).right,
+          centroIcone: tester.getCenter(find.byIcon(origem.Icons.star_border).hitTestable()).dx,
+          linhas: caixas.map((c) => c.top).toSet().length,
+        );
+      }
+
+      Future<List<Medida>> percorrer(sdk.Widget pagina) async {
+        await tester.pumpWidget(sdk.MaterialApp(
+          localizationsDelegates: const [origem.DefaultMaterialLocalizations.delegate],
+          home: origem.Theme(data: origem.ThemeData(), child: pagina),
+        ));
+        await tester.pumpAndSettle();
+        final fechada = medir();
+        expect(find.text('selectedIndex: 0'), findsOneWidget);
+        await tester.tap(find.byIcon(origem.Icons.add));
+        await tester.pumpAndSettle();
+        expect(find.text('CREATE'), findsOneWidget);
+        final aberta = medir();
+        await tester.tap(find.byIcon(origem.Icons.bookmark_border));
+        await tester.pumpAndSettle();
+        expect(find.text('selectedIndex: 1'), findsOneWidget);
+        await tester.tap(find.byIcon(origem.Icons.add));
+        await tester.pumpAndSettle();
+        expect(find.text('CREATE'), findsNothing);
+        expect(find.text('selectedIndex: 1'), findsOneWidget);
+        final reabertaEFechada = medir();
+        await tester.pumpWidget(const sdk.SizedBox());
+        return [fechada, aberta, reabertaEFechada];
+      }
+
+      final original = await percorrer(const origem.Scaffold(body: exemplo.MyNavigationRail()));
+      final copia = await percorrer(TFormMyNavigationRail().widget());
+      expect(original[1].direita, greaterThan(original[0].direita));
+      expect(original[2].direita, closeTo(original[0].direita, 1));
+      sdk.debugPrint('Janela $tamanho (recolhida, expandida, recolhida): original=$original, cópia=$copia');
+      for (var i = 0; i < original.length; i++) {
+        expect(original[i].linhas, greaterThan(0));
+        expect(copia[i].direita, closeTo(original[i].direita, 1), reason: 'extremo direito da barra, estado $i');
+        expect(copia[i].centroIcone, closeTo(original[i].centroIcone, 1), reason: 'centro do ícone, estado $i');
+        expect(copia[i].linhas, original[i].linhas, reason: 'linhas da instrução, estado $i');
+      }
+    });
+  }
+}

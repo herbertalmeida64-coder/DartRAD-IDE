@@ -1,0 +1,97 @@
+// Inglês das mensagens que o core manda para o ecrã (P3 da 1.3). O core não importa o ide_l10n:
+// o texto em português (com marcas {0}…) traduz-se onde se mostra.
+const ideStringsEnMensagensCore = <String, String>{
+  // contagem das Mensagens (dica)
+  '{0} erro': '{0} error',
+  // git
+  'Nada escolhido para o commit.': 'Nothing chosen for the commit.',
+  'Recusado: um caminho vazio.': 'Refused: an empty path.',
+  'Recusado: "{0}" está fora da pasta do projeto.': 'Refused: "{0}" is outside the project folder.',
+  'Recusado: {0}.': 'Refused: {0}.',
+  'O git não respondeu a tempo.': 'Git did not answer in time.',
+  'Sem git.': 'No git.',
+  // depurador
+  'A depuração não arrancou: dispositivo inválido ("{0}").': 'Debugging did not start: invalid device ("{0}").',
+  'O depurador não arrancou: {0}': 'The debugger did not start: {0}',
+  'A depuração não arrancou: {0}': 'Debugging did not start: {0}',
+  'Não foi possível parar: {0}': 'Could not stop: {0}',
+  // atualizações (motivos das recusas)
+  'não há chave pública de atualizações': 'there is no public key for updates',
+  'a assinatura não confere com a chave do DartRAD IDE': 'the signature does not match the DartRAD IDE key',
+  'emitido no futuro: confere o relógio do computador': 'issued in the future: check the computer clock',
+  'fora do prazo: o site deve ter um manifesto mais recente (ou confere o relógio)':
+      'expired: the site should have a newer manifest (or check the clock)',
+  'versão {0} abaixo da {1}, já aceite: manifesto antigo repetido':
+      'version {0} is below {1}, already accepted: an old manifest replayed',
+  'manifesto mal formado ({0})': 'malformed manifest ({0})',
+  'o manifesto não é um objeto JSON': 'the manifest is not a JSON object',
+  'falta o campo "{0}" ou tem o tipo errado': 'the field "{0}" is missing or has the wrong type',
+  'não é um manifesto de atualização': 'it is not an update manifest',
+  'manifesto para outra plataforma': 'manifest for another platform',
+  'manifesto de outro canal': 'manifest from another channel',
+  'build fora dos limites': 'build out of range',
+  'versão mal escrita: "{0}"': 'badly written version: "{0}"',
+  'o setup só pode vir de {0}': 'the setup can only come from {0}',
+  'tamanho fora dos limites': 'size out of range',
+  'SHA-256 inválido': 'invalid SHA-256',
+  'datas inválidas (UTC, com validoAte depois de emitidoEm)': 'invalid dates (UTC, with validoAte after emitidoEm)',
+  'prazo de validade acima de 30 dias': 'validity period above 30 days',
+  'notas a mais': 'too many notes',
+  'nota inválida: "{0}"': 'invalid note: "{0}"',
+  'o ficheiro descarregado não existe': 'the downloaded file does not exist',
+  'o tamanho não confere com o do manifesto': 'the size does not match the manifest',
+  'o SHA-256 não confere': 'the SHA-256 does not match',
+  'endereço não permitido: {0}': 'address not allowed: {0}',
+  'redireccionado para um endereço não permitido: {0}': 'redirected to an address that is not allowed: {0}',
+  'a ligação falhou: {0}': 'the connection failed: {0}',
+  'a ligação ficou parada': 'the connection stalled',
+  'o ficheiro é maior do que o anunciado': 'the file is bigger than announced',
+  'endereço não permitido': 'address not allowed',
+  'o site não respondeu a tempo': 'the site did not answer in time',
+  'a resposta não é texto UTF-8': 'the answer is not UTF-8 text',
+  'sem ligação ao site ({0})': 'no connection to the site ({0})',
+  'envelope grande demais': 'envelope too large',
+  'envelope sem manifesto ou sem assinatura': 'envelope without a manifest or a signature',
+  'envelope mal formado ({0})': 'malformed envelope ({0})',
+  'assinatura com tamanho errado': 'signature with the wrong size',
+  'manifesto vazio ou grande demais': 'manifest empty or too large',
+  'redireccionamentos a mais': 'too many redirects',
+  'resposta grande demais': 'answer too large',
+  'o servidor respondeu HTTP {0}': 'the server answered HTTP {0}',
+  // projeto (RadError)
+  'Nome inválido: "{0}". Usa letras, números e _ (a começar por letra).':
+      'Invalid name: "{0}". Use letters, digits and _ (starting with a letter).',
+  'A pasta já existe e não está vazia: {0}': 'The folder already exists and is not empty: {0}',
+  'flutter create falhou (código {0}).': 'flutter create failed (code {0}).',
+  'Falta o código do ficheiro {0} da unidade "{1}".': 'The code of file {0} of unit "{1}" is missing.',
+  'Não é um projeto Flutter (falta o pubspec.yaml): {0}': 'Not a Flutter project (pubspec.yaml is missing): {0}',
+  'Projeto não encontrado: {0}': 'Project not found: {0}',
+  'Projeto inválido ({0}): {1}': 'Invalid project ({0}): {1}',
+  'Formulário inválido ({0}): {1}': 'Invalid form ({0}): {1}',
+  'Formulário inválido ({0}): o nome "{1}" não é um identificador.': 'Invalid form ({0}): the name "{1}" is not an identifier.',
+  'Nome de formulário inválido: "{0}".': 'Invalid form name: "{0}".',
+  // model.dart (P4)
+  'o nome de um componente tem de ser texto': 'a component name must be text',
+  'nome de componente inválido no .rform: "{0}"': 'invalid component name in the .rform: "{0}"',
+  'o tipo de um componente tem de ser um identificador': 'a component type must be an identifier',
+  'o .rform tem um campo em falta ou do tipo errado': 'the .rform has a missing field or one of the wrong type',
+  'falta um campo ou tem o tipo errado (name, mainForm, forms, runDevice)':
+      'a field is missing or has the wrong type (name, mainForm, forms, runDevice)',
+  'nome inválido no .radproj: "{0}"': 'invalid name in the .radproj: "{0}"',
+  'dispositivo inválido no .radproj: "{0}"': 'invalid device in the .radproj: "{0}"',
+  'A lista de ficheiros da app não é válida.': 'The app\'s file list is not valid.',
+  // flutter_tool e project_files (P4)
+  'caminho recusado: tem um carácter que o cmd interpretaria': 'path refused: it has a character that cmd would interpret',
+  'não foi eliminado': 'it was not deleted',
+  // ícone da app (app_icon, #28) (P4)
+  'Não foi possível desenhar o ícone.': 'The icon could not be drawn.',
+  'A imagem tem de estar neste computador (não numa pasta de rede).':
+      'The image must be on this computer (not in a network folder).',
+  'A imagem tem de ser um PNG.': 'The image must be a PNG.',
+  'A imagem PNG não se lê.': 'The PNG image cannot be read.',
+  'A cópia dos ícones de origem está estragada.': 'The copy of the original icons is damaged.',
+  // git: motivos fixos de «Recusado: {0}.» (P4)
+  'o add só leva caminhos explícitos depois de "--"': 'the add only takes explicit paths after "--"',
+  'o add sem caminhos': 'the add without paths',
+  'o commit só com a mensagem num ficheiro (-F)': 'the commit only with the message in a file (-F)',
+};

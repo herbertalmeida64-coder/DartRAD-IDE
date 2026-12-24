@@ -1,0 +1,98 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter_test/flutter_test.dart';
+
+import '../lib/forms/form_infinite_table_example.dart';
+import '../lib/table_view/infinite_table.dart' as origem;
+
+const rotulos = [
+  'Column count is infinite',
+  'Make columns fixed',
+  'Row count is infinite',
+  'Make rows fixed',
+];
+
+Future<void> carregarRoboto() async {
+  final sdk = Platform.environment['FLUTTER_ROOT'];
+  final artefactos = sdk == null
+      ? File(Platform.resolvedExecutable).parent.parent.parent
+      : Directory('$sdk/bin/cache/artifacts');
+  final loader = FontLoader('Roboto');
+  // Mesmas variantes da medição oficial do corpus, lidas da cache local do SDK.
+  for (final peso in ['regular', 'medium', 'bold', 'italic', 'light', 'black', 'thin']) {
+    final ficheiro = File('${artefactos.path}/material_fonts/roboto-$peso.ttf');
+    loader.addFont(Future.value(ByteData.sublistView(ficheiro.readAsBytesSync())));
+  }
+  await loader.load();
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(carregarRoboto);
+
+  for (final janela in [const Size(400, 1000), const Size(1280, 900)]) {
+    testWidgets('a tabela infinita reserva a altura do rodapé original em $janela', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = janela;
+      addTearDown(tester.view.reset);
+
+      Map<String, Rect> medir(String lado, String fase) {
+        final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+        final barra = find.byType(OverflowBar);
+        final render = tester.renderObject<RenderBox>(barra);
+        final largurasMinimas = <double>[];
+        render.visitChildren((child) {
+          largurasMinimas.add((child as RenderBox).getMinIntrinsicWidth(double.infinity));
+        });
+        final caixas = {
+          'corpo': tester.getRect(find.byWidget(scaffold.body!)),
+          'barra': tester.getRect(barra),
+          for (final texto in rotulos) texto: tester.getRect(find.text(texto)),
+        };
+        debugPrint('$lado $janela $fase: caixas=$caixas, larguras mínimas=$largurasMinimas');
+        return caixas;
+      }
+
+      Future<Map<String, Map<String, Rect>>> abrir(String lado, Widget pagina) async {
+        await tester.pumpWidget(MaterialApp(home: pagina));
+        final primeira = medir(lado, 'primeira disposição');
+        await tester.pump(const Duration(milliseconds: 200));
+        final oficial = medir(lado, '200 ms');
+        await tester.pumpAndSettle();
+        final estavel = medir(lado, 'estável');
+        expect(tester.takeException(), isNull);
+        final acao = find.text('Make rows fixed');
+        final caixaAcao = tester.getRect(acao);
+        final alturaRodape = janela.height - estavel['corpo']!.bottom;
+        final tocavel = acao.hitTestable().evaluate().isNotEmpty;
+        debugPrint('$lado Roboto $janela: rodapé=$alturaRodape, ação=$caixaAcao, tocável=$tocavel');
+        if (janela.width == 400) {
+          expect(alturaRodape, closeTo(65, 1), reason: '$lado: reserva do Scaffold');
+          expect(caixaAcao.top, greaterThanOrEqualTo(janela.height), reason: lado);
+          expect(tocavel, isFalse, reason: '$lado: ação fora da janela');
+        } else {
+          expect(tocavel, isTrue, reason: '$lado: ação na janela larga');
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+        return {'primeira disposição': primeira, '200 ms': oficial, 'estável': estavel};
+      }
+
+      final original = await abrir('original', const origem.InfiniteTableExample());
+      final copia = await abrir('cópia', TFormInfiniteTableExample().widget());
+      for (final fase in original.keys) {
+        for (final entrada in original[fase]!.entries) {
+          final esperado = entrada.value;
+          final obtido = copia[fase]![entrada.key]!;
+          final motivo = '$janela, $fase, ${entrada.key}';
+          expect(obtido.top, closeTo(esperado.top, 1), reason: motivo);
+          expect(obtido.bottom, closeTo(esperado.bottom, 1), reason: motivo);
+          expect(obtido.left, closeTo(esperado.left, 1), reason: motivo);
+          expect(obtido.right, closeTo(esperado.right, 1), reason: motivo);
+        }
+      }
+    });
+  }
+}

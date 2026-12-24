@@ -1,0 +1,56 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoCapturas", "dir": "{{pasta}}"}},
+    {"expectMessage": "GuiaoCapturas"},
+
+    {"addComponent": {"type": "TLayerPanel", "x": 16, "y": 16}},
+    {"setProp": {"name": "LayerPanel1", "prop": "Width", "value": 360}},
+    {"setProp": {"name": "LayerPanel1", "prop": "Height", "value": 240}},
+    {"addComponent": {"type": "TPanel", "parent": "LayerPanel1", "x": 0, "y": 0}},
+    {"setProp": {"name": "Panel1", "prop": "LayerLeft", "value": 0}},
+    {"setProp": {"name": "Panel1", "prop": "LayerTop", "value": 0}},
+    {"setProp": {"name": "Panel1", "prop": "LayerRight", "value": 0}},
+    {"setProp": {"name": "Panel1", "prop": "LayerBottom", "value": 0}},
+    {"setProp": {"name": "Panel1", "prop": "LayerWidth", "value": -1}},
+    {"setProp": {"name": "Panel1", "prop": "LayerHeight", "value": -1}},
+    {"addComponent": {"type": "TLabel", "parent": "LayerPanel1", "x": 24, "y": 96}},
+    {"setProp": {"name": "Label1", "prop": "Caption", "value": "Texto por cima"}},
+    {"addComponent": {"type": "TButton", "parent": "LayerPanel1", "x": 240, "y": 8}},
+    {"setProp": {"name": "Button1", "prop": "LayerLeft", "value": -1}},
+    {"setProp": {"name": "Button1", "prop": "LayerRight", "value": 8}},
+    {"setProp": {"name": "Button1", "prop": "LayerTop", "value": 8}},
+    {"save": true},
+
+    {"select": "LayerPanel1"},
+    {"wait": 500},
+    {"screenshot": "camadas-painel.png"},
+    {"expectVisible": "StudioPage"},
+    {"screenshot": "camadas-estrutura.png"},
+    {"select": "Button1"},
+    {"wait": 500},
+    {"screenshot": "camadas-subir-descer.png"},
+    {"screenshot": "camadas-inspetor.png"},
+
+    {"screenshot": "camadas-antes-de-arrastar.png"},
+    {"dragLayer": {"name": "Button1", "dx": -40, "dy": 24}},
+    {"wait": 500},
+    {"screenshot": "camadas-depois-de-arrastar.png"},
+
+    {"addComponent": {"type": "TPanel", "x": 16, "y": 280}},
+    {"setProp": {"name": "Panel2", "prop": "Width", "value": 360}},
+    {"setProp": {"name": "Panel2", "prop": "Height", "value": 160}},
+    {"setProp": {"name": "Panel2", "prop": "BorderRadius", "value": 16}},
+    {"setProp": {"name": "Panel2", "prop": "BackgroundPicture", "value": "assets/images/fundo.png"}},
+    {"addComponent": {"type": "TLabel", "parent": "Panel2", "x": 16, "y": 16}},
+    {"setProp": {"name": "Label2", "prop": "Caption", "value": "Texto sobre a imagem"}},
+    {"select": "Panel2"},
+    {"wait": 500},
+    {"screenshot": "fundo-do-painel.png"},
+
+    {"menu": "modoProgramador"},
+    {"wait": 500},
+    {"expectVisible": "AlertDialog"},
+    {"screenshot": "modo-programador.png"},
+    {"close": true}
+  ]
+}

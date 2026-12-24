@@ -1,0 +1,22 @@
+// Copiar os dois .in sem a extensão .in para build/i157_prova novo.
+// Correr por ficheiro com --no-pub, primeiro gerar e depois comparar.
+import 'dart:io';
+import 'package:dartrad_studio/core/codegen.dart';
+import 'package:dartrad_studio/core/flutter_import.dart';
+import 'package:flutter_test/flutter_test.dart';
+import '../../test/importador_align_intervalos_test.dart' show fonteOficina, corpoOficina;
+
+void main() {
+  test('gera a oficina com dois intervalos e as três ações', () {
+    const pasta = 'build/i157_prova';
+    final fonte = fonteOficina(corpoOficina, sdk: true);
+    final s = importFlutterSource(fonte, sourceImport: '../original.dart').screens.single;
+    expect('.buildSlot('.allMatches(s.code), hasLength(2));
+    Directory('$pasta/forms').createSync();
+    Directory('$pasta/rad').createSync();
+    File('$pasta/original.dart').writeAsStringSync(fonte);
+    File('$pasta/forms/form_oficina.dart').writeAsStringSync(s.code);
+    File('$pasta/forms/form_oficina.g.dart').writeAsStringSync(generateFormBase(s.form));
+    File('$pasta/rad/dartrad.dart').writeAsStringSync("export 'package:dartrad_studio/runtime/dartrad.dart';");
+  });
+}

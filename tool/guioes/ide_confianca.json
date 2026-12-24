@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoConfianca", "dir": "{{pasta}}"}},
+    {"expectTrusted": true},
+    {"writeFile": {"path": "fora/pubspec.yaml", "text": "name: fora\nenvironment:\n  sdk: ^3.6.0\ndependencies:\n  flutter:\n    sdk: flutter\nflutter:\n  uses-material-design: true\n"}},
+    {"writeFile": {"path": "fora/lib/main.dart", "text": "import 'package:flutter/material.dart';\n\nvoid main() => runApp(const MaterialApp(home: Text('de fora')));\n"}},
+    {"openFlutter": "{{pasta}}/GuiaoConfianca/fora"},
+    {"expectTrusted": false},
+    {"expectMessage": "Projeto de fora"},
+    {"wait": 500},
+    {"screenshot": "confianca-de-fora.png"},
+    {"menu": "confio"},
+    {"expectVisible": "git-trust"},
+    {"wait": 500},
+    {"screenshot": "confianca-caixa.png"},
+    {"trust": true},
+    {"expectTrusted": true},
+    {"close": true}
+  ]
+}

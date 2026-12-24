@@ -1,0 +1,4 @@
+# Apps de terceiros para a segunda linha de base do portão completo (tool/portao_base_corpora.json).
+# Um caminho por linha; # = comentário. Ficam fora da lista de confiança: só se convertem e analisam,
+# sem flutter test nem build_runner. Uma pasta que falte nesta máquina fica de fora da corrida e não conta
+# como regressão. Exemplo de linha: ..\..\biblioteca\corpora\nome_da_app

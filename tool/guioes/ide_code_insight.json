@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoInsight", "dir": "{{pasta}}"}},
+    {"writeFile": {"path": "lib/uso.dart", "text": "import 'dart:math';\n\nvoid f() {\n  final r = Rando\n}\n"}},
+    {"writeFile": {"path": "lib/ecra.dart", "text": "void g() {\n  MaterialAp\n}\n"}},
+    {"writeFile": {"path": "lib/sig.dart", "text": "import 'dart:math';\n\nfinal m = max(1, 2);\n"}},
+
+    {"openFile": "lib/uso.dart"},
+    {"wait": 20000},
+    {"cursor": "Rando"},
+    {"expectCompletion": "Random"},
+
+    {"openFile": "lib/ecra.dart"},
+    {"wait": 5000},
+    {"cursor": "MaterialAp"},
+    {"expectCompletion": "MaterialApp"},
+    {"screenshot": "completar-outro-pacote.png"},
+
+    {"openFile": "lib/sig.dart"},
+    {"wait": 5000},
+    {"cursor": "(1"},
+    {"expectSignature": "max"},
+    {"screenshot": "ajuda-de-assinatura.png"},
+    {"close": true}
+  ]
+}

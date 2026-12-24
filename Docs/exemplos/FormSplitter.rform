@@ -1,0 +1,47 @@
+{
+  "format": "dartrad-form/1",
+  "form": {
+    "type": "TForm",
+    "name": "FormSplitter",
+    "props": {
+      "Caption": "Splitter",
+      "Width": 480,
+      "Height": 360
+    },
+    "children": [
+      {
+        "type": "TPanel",
+        "name": "SidePanel",
+        "props": {
+          "Align": "alLeft",
+          "Left": 0,
+          "Width": 120,
+          "Color": "clPrimaryContainer"
+        }
+      },
+      {
+        "type": "TSplitter",
+        "name": "Splitter1",
+        "props": {
+          "Left": 120,
+          "Top": 0,
+          "Align": "alLeft",
+          "Width": 8,
+          "MinSize": 64,
+          "MaxSize": 300
+        },
+        "events": {
+          "OnMoved": "splitter1Moved"
+        }
+      },
+      {
+        "type": "TLabel",
+        "name": "Content",
+        "props": {
+          "Align": "alClient",
+          "Caption": "Arraste o divisor"
+        }
+      }
+    ]
+  }
+}

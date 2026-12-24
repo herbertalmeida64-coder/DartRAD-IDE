@@ -1,0 +1,31 @@
+{
+  "format": "dartrad-form/1",
+  "form": {
+    "type": "TForm",
+    "name": "FormHeaderControl",
+    "props": {
+      "Caption": "HeaderControl",
+      "Width": 480,
+      "Height": 360
+    },
+    "children": [
+      {
+        "type": "THeaderControl",
+        "name": "HeaderControl1",
+        "props": {
+          "Align": "alTop",
+          "Sections": [
+            "Nome",
+            "Cidade",
+            "Contacto"
+          ],
+          "SectionWidth": 140,
+          "Height": 44
+        },
+        "events": {
+          "OnSectionClick": "headerControl1SectionClick"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# A lista de LEITURA dos path:. Só autoriza o portão a LER os nomes do lib/ de uma dependência path:
+# (enums, localizações, classes de dados) quando ela está fora da cópia, da origem e do corpus. NUNCA dá
+# confiança de execução: o flutter test e o build_runner só correm nas pastas de confianca_execucao.txt, e
+# as duas listas não se misturam.
+# Regras: só entradas EXATAS (nem a pasta-mãe nem as filhas), caminho absoluto e sem «..»; maiúsculas contam
+# como o mesmo caminho; as ligações simbólicas não se seguem. Uma linha: caminho | motivo | projeto que a pede.
+# O %USERPROFILE% do caminho expande-se na leitura.

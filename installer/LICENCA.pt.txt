@@ -1,0 +1,15 @@
+﻿LICENÇA DE UTILIZAÇÃO DO DARTRAD IDE
+Licença MIT
+Tradução informativa: em caso de diferença, vale o texto em inglês (LICENSE.en.txt).
+
+Copyright (c) 2026 VBC SoftSuite
+
+Titular: VBC SoftSuite. Contacto: contact@vbcsoftsuite.com
+
+É concedida permissão, gratuitamente, a qualquer pessoa que obtenha uma cópia deste software e dos ficheiros de documentação associados (o "Software"), para lidar com o Software sem restrições, incluindo, sem limitação, os direitos de usar, copiar, alterar, juntar, publicar, distribuir, sublicenciar e/ou vender cópias do Software, e de permitir que as pessoas a quem o Software é fornecido o façam, nas condições seguintes:
+
+O aviso de direitos de autor acima e este aviso de permissão têm de ir em todas as cópias ou partes substanciais do Software.
+
+O SOFTWARE É FORNECIDO "TAL COMO ESTÁ", SEM QUALQUER GARANTIA, EXPRESSA OU IMPLÍCITA, INCLUINDO, SEM LIMITAÇÃO, AS GARANTIAS DE COMERCIALIZAÇÃO, DE ADEQUAÇÃO A UM FIM ESPECÍFICO E DE NÃO VIOLAÇÃO. EM CASO ALGUM OS AUTORES OU TITULARES DOS DIREITOS RESPONDEM POR QUALQUER RECLAMAÇÃO, DANOS OU OUTRA RESPONSABILIDADE, POR CONTRATO, ATO ILÍCITO OU OUTRA CAUSA, DECORRENTE DO SOFTWARE OU DO SEU USO OU DE OUTRAS OPERAÇÕES COM ELE.
+
+Os componentes de terceiros (Flutter, Dart, pacotes e, se os escolher, ferramentas descarregadas na instalação) têm cada um a sua licença, listada em THIRD-PARTY.txt na pasta do programa.

@@ -1,0 +1,25 @@
+// Copiar os três .in para build/i154_prova/ novo sem a extensão .in.
+// Na raiz, flutter test --no-pub por ficheiro, gerar_test.dart antes de comparar_test.dart.
+import 'dart:io';
+
+import 'package:dartrad_studio/core/codegen.dart';
+import 'package:dartrad_studio/core/flutter_import.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test/importador_edit_scaffold_test.dart' show fonteEdicao;
+
+void main() {
+  test('gera uma página de edição com dois campos e uma ação', () {
+    const pasta = 'build/i154_prova';
+    final fonte = fonteEdicao('TextField(), const SizedBox(height: 16), TextField()')
+        .replaceFirst("debugPrint('guardar')", 'gravacoes++');
+    final s = importFlutterSource(fonte, sourceImport: '../original.dart').screens.single;
+    expect(s.code, contains('.buildSlot('));
+    Directory('$pasta/forms').createSync();
+    Directory('$pasta/rad').createSync();
+    File('$pasta/original.dart').writeAsStringSync(fonte);
+    File('$pasta/forms/form_edicao.dart').writeAsStringSync(s.code);
+    File('$pasta/forms/form_edicao.g.dart').writeAsStringSync(generateFormBase(s.form));
+    File('$pasta/rad/dartrad.dart').writeAsStringSync("export 'package:dartrad_studio/runtime/dartrad.dart';");
+  });
+}

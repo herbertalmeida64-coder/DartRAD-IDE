@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as origem;
+import 'package:flutter/cupertino.dart' show DefaultCupertinoLocalizations;
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import '../lib/forms/form_oficina_material.dart';
+import '../lib/forms/form_pigmento.dart';
+import '../lib/forms/form_revisao_material.dart';
+import '../lib/forms/form_turno.dart';
+import '../lib/oficina_material.dart';
+
+// Compara o que o formulário gerado e o original desenham no mesmo ambiente.
+Future<({Rect titulo, Rect icone, int? corTitulo, int? corIcone, int? fundo, bool m3, int banners})>
+    _medir(WidgetTester tester, Widget ecra, {required bool original}) async {
+  await tester.pumpWidget(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(useMaterial3: false, brightness: Brightness.dark),
+    home: ecra,
+  ));
+  await tester.pumpAndSettle();
+  final titulo = find.text('Oficina');
+  final icone = find.byIcon(Icons.star);
+  final texto = tester.renderObject<RenderParagraph>(titulo);
+  final glifo = tester.renderObject<RenderParagraph>(
+    find.descendant(of: icone, matching: find.byType(RichText)),
+  );
+  final scaffold = find.byType(original ? origem.Scaffold : Scaffold).last;
+  final material = find.descendant(of: scaffold, matching: find.byType(original ? origem.Material : Material)).first;
+  final fundo = original ? tester.widget<origem.Material>(material).color : tester.widget<Material>(material).color;
+  final contexto = tester.element(titulo);
+  expect(origem.Scaffold.maybeOf(contexto), isNotNull);
+  expect(origem.MaterialLocalizations.of(contexto).okButtonLabel, isNotEmpty);
+  if (!original) expect(MaterialLocalizations.of(contexto).okButtonLabel, isNotEmpty);
+  final medida = (
+    titulo: tester.getRect(titulo),
+    icone: tester.getRect(icone),
+    corTitulo: texto.text.style?.color?.toARGB32(),
+    corIcone: glifo.text.style?.color?.toARGB32(),
+    fundo: fundo?.toARGB32(),
+    m3: original ? origem.Theme.of(contexto).useMaterial3 : Theme.of(contexto).useMaterial3,
+    banners: find.byType(CheckedModeBanner).evaluate().length,
+  );
+  await tester.pumpWidget(const SizedBox());
+  return medida;
+}
+
+void main() {
+  for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+    testWidgets('os turnos conservam a ordem e entregam o valor escolhido a $tamanho', (tester) async {
+      tester.view.physicalSize = tamanho;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      Future<List<Rect>> escolher(Widget ecra) async {
+        turnoConfirmado = null;
+        await tester.pumpWidget(origem.MaterialApp(
+          localizationsDelegates: const [DefaultMaterialLocalizations.delegate, DefaultCupertinoLocalizations.delegate],
+          home: Theme(data: ThemeData(), child: ecra),
+        ));
+        await tester.pumpAndSettle();
+        final medidas = [for (final t in ['Manhã', 'Tarde']) tester.getRect(find.text(t))];
+        for (final turno in Turno.values) {
+          await tester.tap(find.text(turno == Turno.manha ? 'Manhã' : 'Tarde'));
+          await tester.pumpAndSettle();
+          expect(turnoConfirmado, turno);
+        }
+        await tester.pumpWidget(const SizedBox());
+        return medidas;
+      }
+
+      final original = await escolher(const TurnoScreen());
+      expect(await escolher(TFormTurno().widget()), original);
+    });
+    testWidgets('a barra editável e o botão conservam o tema de Pigmentos a $tamanho', (tester) async {
+      tester.view.physicalSize = tamanho;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      Future<List<Object?>> medir(Widget ecra, {required bool original}) async {
+        await tester.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: ecra));
+        await tester.pumpAndSettle();
+        final titulo = find.text('Pigmentos');
+        final botao = find.text('Misturar');
+        final contexto = tester.element(titulo);
+        final esquema = origem.Theme.of(contexto).colorScheme;
+        if (!original) {
+          final nativo = Theme.of(contexto).colorScheme;
+          expect(nativo.primary.toARGB32(), esquema.primary.toARGB32());
+          expect(nativo.surface.toARGB32(), esquema.surface.toARGB32());
+          expect(nativo.onSurface.toARGB32(), esquema.onSurface.toARGB32());
+        }
+        final paletaDoBotao = origem.Theme.of(tester.element(botao)).colorScheme;
+        final resultado = <Object?>[
+          esquema.primary.toARGB32(), esquema.surface.toARGB32(), esquema.onSurface.toARGB32(),
+          paletaDoBotao.primary.toARGB32(), paletaDoBotao.onPrimary.toARGB32(),
+          for (final alvo in [titulo, botao]) ...[
+            tester.getRect(alvo),
+            tester.renderObject<RenderParagraph>(alvo).text.style?.color?.toARGB32(),
+          ],
+        ];
+        await tester.pumpWidget(const SizedBox());
+        return resultado;
+      }
+
+      final original = await medir(const PigmentoScreen(), original: true);
+      expect(await medir(TFormPigmento().widget(), original: false), original);
+    });
+    testWidgets('a Oficina mantém o tema, o banner e a disposição a $tamanho', (tester) async {
+      tester.view.physicalSize = tamanho;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final original = await _medir(tester, const OficinaMaterialScreen(), original: true);
+      expect(original.m3, isTrue);
+      expect(original.banners, 1);
+      final convertido = await _medir(tester, TFormOficinaMaterial().widget(), original: false);
+      expect(convertido, original);
+    });
+    testWidgets('a abertura do painel conserva o desenho e o comando a $tamanho', (tester) async {
+      tester.view.physicalSize = tamanho;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      Future<List<Rect>> abrir(Widget ecra) async {
+        await tester.pumpWidget(MaterialApp(debugShowCheckedModeBanner: false, home: ecra));
+        await tester.pumpAndSettle();
+        final medidas = [for (final t in ['Revisão', 'Travões', 'Consultar']) tester.getRect(find.text(t))];
+        expect(find.text('Pastilhas verificadas'), findsNothing);
+        await tester.tap(find.text('Consultar'));
+        await tester.pumpAndSettle();
+        medidas.add(tester.getRect(find.text('Pastilhas verificadas')));
+        await tester.pumpWidget(const SizedBox());
+        return medidas;
+      }
+
+      final original = await abrir(const RevisaoMaterialScreen());
+      expect(await abrir(TFormRevisaoMaterial().widget()), original);
+    });
+  }
+}

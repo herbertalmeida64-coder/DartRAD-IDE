@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoIde", "dir": "{{pasta}}"}},
+    {"expectMessage": "GuiaoIde"},
+    {"addComponent": {"type": "TButton", "x": 24, "y": 24}},
+    {"save": true},
+    {"open": "{{pasta}}/GuiaoIde/GuiaoIde.radproj"},
+    {"expectMessage": "GuiaoIde.radproj"},
+    {"menu": "paleta:Standard"},
+    {"wait": 500},
+    {"screenshot": "paleta-standard.png"},
+    {"menu": "paleta:Data"},
+    {"wait": 500},
+    {"screenshot": "paleta-data.png"},
+    {"run": true},
+    {"wait": 8000},
+    {"screenshot": "a-correr.png"},
+    {"stop": true},
+    {"menu": "doctor"},
+    {"expectVisible": "MessagesView|AlertDialog"},
+    {"menu": "iconeApp"},
+    {"wait": 1000},
+    {"screenshot": "icone-da-app.png"},
+    {"close": true}
+  ]
+}

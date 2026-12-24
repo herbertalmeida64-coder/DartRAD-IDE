@@ -1,0 +1,60 @@
+import 'package:cupertino_ui/cupertino_ui.dart' as origem;
+import 'package:flutter/cupertino.dart' as sdk;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../lib/activity_indicator/cupertino_activity_indicator.0.dart' as indicador;
+import '../lib/forms/form_cupertino_indicator_example.dart';
+import '../lib/forms/form_segmented_control_example.dart';
+import '../lib/forms/form_segmented_control_example2.dart';
+import '../lib/segmented_control/cupertino_segmented_control.0.dart' as botoes;
+import '../lib/segmented_control/cupertino_sliding_segmented_control.0.dart' as deslizante;
+
+void main() {
+  for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+    testWidgets('a página herda o fundo claro, escuro e personalizado a $tamanho', (tester) async {
+      await tester.binding.setSurfaceSize(tamanho);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      for (final tema in [
+        const origem.CupertinoThemeData(brightness: Brightness.light),
+        const origem.CupertinoThemeData(brightness: Brightness.dark),
+        const origem.CupertinoThemeData(scaffoldBackgroundColor: Color(0xff314c59)),
+      ]) {
+        Widget app(Widget pagina) => MaterialApp(home: origem.CupertinoTheme(data: tema, child: pagina));
+        await tester.pumpWidget(app(const indicador.CupertinoIndicatorExample()));
+        final pagina = find.byType(origem.CupertinoPageScaffold);
+        final esperado = origem.CupertinoTheme.of(tester.element(pagina)).scaffoldBackgroundColor.toARGB32();
+        await tester.pumpWidget(app(TFormCupertinoIndicatorExample().widget()));
+        await tester.pump();
+        final convertida = tester.widget<sdk.CupertinoPageScaffold>(find.byType(sdk.CupertinoPageScaffold));
+        expect(convertida.backgroundColor?.toARGB32(), esperado);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    for (final desliza in [false, true]) {
+      testWidgets('o seletor muda a cor da página a $tamanho, deslizante=$desliza', (tester) async {
+        await tester.binding.setSurfaceSize(tamanho);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        for (final convertida in [false, true]) {
+          final Widget pagina;
+          if (desliza) {
+            pagina = convertida ? TFormSegmentedControlExample2().widget() : const deslizante.SegmentedControlExample();
+          } else {
+            pagina = convertida ? TFormSegmentedControlExample().widget() : const botoes.SegmentedControlExample();
+          }
+          await tester.pumpWidget(MaterialApp(home: pagina));
+          await tester.pumpAndSettle();
+          int? fundo() => tester.widget<origem.CupertinoPageScaffold>(find.byType(origem.CupertinoPageScaffold))
+              .backgroundColor?.toARGB32();
+          expect(fundo(), 0xff191970);
+          await tester.tap(find.text('Viridian'));
+          await tester.pumpAndSettle();
+          expect(fundo(), 0xff40826d);
+          expect(find.text('Selected Segment: viridian'), findsOneWidget);
+          await tester.pumpWidget(const SizedBox());
+        }
+      });
+    }
+  }
+}

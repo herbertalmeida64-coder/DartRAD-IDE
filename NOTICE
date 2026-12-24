@@ -1,0 +1,37 @@
+﻿DartRAD IDE
+Copyright (c) 2026 VBC SoftSuite
+Licensed under the MIT License (see LICENSE).
+
+This repository builds on third-party software, each part under its own license.
+
+Flutter and Dart
+  BSD 3-Clause License. Copyright The Flutter Authors and the Dart project authors.
+  Flutter and the related logo are trademarks of Google LLC. DartRAD IDE is not endorsed by or
+  affiliated with Google.
+
+Dart packages (see pubspec.lock for the exact versions)
+  Most packages are under BSD or MIT licenses; their license texts come with each package and are
+  shown in the application's licenses page.
+
+  Apache License 2.0 (see the LICENSE and, where present, the NOTICE file of each package):
+    clock, cryptography, fake_async, file_selector_android, just_audio, latlong2,
+    material_color_utilities, rxdart
+
+  Mozilla Public License 2.0:
+    dbus (source: https://pub.dev/packages/dbus)
+
+Flutter examples used as test fixtures
+  Copyright The Flutter Authors. BSD 3-Clause License. The original file headers are kept.
+    test/fixtures/material_ui
+    test/fixtures/cupertino_ui
+    test/fixtures/two_dimensional_scrollables
+    test/fixtures/material_3_demo
+    tool/banco/exemplos_locks
+
+Components downloaded or carried by the installer
+  See installer/LICENCAS_TERCEIROS.txt.
+
+LaLa
+  LaLa, the optional local assistant, is built on OpenJarvis (Apache 2.0, github.com/open-jarvis/OpenJarvis),
+  shipped unmodified alongside LaLa's own files; it is distributed separately and is not part of
+  this repository.

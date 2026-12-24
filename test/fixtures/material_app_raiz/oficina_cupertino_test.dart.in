@@ -1,0 +1,38 @@
+import 'package:flutter/cupertino.dart' as origem;
+import 'package:flutter/cupertino.dart' as sdk;
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import '../lib/forms/form_conferencia.dart';
+import '../lib/oficina_cupertino.dart';
+
+void main() {
+  for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+    testWidgets('a página conserva a barra, a cor de fundo e a seleção a $tamanho', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = tamanho;
+      tester.view.padding = const FakeViewPadding(top: 24, bottom: 12);
+      addTearDown(tester.view.reset);
+      Future<List<Object?>> medir(Widget ecra, {required bool original}) async {
+        await tester.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: ecra));
+        await tester.pumpAndSettle();
+        final titulo = find.text('Conferência');
+        final caixa = find.byType(origem.CupertinoCheckbox);
+        final pagina = find.byType(original ? origem.CupertinoPageScaffold : sdk.CupertinoPageScaffold).last;
+        final contexto = tester.element(pagina);
+        final fundo = original
+            ? origem.CupertinoTheme.of(contexto).scaffoldBackgroundColor
+            : tester.widget<sdk.CupertinoPageScaffold>(pagina).backgroundColor!;
+        final medidas = <Object?>[tester.getRect(titulo), tester.getRect(caixa), fundo.toARGB32()];
+        expect(tester.widget<origem.CupertinoCheckbox>(caixa).value, isFalse);
+        await tester.tap(caixa);
+        await tester.pumpAndSettle();
+        expect(tester.widget<origem.CupertinoCheckbox>(caixa).value, isTrue);
+        await tester.pumpWidget(const SizedBox());
+        return medidas;
+      }
+
+      final original = await medir(const ConferenciaScreen(), original: true);
+      expect(await medir(TFormConferencia().widget(), original: false), original);
+    });
+  }
+}

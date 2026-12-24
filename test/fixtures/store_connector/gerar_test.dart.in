@@ -1,0 +1,22 @@
+// Copiar os três .in para build/i156_prova sem a extensão .in.
+// Correr gerar_test.dart e depois comparar_test.dart, por ficheiro, com --no-pub.
+import 'dart:io';
+import 'package:dartrad_studio/core/codegen.dart';
+import 'package:dartrad_studio/core/flutter_import.dart';
+import 'package:flutter_test/flutter_test.dart';
+import '../../test/importador_store_connector_test.dart' show fonteResumo;
+
+void main() {
+  test('gera a consulta ligada à fonte de estado', () {
+    const pasta = 'build/i156_prova';
+    final fonte = fonteResumo();
+    final s = importFlutterSource(fonte, sourceImport: '../original.dart').screens.single;
+    expect(s.code, contains('listenStream(_store.onChange'));
+    Directory('$pasta/forms').createSync();
+    Directory('$pasta/rad').createSync();
+    File('$pasta/original.dart').writeAsStringSync(fonte);
+    File('$pasta/forms/form_consulta.dart').writeAsStringSync(s.code);
+    File('$pasta/forms/form_consulta.g.dart').writeAsStringSync(generateFormBase(s.form));
+    File('$pasta/rad/dartrad.dart').writeAsStringSync("export 'package:dartrad_studio/runtime/dartrad.dart';");
+  });
+}

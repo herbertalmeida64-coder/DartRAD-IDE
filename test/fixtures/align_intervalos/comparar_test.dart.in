@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'forms/form_oficina.dart';
+import 'original.dart';
+
+void main() {
+  for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+    testWidgets('botões com intervalos nos dois eixos a $tamanho', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = tamanho;
+      addTearDown(tester.view.reset);
+      Future<List<(Rect, double, double, double, double)>> medir(Widget pagina) async {
+        toques.clear();
+        await tester.pumpWidget(MaterialApp(home: pagina));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final medidas = <(Rect, double, double, double, double)>[];
+        for (final letra in ['A', 'B', 'C']) {
+          final botao = find.widgetWithText(FilledButton, letra);
+          final c = tester.renderObject<RenderBox>(botao).constraints;
+          medidas.add((tester.getRect(botao), c.minWidth, c.maxWidth, c.minHeight, c.maxHeight));
+          await tester.tap(botao);
+          await tester.pumpAndSettle();
+        }
+        expect(toques, ['A', 'B', 'C']);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+        return medidas;
+      }
+
+      final antes = await medir(const Oficina());
+      expect(await medir(TFormOficina().widget()), antes);
+      final semVertical = TFormOficina()..spacer1.visible = false;
+      final semHorizontal = TFormOficina()..spacer2.visible = false;
+      expect(await medir(semVertical.widget()),
+          await medir(const _Referencia(vertical: 0, horizontal: 30)));
+      expect(await medir(semHorizontal.widget()),
+          await medir(const _Referencia(vertical: 15, horizontal: 0)));
+    });
+  }
+}
+
+class _Referencia extends StatelessWidget {
+  const _Referencia({required this.vertical, required this.horizontal});
+  final double vertical;
+  final double horizontal;
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    home: Scaffold(body: SafeArea(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Column(mainAxisSize: MainAxisSize.min, children: [
+        FilledButton(onPressed: () => registar('A'), child: const Text('A')),
+        SizedBox(height: vertical),
+        FilledButton(onPressed: () => registar('B'), child: const Text('B')),
+      ]),
+      SizedBox(width: horizontal),
+      FilledButton(onPressed: () => registar('C'), child: const Text('C')),
+    ]))),
+  );
+}

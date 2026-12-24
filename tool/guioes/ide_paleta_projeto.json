@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {"newProject": {"name": "GuiaoPaleta", "dir": "{{pasta}}"}},
+    {"writeFile": {"path": "lib/widgets/chart_card.dart", "text": "import 'package:flutter/material.dart';\n\nclass ChartCard extends StatelessWidget {\n  const ChartCard({super.key, required this.title, this.value = 0});\n  final String title;\n  final double value;\n\n  @override\n  Widget build(BuildContext context) => Card(child: Text('$title: $value'));\n}\n"}},
+    {"scanWidgets": true},
+    {"menu": "paleta:Projeto"},
+    {"wait": 500},
+    {"screenshot": "paleta-projeto.png"},
+    {"projectWidget": "ChartCard"},
+    {"save": true},
+    {"expectFile": {"path": "lib/forms/form1.rform", "contains": "ChartCard"}},
+    {"wait": 500},
+    {"screenshot": "paleta-projeto-posto.png"},
+    {"close": true}
+  ]
+}

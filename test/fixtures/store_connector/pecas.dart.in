@@ -1,0 +1,78 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+
+// Duplo local para comparar a mesma sequência de eventos sem instalar Redux.
+class Store<S> {
+  Store(this.state);
+  S state;
+  final eventos = StreamController<S>.broadcast(sync: true);
+  Stream<S> get onChange => eventos.stream;
+  void emitir(S novo) {
+    state = novo;
+    eventos.add(novo);
+  }
+}
+
+class StoreProvider<S> extends InheritedWidget {
+  const StoreProvider({super.key, required this.store, required super.child});
+  final Store<S> store;
+  static Store<T> of<T>(BuildContext context, {required bool listen}) {
+    final provider = listen
+        ? context.dependOnInheritedWidgetOfExactType<StoreProvider<T>>()
+        : context.getInheritedWidgetOfExactType<StoreProvider<T>>();
+    return provider!.store;
+  }
+  @override
+  bool updateShouldNotify(StoreProvider<S> oldWidget) => oldWidget.store != store;
+}
+
+class StoreConnector<S, V> extends StatefulWidget {
+  const StoreConnector({super.key, required this.converter, required this.builder});
+  final V Function(Store<S>) converter;
+  final Widget Function(BuildContext, V) builder;
+  @override
+  State<StoreConnector<S, V>> createState() => _Ligacao<S, V>();
+}
+
+class _Ligacao<S, V> extends State<StoreConnector<S, V>> {
+  late final StreamSubscription<S> sub;
+  late V valor;
+  @override
+  void initState() {
+    super.initState();
+    final origem = StoreProvider.of<S>(context, listen: false);
+    valor = widget.converter(origem);
+    sub = origem.onChange.listen((_) => setState(() { valor = widget.converter(origem); }));
+  }
+  @override
+  Widget build(BuildContext context) => widget.builder(context, valor);
+  @override
+  void dispose() {
+    unawaited(sub.cancel());
+    super.dispose();
+  }
+}
+
+class Estado {
+  const Estado(this.titulo);
+  final String titulo;
+}
+
+int leituras = 0;
+final toques = <String>[];
+
+class Resumo {
+  Resumo.fromStore(Store<Estado> origem) : titulo = origem.state.titulo {
+    leituras++;
+  }
+  final String titulo;
+}
+
+class Cartao extends StatelessWidget {
+  const Cartao({super.key, required this.dados});
+  final Resumo dados;
+  @override
+  Widget build(BuildContext context) => Center(
+    child: TextButton(onPressed: () => toques.add(dados.titulo), child: Text(dados.titulo)),
+  );
+}

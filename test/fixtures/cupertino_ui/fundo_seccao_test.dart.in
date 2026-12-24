@@ -1,0 +1,59 @@
+import 'dart:ui' as ui;
+
+import 'package:cupertino_ui/cupertino_ui.dart' as origem;
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../lib/form_row/cupertino_form_row.0.dart' as formulario;
+import '../lib/forms/form_cupertino_form_row_example.dart';
+import '../lib/forms/form_list_section_base_example.dart';
+import '../lib/forms/form_list_section_inset_example.dart';
+import '../lib/list_section/list_section_base.0.dart' as base;
+import '../lib/list_section/list_section_inset.0.dart' as inset;
+
+void main() {
+  for (final tamanho in [const Size(400, 1000), const Size(1280, 900)]) {
+    for (final (nome, texto, original, copia) in <(String, String, Widget Function(), Widget Function())>[
+      ('lista', 'Open pull request', () => const base.ListSectionBaseExample(), () => TFormListSectionBaseExample().widget()),
+      ('lista inset', 'Open pull request', () => const inset.ListSectionInsetExample(), () => TFormListSectionInsetExample().widget()),
+      ('formulário', 'Airplane Mode', () => const formulario.CupertinoFormRowExample(), () => TFormCupertinoFormRowExample().widget()),
+    ]) {
+      testWidgets('$nome a $tamanho pinta o exterior e as linhas nos dois temas', (tester) async {
+        await tester.binding.setSurfaceSize(tamanho);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        for (final brilho in [Brightness.light, Brightness.dark]) {
+          final imagens = <List<int>>[];
+          for (final pagina in [original, copia]) {
+            final chave = GlobalKey();
+            await tester.pumpWidget(RepaintBoundary(
+              key: chave,
+              child: MaterialApp(home: origem.CupertinoTheme(
+                data: origem.CupertinoThemeData(brightness: brilho),
+                child: pagina(),
+              )),
+            ));
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+            final superficie = chave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+            final linha = superficie.globalToLocal(tester.getCenter(find.text(texto).first));
+            final cores = await tester.runAsync(() async {
+              final imagem = await superficie.toImage(pixelRatio: 1);
+              try {
+                final bytes = (await imagem.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+                int pixel(int x, int y) => bytes.getUint32(4 * (y * imagem.width + x));
+                return [pixel(imagem.width ~/ 2, imagem.height - 30), pixel(imagem.width * 3 ~/ 5, linha.dy.floor())];
+              } finally {
+                imagem.dispose();
+              }
+            });
+            imagens.add(cores!);
+            await tester.pumpWidget(const SizedBox());
+          }
+          expect(imagens.first[0], isNot(imagens.first[1]), reason: 'as duas amostras do original têm cores distintas');
+          expect(imagens.last, imagens.first);
+        }
+      });
+    }
+  }
+}

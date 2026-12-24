@@ -1,0 +1,19 @@
+﻿Biblioteca "Flutter e Dart" do assistente do DartRAD Studio
+=============================================================
+
+Cópias parciais (só documentação e código de exemplo) destes repositórios públicos, para o assistente
+pesquisar sem internet. Cada pasta tem o ficheiro LICENSE original.
+
+- flutter-docs  https://github.com/flutter/website (15998bf, 02/12/2026)
+                Texto: Creative Commons Attribution 3.0; exemplos de código: BSD.
+- dart-docs     https://github.com/dart-lang/site-www (4df9c2e, 02/12/2026)
+                Texto: Creative Commons Attribution 4.0; exemplos de código: BSD-3-Clause.
+- exemplos      https://github.com/flutter/samples (a5bccd2, 17/11/2026) - BSD-3-Clause.
+- pacotes       https://github.com/flutter/packages (10dde5d, 03/12/2026), só os README - BSD-3-Clause.
+
+Autores: The Flutter Authors e The Dart Authors. Nada foi alterado.
+A biblioteca "DartRAD Studio" (pasta dartrad) é o manual, a referência dos componentes e o runtime
+comentado do próprio DartRAD (© VBC SoftSuite).
+
+Os índices de pesquisa já vêm feitos (em %USERPROFILE%\.openjarvis\rag). Depois de atualizar, o DartRAD
+refaz só o que mudou em Ferramentas > Assistente... > LaLa > Atualizar os índices.

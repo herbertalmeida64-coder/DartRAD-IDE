@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'forms/form_lista.dart';
+import 'original.dart';
+import 'pecas.dart';
+
+void main() {
+  for (final largura in [400.0, 1280.0]) {
+    for (final tamanho in [24.0, 32.0]) {
+      testWidgets('botão condicional a $largura com ícone de $tamanho', (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(largura, 800);
+        addTearDown(tester.view.reset);
+        Future<(Rect, Rect, Color?, double?)?> medir(Widget pagina, bool mostrar) async {
+          permitido = mostrar;
+          toques = 0;
+          await tester.pumpWidget(MaterialApp(
+            theme: ThemeData(floatingActionButtonTheme: FloatingActionButtonThemeData(iconSize: tamanho)),
+            home: pagina,
+          ));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          final botao = find.byType(FloatingActionButton);
+          final icone = find.byIcon(Icons.add);
+          if (!mostrar) {
+            expect(botao, findsNothing);
+            expect(icone, findsNothing);
+            expect(toques, 0);
+            await tester.pumpWidget(const SizedBox.shrink());
+            return null;
+          }
+          expect(find.byTooltip('Acrescentar'), findsOneWidget);
+          final glifo = find.descendant(of: icone, matching: find.byType(RichText));
+          final estilo = tester.widget<RichText>(glifo).text.style!;
+          final medidas = (tester.getRect(botao), tester.getRect(icone), estilo.color, estilo.fontSize);
+          expect(estilo.color, Colors.white);
+          expect(estilo.fontSize, tamanho);
+          await tester.tap(botao);
+          await tester.pumpAndSettle();
+          expect(toques, 1);
+          expect(tester.takeException(), isNull);
+          await tester.pumpWidget(const SizedBox.shrink());
+          return medidas;
+        }
+
+        for (final mostrar in [true, false]) {
+          final original = await medir(const Lista(), mostrar);
+          expect(await medir(TFormLista().widget(), mostrar), original);
+        }
+        permitido = true;
+        final form = TFormLista();
+        await tester.pumpWidget(MaterialApp(home: form.widget()));
+        await tester.pumpAndSettle();
+        form.iconAdd.icon = Icons.edit;
+        await tester.pumpAndSettle();
+        expect(find.byIcon(Icons.edit), findsOneWidget);
+        form.iconAdd.visible = false;
+        await tester.pumpAndSettle();
+        expect(find.byIcon(Icons.edit), findsNothing);
+        expect(find.byType(FloatingActionButton), findsOneWidget);
+        await tester.tap(find.byType(FloatingActionButton));
+        expect(toques, 1);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+}

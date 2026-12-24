@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart' as sdk;
+import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as origem;
+
+import '../lib/forms/form_custom_list_item_app2.dart';
+import '../lib/forms/form_custom_list_item_example2.dart';
+import '../lib/list_tile/custom_list_item.1.dart' as exemplo;
+
+void main() {
+  for (final tamanho in [const sdk.Size(400, 1000), const sdk.Size(1280, 900)]) {
+    for (final (nome, original, copia) in <(String, sdk.Widget Function(), sdk.Widget Function())>[
+      ('app', () => const exemplo.CustomListItemApp(), () => TFormCustomListItemApp2().widget()),
+      ('página', () => const exemplo.CustomListItemExample(), () => TFormCustomListItemExample2().widget()),
+    ]) {
+      testWidgets('$nome a $tamanho conserva as linhas do título e a altura da descrição', (tester) async {
+        await tester.binding.setSurfaceSize(tamanho);
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        const titulo = 'Flutter 1.2 Release - Continual updates to the framework';
+        const descricao = 'Flutter once again improves and makes updates.';
+        final medidas = <({int linhas, sdk.Rect titulo, double alturaDescricao, sdk.Rect primeira, sdk.Rect segunda})>[];
+        for (final construir in [original, copia]) {
+          await tester.pumpWidget(sdk.MaterialApp(
+            localizationsDelegates: const [origem.DefaultMaterialLocalizations.delegate],
+            home: origem.Theme(data: origem.ThemeData(), child: construir()),
+          ));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          final paragrafo = tester.renderObject<RenderParagraph>(find.text(titulo));
+          final caixas = paragrafo.getBoxesForSelection(
+            sdk.TextSelection(baseOffset: 0, extentOffset: titulo.length),
+          );
+          expect(caixas, isNotEmpty);
+          final limites = caixas.map((c) => c.toRect()).reduce((a, b) => a.expandToInclude(b))
+              .shift(paragrafo.localToGlobal(sdk.Offset.zero));
+          sdk.Rect miniatura(sdk.Color cor) {
+            final caixa = find.byWidgetPredicate((w) => w is sdk.Container && w.decoration == sdk.BoxDecoration(color: cor));
+            return tester.getRect(caixa);
+          }
+          medidas.add((
+            linhas: caixas.map((c) => c.top).toSet().length,
+            titulo: limites,
+            alturaDescricao: tester.getSize(find.text(descricao)).height,
+            primeira: miniatura(origem.Colors.pink),
+            segunda: miniatura(origem.Colors.blue),
+          ));
+          await tester.pumpWidget(const sdk.SizedBox());
+        }
+        final originalMedido = medidas.first, copiaMedida = medidas.last;
+        expect(copiaMedida.linhas, originalMedido.linhas, reason: 'linhas do título no segundo artigo');
+        expect(copiaMedida.titulo.left, closeTo(originalMedido.titulo.left, 1), reason: 'início do título');
+        expect(copiaMedida.titulo.right, closeTo(originalMedido.titulo.right, 1), reason: 'fim do título');
+        expect(copiaMedida.alturaDescricao, closeTo(originalMedido.alturaDescricao, 1), reason: 'altura no Expanded');
+        expect(originalMedido.primeira.size, const sdk.Size.square(100));
+        expect(originalMedido.segunda.top - originalMedido.primeira.top, 120);
+        expect(copiaMedida.primeira, originalMedido.primeira, reason: 'primeira miniatura');
+        expect(copiaMedida.segunda, originalMedido.segunda, reason: 'segunda miniatura');
+      });
+    }
+  }
+}
