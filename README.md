@@ -1,499 +1,499 @@
 # DartRAD IDE 1.4.1
 
-English: [README.en.md](README.en.md)
+Português: [README.pt.md](README.pt.md)
 
-IDE visual para Windows, feito em Flutter/Dart, ao estilo Delphi. Desenhas formulários com a
-paleta, o inspetor de objetos e o designer. O código dos eventos é escrito
-em Dart, e o resultado são apps Flutter para Windows, Android e Web.
+A Delphi-style visual IDE for Windows, written in Flutter/Dart. You design forms with the
+palette, the Object Inspector and the designer. Event code is written
+in Dart, and the result is Flutter apps for Windows, Android and Web.
 
-## Estado do projeto
+## Project status
 
-O código está aberto sob a [licença MIT](LICENSE) e o projeto está congelado: o desenvolvimento
-ativo está parado; contribuições e forks são bem-vindos.
+The source is open under the [MIT License](LICENSE) and the project is frozen: active development
+has stopped; contributions and forks are welcome.
 
-- Instaladores: <https://github.com/herbertalmeida64-coder/DartRAD-Studio>
-- Site: <https://dartrad.vbcsoftsuite.com>
+- Installers: <https://github.com/herbertalmeida64-coder/DartRAD-Studio>
+- Website: <https://dartrad.vbcsoftsuite.com>
 
-## Compilar
+## Building
 
-Precisas do Flutter para Windows (com as ferramentas C++ do Visual Studio):
+You need Flutter for Windows (with the Visual Studio C++ tools):
 
 ```powershell
 flutter pub get
 flutter run -d windows
 ```
 
-O instalador faz-se com o Inno Setup 6, a partir da pasta `installer/` (ver "Estrutura do código do IDE").
-O setup completo junta também o LaLa e as bibliotecas dele, que não fazem parte deste repositório.
+The installer is built with Inno Setup 6 from the `installer/` folder (see the section on the IDE code layout).
+The full setup also bundles LaLa and its libraries, which are not part of this repository.
 
-## Abrir
+## Opening
 
-Depois de `flutter build windows`:
+After `flutter build windows`:
 
 ```powershell
 & ".\build\windows\x64\runner\Release\dartrad_studio.exe"
 ```
 
-No ecrã inicial: **Projeto de exemplo** cria um formulário "Olá DartRAD" já
-com eventos. Também se pode abrir diretamente: `dartrad_studio.exe caminho\Projeto.radproj`.
+On the start screen: **Sample project** creates a "Hello DartRAD" form that already
+has events. You can also open a project directly: `dartrad_studio.exe caminho\Projeto.radproj`.
 
-## Como se usa (igual ao Delphi)
+## How to use it (same as Delphi)
 
 | Delphi | DartRAD |
 |---|---|
-| Clicar na paleta e depois no formulário | igual (Shift mantém o componente na paleta; duplo clique na paleta põe-no logo) |
-| Object Inspector (Properties / Events) | igual, com Anchors e Font expansíveis e o editor de listas (Items, Lines) |
-| Duplo clique num botão → `Button1Click` | cria `void button1Click(TComponent sender)` e abre o código |
-| F12 formulário/unidade | igual |
-| F9 executar | `flutter run -d windows`. Com a app aberta, F9 aplica as alterações a quente |
-| Ctrl+F9 compilar | `flutter build windows` (menu Executar também tem APK e Web) |
-| Ctrl+F2 parar | igual |
-| Align (alTop, alClient…) e Anchors | iguais, também no telemóvel |
+| Click the palette and then the form | same (Shift keeps the component selected in the palette; double-clicking the palette places it right away) |
+| Object Inspector (Properties / Events) | same, with expandable Anchors and Font and the list editor (Items, Lines) |
+| Double-click a button → `Button1Click` | creates `void button1Click(TComponent sender)` and opens the code |
+| F12 form/unit | same |
+| F9 run | `flutter run -d windows`. With the app running, F9 applies the changes hot |
+| Ctrl+F9 build | `flutter build windows` (the Run menu also has APK and Web) |
+| Ctrl+F2 stop | same |
+| Align (alTop, alClient…) and Anchors | same, also on the phone |
 
-No código, os componentes portam-se como na VCL:
+In code, components behave as in the VCL:
 
 ```dart
 void btnOkClick(TComponent sender) {
-  label1.caption = 'Olá, ${edit1.text}!';   // redesenha sozinho
+  label1.caption = 'Olá, ${edit1.text}!';   // redraws by itself
   listBox1.items.add(timeToStr(now()));
   if (checkBox1.checked) showMessage('Feito');
 }
 ```
 
-## Ficheiros de um projeto
+## Project files
 
 ```
 Projeto1/
-  Projeto1.radproj          projeto (formulários, título, formulário principal)
-  lib/main.dart             gerado
-  lib/rad/dartrad.dart      runtime (componentes TButton, TLabel… sobre Flutter)
-  lib/forms/form1.rform     desenho do formulário (como o .dfm), JSON
-  lib/forms/form1.g.dart    classe TForm1Base gerada (não editar)
-  lib/forms/form1.dart      o teu código: class TForm1 extends TForm1Base
-  windows/ android/ web/    criados pelo flutter create
+  Projeto1.radproj          project (forms, title, main form)
+  lib/main.dart             generated
+  lib/rad/dartrad.dart      runtime (TButton, TLabel… components on top of Flutter)
+  lib/forms/form1.rform     form design (like the .dfm), JSON
+  lib/forms/form1.g.dart    generated TForm1Base class (do not edit)
+  lib/forms/form1.dart      your code: class TForm1 extends TForm1Base
+  windows/ android/ web/    created by flutter create
 ```
 
-Um projeto DartRAD é um projeto Flutter normal: abre-se no VS Code e compila
-sem o DartRAD.
+A DartRAD project is a normal Flutter project: it opens in VS Code and builds
+without DartRAD.
 
-## Componentes
+## Components
 
 Standard: TMainMenu, TPopupMenu, TLabel, TButton, TIcon, TIconButton, TEdit, TMemo, TCheckBox, TComboBox, TListBox, TRadioGroup,
 TPanel, TGroupBox.
 
-- **Ícones Material** (Icon no TButton, TIcon, TIconButton): pelo nome do Flutter (church, menu_book,
-  play_arrow, com variantes _outlined/_rounded/_sharp); no inspetor, … abre a lista com pesquisa. O código
-  gerado escreve Icons.nome. No TIconButton, o Hint é a dica e o nome lido pelos leitores de ecrã.
-  `tool/gerar_icones.dart` refaz a lista do IDE depois de atualizar o Flutter.
-Additional: TSwitch, TProgressBar, TTrackBar, TImage, TPageControl (com TTabSheet), TStringGrid, TListView,
+- **Material icons** (Icon on TButton, TIcon, TIconButton): by their Flutter name (church, menu_book,
+  play_arrow, with _outlined/_rounded/_sharp variants); in the inspector, … opens the searchable list. The generated
+  code writes Icons.name. On TIconButton, the Hint is the tooltip and the name read by screen readers.
+  `tool/gerar_icones.dart` rebuilds the IDE's list after updating Flutter.
+Additional: TSwitch, TProgressBar, TTrackBar, TImage, TPageControl (with TTabSheet), TStringGrid, TListView,
 TBlocksView.
 
-- **TListView**: lista ligada a dados (`Reorderable` + `OnReorder` para mudar a ordem arrastando). Em código: `listView1.items = [TListItem(title:, subtitle:, icon:, imageUrl:,
-  trailing:, badge:, section:, data:)]`; `OnItemClick` com `itemIndex` e `selectedItem.data`. Itens fixos no inspetor
-  (`Lines`: `Título;Subtítulo`). Num contentor que flui é uma coluna; com altura fixa, desliza.
-- **TBlocksView**: conteúdo rico em blocos (`paragraph`, `heading`, `quote`, `list`, `image`), com as cores e a
-  letra do tema. Em código: `blocksView1.blocks = <lista JSON da API>`; no inspetor, `Lines` com `#`, `>` e `-`.
-- **TDateEdit** / **TTimeEdit**: data (`DateText` AAAA-MM-DD, `FirstDate`/`LastDate`; em código `date`) e hora
-  (`TimeText` HH:MM; em código `time`), no formato da língua, com calendário/relógio e × para apagar.
-- Campos com **ErrorText** e **HelperText** (TEdit, TMemo, TDateEdit, TTimeEdit); `MaxLength` também no TMemo.
-  `confirmDlg(titulo, mensagem, confirm: 'Apagar', destructive: true)` para ações perigosas.
-- **Opacity** em todos os componentes; **TImage.bytes** (imagem em memória, só em código) ganha à `Picture`.
-- **TChip** (etiqueta `ckLabel`, ação `ckAction`, filtro `ckFilter`) e **TSegmentedButton** (`Items`, `ItemIndex`,
-  `OnChange`; ícones em código com `icons`). `showSnackBar('Guardado', action: 'Desfazer', onAction: ...)` para
-  confirmações curtas.
-- Em linhas (TFlowPanel `fdRow`), os textos, botões com `AutoSize` e pílulas usam a largura do conteúdo, no máximo a
-  que sobra; o ícone fica ao meio do texto.
-- **TWidgetHost** (exceção): mostra um widget Flutter feito em código (`host.builder = (context) => ...`) para o que
-  não existe como componente (leitor da Bíblia, PDF, vídeo). No designer é uma caixa com o nome.
-- **TImage**: `Fit` (`ifCover`, `ifContain`…), `BorderRadius`; imagens da internet com espera e erro desenhados.
-  Para imagens protegidas: `Application.resolveImageUrl = (url) async => urlAssinado` e
-  `Application.imageHeaders = (url) => {...}` (no arranque; chaves nunca no `.rform`), ou `image1.headers`.
-Layout: TFlowPanel, TGridPanel, TScrollBox, TNavigationBar, TFormHost. System: TTimer, TColorDialog (e os das
-unidades opcionais: TOpenDialog, TAudioRecorder, TWindowTitle).
+- **TListView**: data-bound list (`Reorderable` + `OnReorder` to change the order by dragging). In code: `listView1.items = [TListItem(title:, subtitle:, icon:, imageUrl:,
+  trailing:, badge:, section:, data:)]`; `OnItemClick` with `itemIndex` and `selectedItem.data`. Fixed items in the inspector
+  (`Lines`: `Título;Subtítulo`). In a flowing container it is a column; with a fixed height, it scrolls.
+- **TBlocksView**: rich content in blocks (`paragraph`, `heading`, `quote`, `list`, `image`), with the theme's colors and
+  font. In code: `blocksView1.blocks = <JSON list from the API>`; in the inspector, `Lines` with `#`, `>` and `-`.
+- **TDateEdit** / **TTimeEdit**: date (`DateText` YYYY-MM-DD, `FirstDate`/`LastDate`; in code `date`) and time
+  (`TimeText` HH:MM; in code `time`), in the language's format, with a calendar/clock and × to clear.
+- Fields with **ErrorText** and **HelperText** (TEdit, TMemo, TDateEdit, TTimeEdit); `MaxLength` also on TMemo.
+  `confirmDlg(titulo, mensagem, confirm: 'Apagar', destructive: true)` for dangerous actions.
+- **Opacity** on all components; **TImage.bytes** (in-memory image, code only) takes precedence over `Picture`.
+- **TChip** (label `ckLabel`, action `ckAction`, filter `ckFilter`) and **TSegmentedButton** (`Items`, `ItemIndex`,
+  `OnChange`; icons in code with `icons`). `showSnackBar('Guardado', action: 'Desfazer', onAction: ...)` for
+  short confirmations.
+- In rows (TFlowPanel `fdRow`), texts, buttons with `AutoSize` and pills use the width of their content, at most the
+  width that is left; the icon is centered on the text.
+- **TWidgetHost** (exception): shows a Flutter widget built in code (`host.builder = (context) => ...`) for what
+  does not exist as a component (Bible reader, PDF, video). In the designer it is a box with the name.
+- **TImage**: `Fit` (`ifCover`, `ifContain`…), `BorderRadius`; internet images with drawn loading and error states.
+  For protected images: `Application.resolveImageUrl = (url) async => urlAssinado` and
+  `Application.imageHeaders = (url) => {...}` (at startup; keys never in the `.rform`), or `image1.headers`.
+Layout: TFlowPanel, TGridPanel, TScrollBox, TNavigationBar, TFormHost. System: TTimer, TColorDialog (and those from the
+optional units: TOpenDialog, TAudioRecorder, TWindowTitle).
 
-- **TColorDialog** (não visual): `if (await colorDialog1.execute()) panel1.color = colorDialog1.color;`. Amostras,
-  deslizantes R/G/B e hexadecimal; abre na cor que estiver em `Color`. Sem pacotes.
-- **TSegmentedButton** que não cabe na largura: cada segmento fica com a largura do seu texto e só os mais
-  compridos encolhem, com o texto em duas linhas.
+- **TColorDialog** (non-visual): `if (await colorDialog1.execute()) panel1.color = colorDialog1.color;`. Swatches,
+  R/G/B sliders and hexadecimal; opens on the color in `Color`. No packages.
+- **TSegmentedButton** that does not fit the width: each segment gets the width of its text and only the
+  longest ones shrink, with the text on two lines.
 
-- **Concha da aplicação**: um formulário com **TNavigationBar** (`alBottom`; destinos TNavItem com `Caption`,
-  `CaptionKey`, `Icon`, `SelectedIcon` e `Badge`; botão direito ▸ Novo destino) e **TFormHost** (`alClient`). No
-  `OnChange` da barra: `hostMain.form = <o formulário do destino>`. Os formulários já mostrados ficam vivos (o
-  OnCreate corre uma vez; ao voltar corre o OnShow). Em ecrãs largos (`WideBreakpoint`) a barra passa para cima com
-  texto.
-- **SemanticLabel** (todos os componentes): o que os leitores de ecrã dizem (imagens, ícones, cartões).
+- **Application shell**: a form with a **TNavigationBar** (`alBottom`; TNavItem destinations with `Caption`,
+  `CaptionKey`, `Icon`, `SelectedIcon` and `Badge`; right-click ▸ New destination) and a **TFormHost** (`alClient`). In the
+  bar's `OnChange`: `hostMain.form = <the destination's form>`. Forms already shown stay alive (OnCreate
+  runs once; when you come back, OnShow runs). On wide screens (`WideBreakpoint`) the bar moves to the top with
+  text.
+- **SemanticLabel** (all components): what screen readers say (images, icons, cards).
 
-- **TPageControl**: nasce com duas páginas; botão direito ▸ Nova página. No designer, clicar num
-  separador muda de página. Em código: `pageControl1.activePageIndex = 1` ou `tabSheet2.activate()`.
-  `TabsFill` reparte a largura da barra pelas abas e `TabBarMaxWidth` limita-a e centra-a.
-- **TStringGrid**: `stringGrid1.cell(c, r)` / `setCell(c, r, 'x')` (como `Cells[c, r]`). No inspetor,
-  `Rows` tem uma linha por fila com as células separadas por `;`. `Editing = True` deixa escrever.
-- **TRadioGroup**: `Items`, `ItemIndex`, `Columns`; `radioGroup1.text` dá a opção escolhida.
+- **TPageControl**: starts with two pages; right-click ▸ New page. In the designer, clicking a
+  tab switches page. In code: `pageControl1.activePageIndex = 1` or `tabSheet2.activate()`.
+  `TabsFill` spreads the bar's width across the tabs and `TabBarMaxWidth` limits it and centers it.
+- **TStringGrid**: `stringGrid1.cell(c, r)` / `setCell(c, r, 'x')` (like `Cells[c, r]`). In the inspector,
+  `Rows` has one line per row with the cells separated by `;`. `Editing = True` allows typing.
+- **TRadioGroup**: `Items`, `ItemIndex`, `Columns`; `radioGroup1.text` gives the chosen option.
 
-## Layout que flui (página Layout)
+## Flowing layout (Layout page)
 
-Para ecrãs que se adaptam a telemóvel, tablet, computador e letra grande. Nestes contentores os
-componentes ficam uns a seguir aos outros pela ordem da árvore Estrutura, com `Gap` entre eles e
-`Padding` à volta; `Left`/`Top` não contam. No designer, **arrastar muda a ordem** (e as setas
-sobem/descem um lugar); largar um componente de fora entra na posição do rato.
+For screens that adapt to phone, tablet, desktop and large text. In these containers the
+components are placed one after another in the order of the Structure tree, with `Gap` between them and
+`Padding` around them; `Left`/`Top` do not count. In the designer, **dragging changes the order** (and the arrows
+move one place up/down); dropping a component from outside inserts it at the mouse position.
 
-- **TScrollBox**: área que desliza na vertical, filhos em coluna. `MaxContentWidth` centra o
-  conteúdo em ecrãs largos; `OnRefresh` é o "puxar para atualizar" (se o procedimento for `async`,
-  o círculo de espera fica até acabar).
-- **TFlowPanel**: coluna (`fdColumn`) ou linha (`fdRow`), com `Wrap` para continuar na linha
-  seguinte. Numa linha, um filho com `Align = alClient` ocupa o espaço que sobra.
-- **TGridPanel**: grelha com `ColumnsPhone/Tablet/Desktop` (menos de 600 px, menos de 1000 px, a
-  partir de 1000 px da largura da própria grelha) ou `MinItemWidth`; `ItemHeight` e `CenterItems`.
-- Altura dos filhos: um `TLabel` (com `AutoSize`, o padrão) e um contentor que flui medem o
-  conteúdo; os outros usam o `Height`. Numa coluna, a largura é a do contentor (`AlignItems`).
-- Aspeto de caixa (TPanel e estes três): `BorderRadius`, `BorderColor`/`BorderWidth`, `Elevation`
-  (sombra) e `Color2`/`GradientAngle` (gradiente). Um TPanel com `OnClick` reage como um cartão.
+- **TScrollBox**: area that scrolls vertically, children in a column. `MaxContentWidth` centers the
+  content on wide screens; `OnRefresh` is "pull to refresh" (if the procedure is `async`,
+  the spinner stays until it finishes).
+- **TFlowPanel**: column (`fdColumn`) or row (`fdRow`), with `Wrap` to continue on the next
+  line. In a row, a child with `Align = alClient` takes the remaining space.
+- **TGridPanel**: grid with `ColumnsPhone/Tablet/Desktop` (less than 600 px, less than 1000 px,
+  1000 px and up, of the grid's own width) or `MinItemWidth`; `ItemHeight` and `CenterItems`.
+- Height of children: a `TLabel` (with `AutoSize`, the default) and a flowing container measure their
+  content; the others use `Height`. In a column, the width is the container's (`AlignItems`).
+- Box appearance (TPanel and these three): `BorderRadius`, `BorderColor`/`BorderWidth`, `Elevation`
+  (shadow) and `Color2`/`GradientAngle` (gradient). A TPanel with `OnClick` reacts like a card.
 
-## Tema, línguas e arranque da aplicação
+## Theme, languages and application startup
 
-Em Projeto ▸ Opções do projeto (guardado no `.radproj`, aplicado no `main.dart` gerado):
-- **Cor principal / secundária**, **fonte** (as famílias de `assets/fonts`, registadas sozinhas no
-  `pubspec.yaml` numa secção marcada; se o pubspec já tiver `fonts:` à mão, o DartRAD não mexe) e
-  **modo** do sistema / claro / escuro. O designer desenha com a cor principal e a fonte.
-- **Cores do tema** no inspetor: `clPrimary`, `clOnPrimary`, `clPrimaryContainer`, `clSurface`,
-  `clSurfaceContainer`, `clOnSurface`, `clOutline`… Seguem a cor principal e o modo escuro; as cores
-  fixas (`#RRGGBB`) não mudam.
-- **Arranque**: `app/arranque.dart#arrancar` = função `Future<void> arrancar()` em
-  `lib/app/arranque.dart`, corrida (com `await`) antes do primeiro formulário. É lá que se abre a
-  base de dados, se preparam serviços e se definem as línguas.
+In Project ▸ Project options (saved in the `.radproj`, applied in the generated `main.dart`):
+- **Primary / secondary color**, **font** (the families in `assets/fonts`, registered automatically in
+  `pubspec.yaml` in a marked section; if the pubspec already has a hand-written `fonts:`, DartRAD leaves it alone) and
+  system / light / dark **mode**. The designer draws with the primary color and the font.
+- **Theme colors** in the inspector: `clPrimary`, `clOnPrimary`, `clPrimaryContainer`, `clSurface`,
+  `clSurfaceContainer`, `clOnSurface`, `clOutline`… They follow the primary color and dark mode; fixed
+  colors (`#RRGGBB`) do not change.
+- **Startup**: `app/arranque.dart#arrancar` = function `Future<void> arrancar()` in
+  `lib/app/arranque.dart`, run (with `await`) before the first form. That is where you open the
+  database, set up services and define the languages.
 
-Em código (`Application`, normalmente no arranque ou no ecrã de definições; mudar volta a desenhar
-a aplicação):
-- `Application.themeMode = TThemeMode.tmDark`, `Application.textScale = 1.3` (multiplica a escala
-  do sistema), `Application.seedColor`, `Application.fontFamily`, ou `Application.lightTheme` /
-  `darkTheme` com um `ThemeData` feito à mão.
-- `Application.localizationsDelegates`, `supportedLocales`, `locale`; e `Application.translate =
-  (chave) => ...` para a **CaptionKey** dos componentes (o Caption escrito fica como reserva e é o
-  que o designer mostra).
-- `Application.builder` (embrulhar a app, por ex. com providers) e `Application.onRoute` /
-  `openRoute('/avisos/3')` para ligações diretas (na web, o endereço inicial vai para `onRoute`).
+In code (`Application`, usually at startup or on the settings screen; changing it redraws
+the application):
+- `Application.themeMode = TThemeMode.tmDark`, `Application.textScale = 1.3` (multiplies the system
+  scale), `Application.seedColor`, `Application.fontFamily`, or `Application.lightTheme` /
+  `darkTheme` with a hand-made `ThemeData`.
+- `Application.localizationsDelegates`, `supportedLocales`, `locale`; and `Application.translate =
+  (chave) => ...` for the components' **CaptionKey** (the written Caption stays as a fallback and is what
+  the designer shows).
+- `Application.builder` (to wrap the app, e.g. with providers) and `Application.onRoute` /
+  `openRoute('/avisos/3')` for deep links (on the web, the initial address goes to `onRoute`).
 
-## Projetos Flutter feitos fora do DartRAD
+## Flutter projects made outside DartRAD
 
-- **Ficheiro ▸ Abrir projeto Flutter existente…** (escolhe a pasta com o `pubspec.yaml`): o DartRAD cria o seu
-  `.radproj` em **modo adotado** e um `Form1`. Não toca no `lib/main.dart`, no runner do Windows nem nas fontes
-  do `pubspec`; só gere `lib/forms/` e `lib/rad/` (e acrescenta os pacotes das unidades opcionais que usares).
-- **Formulários DartRAD na tua app**: `Navigator.push(context, MaterialPageRoute(builder: (_) => TForm1().widget()))`;
-  no `MaterialApp` da app põe `navigatorKey: radNavigatorKey` (de `rad/dartrad.dart`) para o `showMessage`, o
-  `show()` e o `close()` funcionarem.
-- **Widgets da tua app num formulário DartRAD**: um **TWidgetHost** com `WidgetCode` (por ex. `HomeScreen()`) e os
-  `Imports` de que precisa (um por linha: `package:minha_app/screens/home.dart`). O DartRAD gera o `builder`.
-### Converter ecrãs Flutter para formulários DartRAD
+- **File ▸ Open existing Flutter project…** (choose the folder with the `pubspec.yaml`): DartRAD creates its
+  `.radproj` in **adopted mode** and a `Form1`. It does not touch `lib/main.dart`, the Windows runner or the fonts
+  in the `pubspec`; it only manages `lib/forms/` and `lib/rad/` (and adds the packages of the optional units you use).
+- **DartRAD forms in your app**: `Navigator.push(context, MaterialPageRoute(builder: (_) => TForm1().widget()))`;
+  in the app's `MaterialApp` set `navigatorKey: radNavigatorKey` (from `rad/dartrad.dart`) so that `showMessage`,
+  `show()` and `close()` work.
+- **Your app's widgets in a DartRAD form**: a **TWidgetHost** with `WidgetCode` (e.g. `HomeScreen()`) and the
+  `Imports` it needs (one per line: `package:minha_app/screens/home.dart`). DartRAD generates the `builder`.
+### Converting Flutter screens to DartRAD forms
 
-**Ficheiro ▸ Importar ecrãs Flutter…** (ou `dart run tool/importar_flutter.dart <pasta do projeto> <ecra.dart> ...`)
-lê os ficheiros `.dart` (com o `package:analyzer`, sem os compilar) e cria um formulário por ecrã público
-(`StatelessWidget` ou `State<...>`):
+**File ▸ Import Flutter screens…** (or `dart run tool/importar_flutter.dart <pasta do projeto> <ecra.dart> ...`)
+reads the `.dart` files (with `package:analyzer`, without compiling them) and creates one form per public screen
+(`StatelessWidget` or `State<...>`):
 
-- **Widgets → componentes**: Scaffold/AppBar (Caption, TitleBar), Column/Row/Wrap (TFlowPanel), ListView e
-  SingleChildScrollView (TScrollBox), Padding/Center/SizedBox/Container/Card (painéis com Padding, cor, cantos,
-  sombra), Expanded (alClient), Text (TLabel, com o estilo), botões (TButton, com ícone), IconButton, Icon,
-  TextField (TEdit/TMemo), Checkbox/Switch/…ListTile, Slider, Image.asset/network, ListTile, Divider, indicadores
-  de progresso. `SizedBox` espaçadores iguais viram `Gap`.
-- **Embrulhos** atravessados e traduzidos: SafeArea, Material, Tooltip (Hint), Opacity, Visibility (visible),
-  InkWell/GestureDetector (OnClick), ClipRRect (cantos), RefreshIndicator (OnRefresh); um widget próprio da app
-  com `children: [...]` vira contentor; um widget sem estado do mesmo ficheiro chamado sem argumentos é posto no
-  lugar. Fornecedores de estado (Provider, Consumer…) nunca se atravessam.
-- **Código**: campos e métodos do State vão para a unidade; `initState` → `formCreate`, `dispose` → `formClose`;
-  o código do `build()` antes do `return` vai para `_prepareBuild()` (as variáveis locais passam a campos); os
-  textos que dependem do estado vão para `_updateTexts()`, chamado ao abrir e onde havia `setState`; os
-  parâmetros do widget passam a campos `late`; os controllers dos TextField passam a `editX.text`.
-- **O que não converte** (LayoutBuilder, builders, slivers, listas geradas) fica num **TWidgetHost** com o
-  código original; as declarações privadas do ficheiro são copiadas para a unidade e os imports relativos
-  reescritos, para compilar.
-- **Relatório** `importacao_AAAAMMDD_HHMM.md` com a percentagem convertida e a lista do que rever. Ficheiros de
-  fora de `lib/` são copiados para `lib/importado/`.
+- **Widgets → components**: Scaffold/AppBar (Caption, TitleBar), Column/Row/Wrap (TFlowPanel), ListView and
+  SingleChildScrollView (TScrollBox), Padding/Center/SizedBox/Container/Card (panels with Padding, color, corners,
+  shadow), Expanded (alClient), Text (TLabel, with the style), buttons (TButton, with icon), IconButton, Icon,
+  TextField (TEdit/TMemo), Checkbox/Switch/…ListTile, Slider, Image.asset/network, ListTile, Divider, progress
+  indicators. Equal `SizedBox` spacers become `Gap`.
+- **Wrappers** passed through and translated: SafeArea, Material, Tooltip (Hint), Opacity, Visibility (visible),
+  InkWell/GestureDetector (OnClick), ClipRRect (corners), RefreshIndicator (OnRefresh); a widget of the app's own
+  with `children: [...]` becomes a container; a stateless widget from the same file called without arguments is put in
+  its place. State providers (Provider, Consumer…) are never passed through.
+- **Code**: the State's fields and methods go to the unit; `initState` → `formCreate`, `dispose` → `formClose`;
+  the `build()` code before the `return` goes to `_prepareBuild()` (local variables become fields); the
+  texts that depend on state go to `_updateTexts()`, called on open and wherever there was a `setState`; the
+  widget's parameters become `late` fields; the TextField controllers become `editX.text`.
+- **What does not convert** (LayoutBuilder, builders, slivers, generated lists) stays in a **TWidgetHost** with the
+  original code; the file's private declarations are copied to the unit and the relative imports
+  rewritten, so it compiles.
+- **Report** `importacao_AAAAMMDD_HHMM.md` with the converted percentage and the list of what to review. Files from
+  outside `lib/` are copied to `lib/importado/`.
 
-Medido em ecrãs de uma app real: Configurações 85 %, A nossa igreja 63 %, Privacidade e Sobre 100 %, e o
-código gerado compila sem erros dentro do projeto.
-## Unidades opcionais (componentes com pacotes próprios)
+Measured on screens of a real app: Configurações 85 %, A nossa igreja 63 %, Privacidade and Sobre 100 %, and the
+generated code compiles without errors inside the project.
+## Optional units (components with their own packages)
 
-Alguns componentes precisam de um pacote do pub.dev. Para não pesarem em todos os projetos, vivem numa
-**unidade opcional** (`lib/runtime/dartrad_<unidade>.dart`): ao gravar, o DartRAD copia-a para `lib/rad/` e
-acrescenta o pacote às `dependencies` do `pubspec.yaml` **só** nos projetos que usam o componente; o código
-gerado importa-a só nos formulários que o usam. Tabela em `radUnits` (`lib/core/meta.dart`).
+Some components need a package from pub.dev. So that they do not weigh on every project, they live in an
+**optional unit** (`lib/runtime/dartrad_<unidade>.dart`): on save, DartRAD copies it to `lib/rad/` and
+adds the package to the `dependencies` in `pubspec.yaml` **only** in the projects that use the component; the generated
+code imports it only in the forms that use it. Table in `radUnits` (`lib/core/meta.dart`).
 
-- `audio`: **TAudioPlayer** (`just_audio`): tocar/pausa, ↺/↻ `SkipSeconds`, barra de posição, velocidade;
-  `Url`, `Title`, `AutoPlay`; em código `play()`, `pause()`, `seek()`, `resolveUrl` (URLs assinados),
-  `headers`; evento `OnStateChange` (`state`, `position`, `duration`).
+- `audio`: **TAudioPlayer** (`just_audio`): play/pause, ↺/↻ `SkipSeconds`, position bar, speed;
+  `Url`, `Title`, `AutoPlay`; in code `play()`, `pause()`, `seek()`, `resolveUrl` (signed URLs),
+  `headers`; `OnStateChange` event (`state`, `position`, `duration`).
 
-- `files`: **TOpenDialog** (`file_picker`, não visual): `Filter` (`jpg;png;pdf`), `Title`, `Multiple`;
+- `files`: **TOpenDialog** (`file_picker`, non-visual): `Filter` (`jpg;png;pdf`), `Title`, `Multiple`;
   `if (await openDialog1.execute()) { final bytes = await openDialog1.files.first.readBytes(); }`.
-- `recorder`: **TAudioRecorder** (`record`, não visual): grava AAC/.m4a; `start()` (false sem microfone),
-  `pause()`, `resume()`, `stop()` → caminho, `cancel()`; `elapsed`, `level`; `MaxSeconds`, `BitRate`, `Mono`;
-  eventos `OnTick` e `OnStateChange`.
-- `window`: **TWindowTitle** (`ffi`, Dart puro, sem plugin nativo; não visual): no formulário principal, mantém o
-  título da janela do Windows igual ao `Caption` (muda com o código e com a língua); `Title` fixa outro texto.
-  Na web muda o título do separador. É a primeira unidade com dois ficheiros (`RadUnit.extra`): o
-  `dartrad_window_win.dart` tem o `dart:ffi` e só é importado onde ele existe, para a web continuar a compilar.
+- `recorder`: **TAudioRecorder** (`record`, non-visual): records AAC/.m4a; `start()` (false without a microphone),
+  `pause()`, `resume()`, `stop()` → path, `cancel()`; `elapsed`, `level`; `MaxSeconds`, `BitRate`, `Mono`;
+  `OnTick` and `OnStateChange` events.
+- `window`: **TWindowTitle** (`ffi`, pure Dart, no native plugin; non-visual): on the main form, keeps the
+  Windows window title equal to the `Caption` (it changes with the code and with the language); `Title` sets a different fixed text.
+  On the web it changes the tab title. It is the first unit with two files (`RadUnit.extra`): the
+  `dartrad_window_win.dart` has the `dart:ffi` and is only imported where it exists, so the web keeps compiling.
 
-Ferramentas de linha de comandos que gravam projetos: `ProjectIO(tool, runtime, unitSources:
+Command-line tools that save projects: `ProjectIO(tool, runtime, unitSources:
 ProjectIO.unitSourcesFrom(<pasta do DartRAD>))`.
 
 ## Menus
 
-Põe um **TMainMenu** no formulário e faz duplo clique nele (ou botão direito ▸ Editor de menus):
-novo item, subitem, separador, subir/descer, mudar de nível. Cada item tem Caption (`&` marca a
-letra de Alt, `-` é separador), Name, ShortCut (`Ctrl+S`, `Ctrl+Shift+N`, `F5`…), Checked e
-Enabled. Como no Delphi, **clicar num item do menu no designer cria o seu OnClick** e abre o código.
-Na app, a barra de menus aparece por baixo do título e os atalhos funcionam. Para fechar a app:
+Put a **TMainMenu** on the form and double-click it (or right-click ▸ Menu editor…):
+new item, subitem, separator, move up/down, change level. Each item has Caption (`&` marks the
+Alt letter, `-` is a separator), Name, ShortCut (`Ctrl+S`, `Ctrl+Shift+N`, `F5`…), Checked and
+Enabled. As in Delphi, **clicking a menu item in the designer creates its OnClick** and opens the code.
+In the app, the menu bar appears below the title and the shortcuts work. To close the app:
 `Application.terminate()`.
 
-**TPopupMenu** (menu de contexto): os itens fazem-se no mesmo editor. Depois escolhe-se o menu na propriedade
-`PopupMenu` de cada controlo que o deve abrir (clique direito do rato, toque longo no telemóvel). `OnPopup` corre
-antes de abrir (`popupMenu1.popupComponent` diz em que controlo foi); em código, `popupMenu1.popup(x, y)`.
+**TPopupMenu** (context menu): the items are made in the same editor. Then you choose the menu in the
+`PopupMenu` property of each control that should open it (right mouse click, long press on the phone). `OnPopup` runs
+before it opens (`popupMenu1.popupComponent` tells which control it was on); in code, `popupMenu1.popup(x, y)`.
 
 ## Code Insight
 
-No editor de código, ao escrever `button1.` aparece a lista de propriedades, métodos e eventos;
-continua a escrever para filtrar, setas para escolher, Enter ou Tab para inserir, Esc para fechar.
-Funciona em cadeia (`listBox1.items.`), com `sender.` e `Application.`. **Ctrl+Espaço** lista os
-componentes do formulário, as rotinas (`showMessage`, `intToStr`…) e as cores.
+In the code editor, when you type `button1.` the list of properties, methods and events appears;
+keep typing to filter, arrows to choose, Enter or Tab to insert, Esc to close.
+It works in chains (`listBox1.items.`), with `sender.` and `Application.`. **Ctrl+Space** lists the
+form's components, the routines (`showMessage`, `intToStr`…) and the colors.
 
-## Mudar de contentor e `uses` automático
+## Changing container and automatic `uses`
 
-- Arrastar um componente e largá-lo dentro de um painel, GroupBox ou página muda-lhe o contentor
-  (Ctrl+Z desfaz). Largá-lo no fundo do formulário tira-o do painel.
-- Como o `uses` do Delphi: ao gravar, se o código de um formulário usa `TForm2`, o DartRAD
-  acrescenta `import 'form2.dart';` sozinho.
+- Dragging a component and dropping it inside a panel, GroupBox or page changes its container
+  (Ctrl+Z undoes it). Dropping it on the form's background takes it out of the panel.
+- Like Delphi's `uses`: on save, if a form's code uses `TForm2`, DartRAD
+  adds `import 'form2.dart';` by itself.
 
-## Assistente
+## Assistant
 
-Painel à direita (Ver ▸ Mostrar o assistente, ou **Ctrl+Shift+A**), com dois motores em
-separadores: **LaLa** (o padrão, local e grátis) e **Claude** (API, com os teus créditos).
-Opções em Ferramentas ▸ Assistente…
+Panel on the right (View ▸ Show the assistant, or **Ctrl+Shift+A**), with two engines in
+tabs: **LaLa** (the default, local and free) and **Claude** (API, with your credits).
+Options in Tools ▸ Assistant…
 
-### LaLa (padrão)
+### LaLa (default)
 
-O LaLa do IDE (OpenJarvis modificado) fala direto com o Ollama deste PC (`127.0.0.1:11434`). Nada sai do PC. No IDE é só a
-conversa no painel, as bibliotecas e os formulários; o LaLa completo, com voz, instala-se à parte:
-[página do LaLa](https://lala.vbcsoftsuite.com/pt/).
+LaLa in the IDE (a modified OpenJarvis) talks directly to Ollama on this PC (`127.0.0.1:11434`). Nothing leaves the PC.
+In the IDE it is only the chat in the panel, the libraries and the forms; the full LaLa, with voice, installs separately:
+[LaLa page](https://lala.vbcsoftsuite.com/).
 
-- **Ollama**: o painel mostra o estado e os modelos. Se o Ollama não responder, abre-o e carrega em
-  "Tentar de novo".
-- **Como responde**: antes de cada pergunta pesquisa na biblioteca (com o tipo do componente
-  selecionado) e manda ao modelo local as instruções do DartRAD, o resumo do projeto, o código do
-  formulário aberto e os trechos encontrados. A resposta traz código para "copiar" ou "inserir no
-  código"; o LaLa **não altera o projeto sozinho** (isso é com o Claude).
-- **Modelo**: `qwen3:4b` por omissão; a lista do painel vem do Ollama.
-- **Biblioteca (RAG)**: os índices do LaLa (`gui\rag.py`: SQLite, palavras BM25 + vetores do
-  `qwen3-embedding:0.6b`) ficam no perfil do IDE, `%LOCALAPPDATA%\DartRAD\lala`. Ativas por omissão:
-  - *Flutter e Dart*, em `C:\VBC SoftSuite\LaLa\acervo`: a documentação oficial do Flutter
-    (`flutter/website`, com os exemplos do cookbook), a do Dart (`dart-lang/site-www`), os exemplos
-    oficiais (`flutter/samples`) e os READMEs dos pacotes oficiais (`flutter/packages`);
-  - *DartRAD IDE*: o manual, a referência dos componentes e o runtime comentado.
-  **Atualizar os índices…** reindexa só o que mudou, com o progresso nas Mensagens.
-  A pesquisa por palavras funciona logo; os vetores (pesquisa por significado) demoram, sobretudo
-  se a placa estiver ocupada com outro modelo.
-- O Claude também ganha a ferramenta `pesquisar_biblioteca`, para confirmar uma API antes de a usar.
+- **Ollama**: the panel shows its status and models. If Ollama does not answer, open it and press
+  "Try again".
+- **How it answers**: before each question it searches the library (with the type of the selected
+  component) and sends the local model the DartRAD instructions, the project summary, the code of the
+  open form and the excerpts it found. The answer comes with code to "Copy" or "Insert into the
+  code"; LaLa **does not change the project by itself** (that is Claude's job).
+- **Model**: `qwen3:4b` by default; the list in the panel comes from Ollama.
+- **Library (RAG)**: LaLa's indexes (`gui\rag.py`: SQLite, BM25 words + vectors from
+  `qwen3-embedding:0.6b`) are in the IDE's profile, `%LOCALAPPDATA%\DartRAD\lala`. Enabled by default:
+  - *Flutter and Dart*, in `C:\VBC SoftSuite\LaLa\acervo`: the official Flutter documentation
+    (`flutter/website`, with the cookbook examples), the Dart one (`dart-lang/site-www`), the official
+    samples (`flutter/samples`) and the READMEs of the official packages (`flutter/packages`);
+  - *DartRAD IDE*: the manual, the component reference and the commented runtime.
+  **Update the indexes…** reindexes only what changed, with the progress in Messages.
+  Word search works right away; the vectors (search by meaning) take time, especially
+  if the graphics card is busy with another model.
+- Claude also gets the `pesquisar_biblioteca` tool, to check an API before using it.
 
 ### Claude
 
-O Claude vê o projeto aberto e pode desenhar formulários, escrever procedimentos de evento,
-corrigir erros de compilação (corre o `flutter analyze` sozinho) e explicar código. Usa os **teus
-créditos de API**.
+Claude sees the open project and can design forms, write event procedures,
+fix build errors (it runs `flutter analyze` by itself) and explain code. It uses **your
+API credits**.
 
-- **Chave**: Ferramentas ▸ Assistente… ▸ Claude ▸ cola a chave de console.anthropic.com. Fica
-  encriptada com a proteção de dados do Windows (só a tua conta a lê) em
-  `%APPDATA%\DartRAD\assistente.json`. Se existir a variável `ANTHROPIC_API_KEY`, usa essa.
-- **Modelo**: Claude Opus 5.5 por omissão (US$ 4 / 20 por milhão de tokens de entrada/saída);
-  Sonnet 5.5 e Haiku 5.5 são mais baratos, Fable 5.2 é o mais capaz. O painel mostra o custo
-  estimado da última resposta e da sessão. As instruções e o histórico vão em cache, o que torna as
-  conversas longas bem mais baratas.
-- **Esforço**: `high` por omissão (bom para desenhar e programar); `low` para perguntas simples.
-- **Desfazer**: cada alteração do assistente desfaz-se com Ctrl+Z, ou de uma vez com
-  "Reverter as alterações desta resposta". Nas opções podes deixá-lo só a ler e sugerir.
-- **Recusas**: nos modelos que o suportam está ligado o recurso automático (`fallbacks: "default"`):
-  se o modelo recusar um pedido por engano, a API tenta outro modelo na mesma chamada.
-- Blocos de código na resposta têm "copiar" e "inserir no código" (no cursor do editor).
+- **Key**: Tools ▸ Assistant… ▸ Claude ▸ paste the key from console.anthropic.com. It is stored
+  encrypted with Windows data protection (only your account can read it) in
+  `%APPDATA%\DartRAD\assistente.json`. If the `ANTHROPIC_API_KEY` variable exists, it uses that one.
+- **Model**: Claude Opus 5.5 by default (US$ 4 / 20 per million input/output tokens);
+  Sonnet 5.5 and Haiku 5.5 are cheaper, Fable 5.2 is the most capable. The panel shows the estimated
+  cost of the last answer and of the session. The instructions and the history are cached, which makes
+  long conversations much cheaper.
+- **Effort**: `high` by default (good for designing and coding); `low` for simple questions.
+- **Undo**: each change by the assistant is undone with Ctrl+Z, or all at once with
+  "Revert the changes of this answer". In the options you can set it to only read and suggest.
+- **Refusals**: on the models that support it, automatic fallback is enabled (`fallbacks: "default"`):
+  if the model refuses a request by mistake, the API tries another model in the same call.
+- Code blocks in the answer have "Copy" and "Insert into the code" (at the editor's cursor).
 
-### Ligar outros agentes
+### Connecting other agents
 
-**Para fora (o assistente consulta outros agentes):** Ferramentas ▸ Assistente… ▸ Agentes
-externos. Dois tipos: *API do Claude* (outro Claude com outra chave, modelo ou instruções) e
-*Webhook JSON* (qualquer serviço que receba `POST {"pergunta": "..."}` e responda
-`{"resposta": "..."}`). O Claude passa a ter a ferramenta `consultar_agente`.
+**Outward (the assistant consults other agents):** Tools ▸ Assistant… ▸ External
+agents. Two types: *Claude API* (another Claude with another key, model or instructions) and
+*JSON webhook* (any service that accepts `POST {"pergunta": "..."}` and answers
+`{"resposta": "..."}`). Claude then has the `consultar_agente` tool.
 
-**Para dentro (outros agentes usam o DartRAD):** separador *API local*. Liga um servidor só em
-`127.0.0.1`, protegido por token, com:
-- **MCP** em `/mcp` (Claude Code, Claude Desktop e outros clientes MCP). Para o Claude Code:
+**Inward (other agents use DartRAD):** *Local API* tab. It starts a server only on
+`127.0.0.1`, protected by a token, with:
+- **MCP** at `/mcp` (Claude Code, Claude Desktop and other MCP clients). For Claude Code:
   `claude mcp add --transport http dartrad http://127.0.0.1:47800/mcp --header "Authorization: Bearer <token>"`
-  (o diálogo copia o comando com o token).
+  (the dialog copies the command with the token).
 - **REST**: `GET /api`, `GET /api/estado`, `POST /api/assistente {"mensagem": "..."}`,
   `POST /api/ferramentas/<nome>`.
-O agente ligado tem as mesmas ferramentas do assistente (ver o projeto, pôr componentes, escrever
-eventos, verificar) e `perguntar_assistente` para falar com o Claude do IDE.
+The connected agent has the same tools as the assistant (see the project, place components, write
+events, check) and `perguntar_assistente` to talk to the IDE's Claude.
 
-### Testar sem gastar créditos
+### Testing without spending credits
 
-`dart run tool/api_falsa.dart 47911` arranca uma API falsa com uma conversa fixa; depois
-`$env:DARTRAD_API_URL="http://127.0.0.1:47911"; $env:ANTHROPIC_API_KEY="falsa"` e abrir o IDE.
-`--ask "texto"` envia uma mensagem ao arrancar (útil com `--screenshot`).
+`dart run tool/api_falsa.dart 47911` starts a fake API with a fixed conversation; then
+`$env:DARTRAD_API_URL="http://127.0.0.1:47911"; $env:ANTHROPIC_API_KEY="falsa"` and open the IDE.
+`--ask "texto"` sends a message at startup (useful with `--screenshot`).
 
-## Seleção múltipla e alinhamento
+## Multiple selection and alignment
 
-- Shift+clique (ou Ctrl+clique) junta componentes à seleção (só do mesmo contentor, como no Delphi).
-- Arrastar no fundo do formulário seleciona por retângulo. Dentro de um contentor (painel, grupo, TScrollBox…):
-  Ctrl+arrastar, ou só arrastar se o contentor não se move (Align diferente de alNone, uma TTabSheet). Ctrl+A
-  seleciona todos os irmãos.
-- Com vários selecionados: arrastar move todos, Del apaga todos, Ctrl+C/Ctrl+V copia todos, e o
-  inspetor mostra as propriedades comuns (mudar uma muda em todos).
-- Barra de alinhamento (por cima do designer) e Editar ▸ Alinhar: esquerda, direita, centros, cima,
-  baixo, espaçar igualmente, mesma largura/altura, centrar no contentor. O primeiro selecionado é a referência.
+- Shift+click (or Ctrl+click) adds components to the selection (only from the same container, as in Delphi).
+- Dragging on the form's background selects by rectangle. Inside a container (panel, group box, TScrollBox…):
+  Ctrl+drag, or just drag if the container does not move (Align other than alNone, a TTabSheet). Ctrl+A
+  selects all siblings.
+- With several selected: dragging moves them all, Del deletes them all, Ctrl+C/Ctrl+V copies them all, and the
+  inspector shows the common properties (changing one changes it in all).
+- Alignment bar (above the designer) and Edit ▸ Align: left, right, centers, top,
+  bottom, space equally, same width/height, center in the container. The first selected is the reference.
 
-## Estilo visual
+## Visual style
 
-Projeto ▸ Opções do projeto ▸ **Material** (moderno) ou **Windows clássico** (relevos 3D como o
-Delphi 7: botões, caixas afundadas, grelhas, separadores, barra de progresso aos blocos). Aplica-se
-ao designer e à aplicação compilada (`Application.run(style: TRadStyle.rsClassic)`).
+Project ▸ Project options ▸ **Material** (modern) or **Classic Windows** (3D bevels like
+Delphi 7: buttons, sunken boxes, grids, tabs, block progress bar). It applies
+to the designer and to the compiled application (`Application.run(style: TRadStyle.rsClassic)`).
 
-## Estrutura do código do IDE
+## IDE code structure
 
-- `lib/runtime/dartrad.dart`: componentes, layout Align/Anchors, `Application`, `showMessage`.
-  O mesmo ficheiro desenha o designer e corre nas apps, por isso o que se vê no designer é o que se obtém na app.
-- `lib/core/`: Dart puro. Metadados, modelo, gerador de código, criar/abrir/gravar, chamadas ao `flutter`.
-- `lib/ide/`: estado do IDE (`StudioController`), ligação aos componentes.
-- `lib/ui/`: designer, inspetor, paleta, editor de código, janela principal.
-- `tool/criar_exemplo.dart`: cria o projeto de exemplo pela linha de comandos (`--galeria`, `--classico`).
-- `tool/teste_execucao.dart`: testa executar → reinício a quente → parar.
-- `lib/assistant/`: o assistente (Claude por HTTP, LaLa em `jarvis.dart`, ferramentas, API local).
-- `tool/jarvis_biblioteca.py` e `tool/jarvis_indexar.py`: pesquisam e indexam as bibliotecas com o
-  `rag.py` do LaLa (correm com o Python do ambiente do LaLa; vão dentro do executável).
+- `lib/runtime/dartrad.dart`: components, Align/Anchors layout, `Application`, `showMessage`.
+  The same file draws the designer and runs in the apps, so what you see in the designer is what you get in the app.
+- `lib/core/`: pure Dart. Metadata, model, code generator, create/open/save, calls to `flutter`.
+- `lib/ide/`: IDE state (`StudioController`), link to the components.
+- `lib/ui/`: designer, inspector, palette, code editor, main window.
+- `tool/criar_exemplo.dart`: creates the sample project from the command line (`--galeria`, `--classico`).
+- `tool/teste_execucao.dart`: tests run → hot restart → stop.
+- `lib/assistant/`: the assistant (Claude over HTTP, LaLa in `jarvis.dart`, tools, local API).
+- `tool/jarvis_biblioteca.py` and `tool/jarvis_indexar.py`: search and index the libraries with
+  LaLa's `rag.py` (they run with the Python of LaLa's environment; they ship inside the executable).
 
-Instalador: `powershell -ExecutionPolicy Bypass -File installer\compilar_setup.ps1` (precisa do Flutter e do
-Inno Setup 6). Um só comando compila o IDE, prepara as bibliotecas do LaLa, corre o `ISCC` e confere o
-resultado. Sai `installer\Output\DartRAD_IDE_<versão>_setup.exe`: instala por utilizador, sem pedir
-administrador, em `C:\VBC SoftSuite\DartRAD IDE` (uma atualização fica na pasta onde o IDE já estava), com
-atalho opcional e associação dos `.radproj`.
+Installer: `powershell -ExecutionPolicy Bypass -File installer\compilar_setup.ps1` (needs Flutter and Inno
+Setup 6). A single command builds the IDE, prepares the LaLa libraries, runs `ISCC` and checks the result. The
+output is `installer\Output\DartRAD_IDE_<version>_setup.exe`: it installs per user, without asking for
+administrator rights, in `C:\VBC SoftSuite\DartRAD IDE` (an update stays in the folder where the IDE already
+was), with an optional shortcut and `.radproj` file association.
 
-O setup traz o IDE e, se for escolhido, o LaLa. As ferramentas descarregam-se durante a instalação, só as que
-faltam, e conferem-se por SHA-256 (o instalador da Microsoft, pela assinatura):
-- **Flutter SDK** (por omissão): em `<app>\flutter`. O IDE usa primeiro o Flutter escolhido nas Opções, depois
-  este, o que o setup encontrou no computador e o do PATH.
-- **Git portátil** (por omissão): em `<app>\git`. O Flutter precisa dele.
-- **Ferramentas C++ do Visual Studio**: para compilar apps Windows. O instalador é o da Microsoft e pede
-  administrador.
-- **LaLa**: em `C:\VBC SoftSuite\LaLa`, ao lado do IDE, com as bibliotecas e os índices já feitos, sem modelos
-  nem dados pessoais, e com o Python, o uv e o Ollama, se faltarem. No fim, o "Configurar o LaLa" cria o
-  ambiente Python e descarrega os modelos, perguntando antes.
+Setup carries the IDE and, if selected, LaLa. The tools are downloaded during installation, only the missing
+ones, and checked by SHA-256 (Microsoft's installer, by its signature):
+- **Flutter SDK** (default): in `<app>\flutter`. The IDE first uses the Flutter chosen in Options, then this one,
+  the one setup found on the computer and the one on the PATH.
+- **Portable Git** (default): in `<app>\git`. Flutter needs it.
+- **Visual Studio C++ tools**: to build Windows apps. The installer is Microsoft's and asks for administrator
+  rights.
+- **LaLa**: in `C:\VBC SoftSuite\LaLa`, next to the IDE, with the libraries and indexes already built, without
+  models or personal data, and with Python, uv and Ollama if they are missing. At the end, "Configurar o LaLa"
+  (set up LaLa) creates the Python environment and downloads the models, asking first.
 
-No fim, avisa se faltar o Flutter, o Git ou as ferramentas de C++. O pacote do LaLa que vai no setup muda-se com
-`-Definir LaLaSrc=<pasta>`; as outras definições só valem num setup de teste (`-Teste`). O setup que se publica
-faz-se com `installer\compilar_pasta_neutra.ps1`, que copia o commit para uma pasta neutra, compila lá e recusa um
-build com caminhos de desenvolvimento.
+At the end, it warns if Flutter, Git or the C++ tools are missing. The LaLa package that goes into the setup is changed
+with `-Definir LaLaSrc=<folder>`; the other definitions only work in a test setup (`-Teste`). The setup that is
+published is made with `installer\compilar_pasta_neutra.ps1`, which copies the commit to a neutral folder, builds it
+there and refuses a build with development paths.
 
-**Desinstalar e a pasta do LaLa:** até à 1.3.0, inclusive, desinstalar apaga a pasta inteira do LaLa
-(`C:\VBC SoftSuite\LaLa`), mesmo com ficheiros da pessoa; copia-a antes. A versão da
-Microsoft Store não faz isto. A 1.4 tira só os ficheiros que
-instala. Num LaLa que não seja nosso, o setup não altera nem apaga ficheiros: só limita o acesso à pasta à conta de
-quem instala, ao SYSTEM e aos Administradores, mesmo que não escolhas o LaLa. Outras contas deste Windows podem deixar de
-o conseguir abrir. O setup só te avisa antes se escolheres o componente LaLa; sem ele, ou numa instalação silenciosa, não
-aparece aviso. As bibliotecas que o DartRAD IDE instala (`acervo\dartrad` e
-`acervo\flutter-dart`) são substituídas e removidas por inteiro, ao atualizar e ao desinstalar. Não guardes ficheiros teus
-lá dentro: põe-nos noutra pasta, ao lado. Limite: se uma versão da 1.0.2 à 1.3.0 instalou o LaLa por cima de um que
-já lá estava, a 1.4 não os distingue e tira os nossos ficheiros pelo nome; os outros ficam.
-Nesse caso, copia a pasta antes de atualizar ou de desinstalar.
+**Uninstalling and the LaLa folder:** up to and including 1.3.0, uninstalling deletes the whole folder of LaLa
+(`C:\VBC SoftSuite\LaLa`), even with the person's own files; copy it first. The
+Microsoft Store version does not do this. 1.4 only removes the files it installs.
+In a LaLa that is not ours, setup does not change or delete files: it only limits access to the folder to the account
+that installs, SYSTEM and Administrators, even if you do not select LaLa. Other accounts on this Windows PC may no longer be
+able to open it. Setup only warns you first if you select the LaLa component; without it, or in a silent installation, no
+warning appears. The libraries that DartRAD IDE installs (`acervo\dartrad` and
+`acervo\flutter-dart`) are replaced and removed as a whole, when updating and when uninstalling. Do not keep files of yours
+in there: put them in another folder, next to them. Limit: if a version from 1.0.2 to 1.3.0 installed LaLa on top of
+one that was already there, 1.4 cannot tell them apart and removes our files by name; the others stay.
+In that case, copy the folder before you update or uninstall.
 
-Ao mudar de versão, atualizar `pubspec.yaml`, `kIdeVersion` (`lib/ui/dialogs.dart`) e `AppVersion` no `.iss`.
+When changing version, update `pubspec.yaml`, `kIdeVersion` (`lib/ui/dialogs.dart`) and `AppVersion` in the `.iss`.
 
-Testes: `flutter test` (núcleo, layout, designer: colocar, arrastar, duplo clique, undo, seleção múltipla, alinhamento, PageControl, estilo clássico, assistente com API falsa, LaLa com um Ollama falso e, se o LaLa
-estiver instalado, a pesquisa verdadeira no `rag.py`).
+Tests: `flutter test` (core, layout, designer: placing, dragging, double-click, undo, multiple selection, alignment, PageControl, classic style, assistant with a fake API, LaLa with a fake Ollama and, if LaLa
+is installed, the real search in `rag.py`).
 
-## Tema e disposição
+## Theme and layout
 
-Ver ▸ Tema ▸ Claro, Escuro ou **Seguir o Windows** (o botão lua/sol no canto superior direito
-alterna entre claro e escuro). O tema, os tamanhos dos painéis e se o assistente está à vista ficam
-guardados em `%APPDATA%\DartRAD\settings.json`. `--theme dark|light|system` muda só nessa sessão.
+View ▸ Theme ▸ Light, Dark or **Follow Windows** (the moon/sun button in the top right corner
+toggles between light and dark). The theme, the panel sizes and whether the assistant is visible are
+saved in `%APPDATA%\DartRAD\settings.json`. `--theme dark|light|system` changes it only for that session.
 
-## Inspetor de objetos pelo teclado
+## Object Inspector from the keyboard
 
-Como no Delphi: **F11** leva o foco ao inspetor. **↑ ↓** mudam de propriedade (também a meio de
-uma edição, gravando), PgUp/PgDn/Home/End saltam, **→ ←** abrem e fecham grupos (Font, Anchors).
-**Enter** alterna True/False, percorre os valores de Align/Style/..., abre o editor de listas ou de
-cores e, nos eventos, cria o procedimento. **Começar a escrever** substitui o valor; **Esc** repõe-o.
-A linha ativa fica lembrada ao mudar de componente e o rodapé explica-a: tipo, valor predefinido e
-para que serve.
+As in Delphi: **F11** moves the focus to the inspector. **↑ ↓** change property (also in the middle of
+an edit, saving it), PgUp/PgDn/Home/End jump, **→ ←** expand and collapse groups (Font, Anchors).
+**Enter** toggles True/False, cycles through the values of Align/Style/..., opens the list or
+color editor and, on events, creates the procedure. **Starting to type** replaces the value; **Esc** restores it.
+The active row is remembered when you switch component and the footer explains it: type, default value and
+what it is for.
 
-## Testar a app com um guião (`--dartrad-drive`)
+## Testing the app with a script (`--dartrad-drive`)
 
-Uma app feita no DartRAD, compilada em depuração (o .exe que o F9 deixa em
-`build\windows\x64\runner\Debug\`) ou em profile, aceita `--dartrad-drive guiao.json`: um guião JSON que
-clica nos componentes pelo nome com toques verdadeiros, escreve nas caixas de texto, espera, verifica
-propriedades (`expect`), escolhe itens de menus, listas e seletores (`menu`, `select`), responde às caixas
-do runtime (`dialog`) e tira capturas. Escreve uma linha por
-passo na saída e em `guiao.log`, e fecha a app com o código 0 (passou), 1 (um passo falhou, com captura) ou
-2 (guião inválido). A build de release não leva este código. Passos, nomes e limites:
-`Docs/ajuda/12-executar-e-compilar.md`.
+An app made in DartRAD, built in debug (the .exe that F9 leaves in
+`build\windows\x64\runner\Debug\`) or in profile, accepts `--dartrad-drive guiao.json`: a JSON script that
+clicks components by name with real taps, types into text boxes, waits, checks
+properties (`expect`), answers the runtime's dialogs (`dialog`) and takes screenshots. It writes one line per
+step to the output and to `guiao.log`, and closes the app with code 0 (passed), 1 (a step failed, with a screenshot) or
+2 (invalid script). The release build does not include this code. Steps, names and limits:
+`Docs/ajuda/en/12-executar-e-compilar.md`.
 
-## Limitações da 1.1
+## Limitations of 1.1
 
-O que a 1.1 ainda não faz, ou faz com um desvio que vale a pena saber. A mesma lista está na Ajuda do IDE
-(Ajuda ▸ Limitações da 1.1), em `Docs/ajuda/limitacoes.md`.
+What 1.1 does not do yet, or does with a difference worth knowing about. The same list is in the IDE's Help
+(Help ▸ 1.1 limitations), in `Docs/ajuda/en/limitacoes.md`.
 
-- **Depuração**: nesta versão só no Windows (o Android e a Web correm com o F9, sem depurador); sem pontos
-  de paragem com condição, sem avaliar expressões e sem ver o valor ao passar o rato.
-- **Componentes com plugins no Windows** (TOpenDialog, TAudioPlayer, TAudioRecorder, TMapView): só compilam
-  com o Modo de programador do Windows ligado, que vem desligado. O IDE avisa e abre as definições, mas não o
-  liga sozinho. Ver "Executar, compilar e publicar".
-- O **Code Insight** conhece os componentes e as rotinas do DartRAD, não toda a biblioteca do Flutter.
-- O **assistente** (LaLa ou Claude) só vê o projeto aberto: não lê outros ficheiros do disco nem a internet.
-- **Não visto num telemóvel**: a 1.0 foi verificada no Windows. O F9 corre nos dispositivos que o Flutter vê
-  e o menu Executar compila APK e Web, mas nenhuma app foi vista a correr num telemóvel verdadeiro.
-- **Moldura dos campos**: o TEdit com FlutterMetrics tem o sublinhado do TextField do Flutter; a moldura à
-  volta dos campos (`OutlineInputBorder`) ainda não se escolhe.
-- **Campos de texto ainda sem as medidas do Material 3**: o TEdit e o TMemo ainda não têm a margem
-  interior, a moldura e a letra de 14 do Material 3; o avatar com ícone do TListTile também ainda não.
-  Um ecrã convertido com estes campos pode ficar com tamanhos um pouco diferentes do original.
-- **Botão de menu na barra sem gaveta, nas molduras da app**: a gaveta do Scaffold (`Drawer`,
-  `NavigationDrawer`) converte-se num TDrawer, que o botão de menu da barra abre. Numa moldura da app com
-  gaveta (um widget da app que embrulha o Scaffold, como um AdminScaffold) o importador põe o botão de menu
-  na barra, mas a gaveta não se converte: o botão não abre nada (o relatório da conversão avisa).
-- **Cor do ícone no TListTile**: o ícone da linha tem a cor do tema; ainda não se muda no componente.
-- **Cartões numa coluna centrada**: cartões dentro de uma coluna centrada ficam 8 px mais estreitos do que
-  no original (por ex. 360 em vez de 368).
-- **Exceções de fidelidade**: alguns ecrãs convertidos pelo importador não ficam iguais ao original (por ex.
-  listas com builders, slivers e animações, que ficam em TWidgetHost: funcionam, mas não se editam no
-  designer). O relatório da conversão lista, em cada ecrã, o que ficou a rever.
-  Fidelidade medida em 173 de 219 ecrãs de projetos de terceiros do banco de testes (passam 152 dos 173); nos
-  outros não foi medida.
-- **`--dartrad-drive`**: só no Windows (e Linux e macOS) e só fora de release; não clica nas caixas do sistema
-  (TOpenDialog) nem nos menus nativos, e as capturas não apanham a moldura da janela.
-- **Seleção por retângulo dentro de um contentor**: é com Ctrl+arrastar. Sem Ctrl, arrastar um contentor solto
-  move-o (num contentor que não se move, como um painel alClient, basta arrastar).
-- **TPopupMenu**: as caixas de texto (TEdit, TMemo) ficam com o menu do sistema (copiar, colar); os subitens
-  abrem no mesmo sítio do menu, não ao lado; o TForm não tem `PopupMenu` (põe-se num painel alClient).
-- **Título da janela** de uma app Windows: só muda enquanto ela corre se o formulário tiver um **TWindowTitle**;
-  no macOS e no Linux o componente não faz nada, e num projeto adotado com um runner próprio pode não
-  encontrar a janela.
-- **TColorDialog**: sem deslizante de transparência (aceita `#AARRGGBB` escrito) e sem cores personalizadas
-  guardadas.
-- **TSegmentedButton**: sem FlutterMetrics, os textos que não cabem passam para duas linhas e a terceira já
-  corta com reticências (com FlutterMetrics transbordam, como no Flutter).
-- **Ficheiros do projeto**: o editor realça só o Dart; "Procurar no projeto" não substitui; eliminar um
-  ficheiro Dart não corrige os `import` dos outros, e mudar-lhe o nome só os corrige com o Code Insight ligado.
-- **TSwitch com texto** (1.0.0; corrigido na 1.0.1): só o interruptor liga e desliga, e tocar no texto do
-  Caption não faz nada. Por isso, o `click` do `--dartrad-drive`, que toca no centro do componente, também não
-  o liga. Na 1.0.0, põe o TSwitch sem Caption e uma TLabel ao lado.
-- **Tema no OnCreate** (1.0.0; corrigido na 1.0.1): `Application.themeMode` (ou `Application.locale`) mudado no
-  OnCreate de um formulário (o principal incluído) só se vê depois da mudança seguinte; no principal, a app
-  abre com o tema do sistema.
-  Na 1.0.0, põe o tema do arranque em Projeto ▸ Opções do projeto ou numa rotina de arranque (Startup). Na
-  1.0.1, a mudança vale logo a seguir ao primeiro desenho.
-- **SnackBar**: a mensagem do `showSnackBar` continua por cima quando se abre ou se fecha um formulário, até
-  acabarem os segundos dela (4 por omissão). É assim no Flutter: as mensagens ficam na app, não no ecrã.
-- **Imagens da internet no designer**: o designer não vai buscar imagens `http…` (TImage, avatar do
-  TListTile, carrossel, miniaturas): no lugar delas fica um espaço reservado com o endereço. Aparecem ao
-  executar. Assim, abrir um projeto de outra pessoa não lhe diz que o abriste.
-- Ajuda e IDE em português e em inglês; outras línguas ficam para depois.
+- **Debugging**: Windows only in this version (Android and the Web run with F9, without the debugger); no
+  conditional breakpoints, no expression evaluation and no value on hover.
+- **Components with plugins on Windows** (TOpenDialog, TAudioPlayer, TAudioRecorder, TMapView): they only
+  build with Windows Developer Mode on, which is off by default. The IDE warns you and opens the settings, but
+  does not turn it on by itself. See "Run, build and publish".
+- **Code Insight** knows the DartRAD components and routines, not the whole Flutter library.
+- The **assistant** (LaLa or Claude) only sees the open project: it does not read other files on the disk or
+  the internet.
+- **Not seen on a phone**: 1.0 was checked on Windows. F9 runs on the devices Flutter can see and the Run
+  menu builds APK and Web, but no app has been seen running on a real phone.
+- **Field borders**: a TEdit with FlutterMetrics has the underline of Flutter's TextField; the border around
+  fields (`OutlineInputBorder`) cannot be chosen yet.
+- **Text fields without Material 3 measurements**: TEdit and TMemo do not have the Material 3 sizes and
+  spacing of Flutter's text fields yet.
+- **Menu button in the bar without a drawer, in app frames**: the Scaffold's drawer (`Drawer`,
+  `NavigationDrawer`) is converted to a TDrawer, which the menu button in the bar opens. In an app frame with a
+  drawer (an app widget that wraps the Scaffold, such as an AdminScaffold) the importer puts the menu button
+  in the bar, but the drawer is not converted: the button opens nothing (the conversion report warns about it).
+- **Icon colour in TListTile**: the row's icon has the theme colour; it cannot be changed on the component
+  yet.
+- **Cards in a centred column**: cards inside a centred column are 8 px narrower than in the original (for
+  example 360 instead of 368).
+- **Fidelity exceptions**: some screens converted by the importer do not look exactly like the original (for
+  example lists with builders, slivers and animations, which stay in a TWidgetHost: they work, but cannot be
+  edited in the designer). The conversion report lists, for each screen, what is left to review.
+  Fidelity measured on 173 of 219 screens from third-party projects in the test bank (152 of the 173 pass);
+  it was not measured on the others.
+- **Conversion report**: with the IDE in English, the report the importer writes (and shows in Messages)
+  is in English; the names, code and paths it quotes stay as they are in the source. The saved report's file
+  name and the folders it mentions (`importacao_anterior/`, `reimportacao/`, `lib/importado/`) keep their
+  Portuguese names.
+- **TSwitch caption**: only the switch itself toggles it; clicking its Caption text does nothing (and a
+  `--dartrad-drive` `click`, which taps the centre of the component, misses the switch). Leave the Caption
+  empty and put a TLabel next to it.
+- **Theme in the main form's OnCreate**: `Application.themeMode` set in the OnCreate of the main form does
+  not apply at start-up: the app opens with the system theme until the theme changes again.
+- **SnackBar over the next form**: a `showSnackBar` message stays visible for its 4 seconds on the form that
+  opens next (as in Flutter).
+- **`--dartrad-drive`**: only on Windows (and Linux and macOS) and only outside release; it does not click
+  system dialogs (TOpenDialog) or native menus, and the screenshots do not include the window frame.
+- **Rectangle selection inside a container**: use Ctrl+drag. Without Ctrl, dragging a free container moves it
+  (in a container that does not move, such as an alClient panel, just drag).
+- **TPopupMenu**: text boxes (TEdit, TMemo) keep the system menu (copy, paste); sub-items open in the same
+  place as the menu, not beside it; TForm has no `PopupMenu` (put it on an alClient panel).
+- **Window title** of a Windows app: it only changes while the app runs if the form has a **TWindowTitle**;
+  on macOS and Linux the component does nothing, and in an adopted project with its own runner it may not
+  find the window.
+- **TColorDialog**: no transparency slider (it accepts a typed `#AARRGGBB`) and no saved custom colours.
+- **TSegmentedButton**: without FlutterMetrics, texts that do not fit wrap to two lines and the third is cut
+  with an ellipsis (with FlutterMetrics they overflow, as in Flutter).
+- **Project files**: the editor only highlights Dart; "Search in project" does not replace; deleting a Dart
+  file does not fix the `import`s in other files, and renaming one only fixes them with Code Insight on.
+- **Internet images in the designer**: the designer does not fetch `http…` images (TImage, TListTile
+  avatar, carousel, thumbnails): a placeholder with the address takes their place. They appear when you
+  run the app. That way, opening someone else's project does not tell them you opened it.
+- Help and IDE in Portuguese and English; other languages will come later.
 
-Abrir outro formulário em código: `import 'form2.dart';` e `TForm2().show();` (ou `await TForm2().showModal()`).
+Opening another form in code: `import 'form2.dart';` and `TForm2().show();` (or `await TForm2().showModal()`).
 
-## Licença
+## License
 
-[MIT](LICENSE), Copyright (c) 2026 VBC SoftSuite. O Flutter, o Dart, os pacotes e os exemplos de terceiros têm as
-suas próprias licenças: ver [NOTICE](NOTICE). Flutter e o logótipo relacionado são marcas da Google LLC;
-o DartRAD IDE não é aprovado pela Google nem tem ligação a ela.
+[MIT](LICENSE), Copyright (c) 2026 VBC SoftSuite. Flutter, Dart, the packages and the third-party examples have
+their own licenses: see [NOTICE](NOTICE). Flutter and the related logo are trademarks of Google LLC. DartRAD IDE
+is not endorsed by or affiliated with Google.

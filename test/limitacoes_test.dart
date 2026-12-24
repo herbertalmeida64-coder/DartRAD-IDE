@@ -46,7 +46,7 @@ bool _has(String text, RegExp rx) => _items(text).any(rx.hasMatch);
 
 /// A secção "## Limitações da 1.1" do README (até à secção seguinte ou ao fim).
 String _readmeSection() {
-  final readme = File('README.md').readAsStringSync().replaceAll('\r\n', '\n');
+  final readme = File('README.pt.md').readAsStringSync().replaceAll('\r\n', '\n');
   final start = readme.indexOf('\n## Limitações da 1.1\n');
   expect(start, greaterThanOrEqualTo(0), reason: 'falta a secção "## Limitações da 1.1" no README');
   final next = readme.indexOf('\n## ', start + 1);
@@ -55,9 +55,9 @@ String _readmeSection() {
 
 void main() {
   test('o README tem a secção "Limitações da 1.1" no lugar da antiga', () {
-    final readme = File('README.md').readAsStringSync();
+    final readme = File('README.pt.md').readAsStringSync();
     expect(readme, isNot(contains('## Limitações conhecidas')));
-    expect(readme.split('\n').take(4).join('\n'), contains('English: [README.en.md](README.en.md)'));
+    expect(readme.split('\n').take(4).join('\n'), contains('English: [README.md](README.md)'));
     final section = _readmeSection();
     expect(RegExp(r'\b0\.[45]\b').hasMatch(section), isFalse, reason: 'ainda fala da 0.4 ou da 0.5');
     expect(section, contains('Docs/ajuda/limitacoes.md'), reason: 'aponta para a página da Ajuda');
@@ -70,7 +70,7 @@ void main() {
       caseSensitive: false,
     );
     final all = RegExp(r'todos os ecr[ãa]s', caseSensitive: false);
-    for (final path in ['README.md', 'Docs/ajuda/limitacoes.md']) {
+    for (final path in ['README.pt.md', 'Docs/ajuda/limitacoes.md']) {
       final text = File(path).readAsStringSync();
       expect(measured.hasMatch(text), isTrue, reason: '$path: falta "fidelidade medida em N de M ecrãs do banco"');
       expect(all.hasMatch(text), isFalse, reason: '$path: diz "todos os ecrãs"');
@@ -105,12 +105,12 @@ void main() {
   // 09/12: o README dizia ainda que mudar o nome de um ficheiro Dart não corrige os import; a Ajuda já dizia
   // que corrige com o Code Insight ligado. Os dois dizem o mesmo, em pt e en.
   test('o README e a Ajuda dizem o mesmo sobre mudar o nome de um ficheiro (corrige com o Code Insight)', () {
-    for (final f in ['README.md', 'Docs/ajuda/limitacoes.md']) {
+    for (final f in ['README.pt.md', 'Docs/ajuda/limitacoes.md']) {
       final t = File(f).readAsStringSync().replaceAll(RegExp(r'\s+'), ' ');
       expect(t, contains('mudar-lhe o nome só os corrige com o Code Insight ligado'), reason: f);
       expect(t, isNot(contains('mudar o nome ou eliminar um ficheiro Dart não corrige')), reason: f);
     }
-    for (final f in ['README.en.md', 'Docs/ajuda/en/limitacoes.md']) {
+    for (final f in ['README.md', 'Docs/ajuda/en/limitacoes.md']) {
       final t = File(f).readAsStringSync().replaceAll(RegExp(r'\s+'), ' ');
       expect(t, contains('renaming one only fixes them with'), reason: f);
     }

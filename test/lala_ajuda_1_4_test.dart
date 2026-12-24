@@ -37,7 +37,7 @@ void main() {
     });
 
     test('o README descreve o LaLa do IDE sem a ponte nem o código de acesso ($lang)', () {
-      final t = _ler(pt ? 'README.md' : 'README.en.md');
+      final t = _ler(pt ? 'README.pt.md' : 'README.md');
       final sec = t.split(pt ? '\n## Assistente\n' : '\n## Assistant\n')[1].split('\n## ').first;
       // (o OpenJarvis é o projeto de origem e fica; «Jarvis» sozinho era o nome antigo do LaLa)
       expect(sec, isNot(matches(RegExp(r'\bJarvis\b'))));
@@ -55,7 +55,7 @@ void main() {
       final partes = pt
           ? ['1.3.0', 'a pasta inteira', 'copia-a', 'da 1.0.2 à 1.3.0', 'pelo nome', r'acervo\flutter-dart', 'por inteiro', 'Não guardes ficheiros teus', 'Microsoft Store', 'antes de atualizar ou de desinstalar']
           : ['1.3.0', 'the whole folder', 'copy it', 'from 1.0.2 to 1.3.0', 'by name', r'acervo\flutter-dart', 'as a whole', 'Do not keep files of yours', 'Microsoft Store', 'before you update or uninstall'];
-      for (final f in ['$dir/faq.md', pt ? 'README.md' : 'README.en.md']) {
+      for (final f in ['$dir/faq.md', pt ? 'README.pt.md' : 'README.md']) {
         final t = _ler(f).replaceAll(RegExp(r'\s+'), ' ');
         for (final parte in partes) {
           expect(t, contains(parte), reason: '$f: $parte');
@@ -123,13 +123,13 @@ void main() {
     final ajuda = Directory('Docs/ajuda').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.md'));
     // Ficam os exemplos: C:\Users\... e a conta inventada das capturas, C:\Users\utilizador.
     final pessoal = RegExp(r'C:[\\/]Users[\\/](?!\.\.\.|utilizador\b)|C:[\\/]Projetos', caseSensitive: false);
-    for (final f in [File('README.md'), File('README.en.md'), ...ajuda]) {
+    for (final f in [File('README.pt.md'), File('README.md'), ...ajuda]) {
       expect(pessoal.allMatches(_ler(f.path)).map((m) => m[0]), isEmpty, reason: f.path);
     }
   });
 
   test('a secção do instalador dos README diz a pasta e o nome do setup de hoje', () {
-    for (final f in ['README.md', 'README.en.md']) {
+    for (final f in ['README.pt.md', 'README.md']) {
       final t = _ler(f);
       for (final certo in ['compilar_setup.ps1', 'DartRAD_IDE_', r'C:\VBC SoftSuite\DartRAD IDE', 'SHA-256']) {
         expect(t, contains(certo), reason: '$f: $certo');

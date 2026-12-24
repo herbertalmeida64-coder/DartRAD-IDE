@@ -78,6 +78,7 @@ void main() {
       ...Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart')),
       ...Directory('Docs/ajuda').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.md')),
       File('README.md'),
+      File('README.pt.md'),
     ];
     // O texto da licença do runtime (LICENSE-RUNTIME.txt, que o IDE escreve nos projetos) tem de nomear
     // o titular: é um documento legal, não um ecrã.
