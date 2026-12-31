@@ -155,6 +155,8 @@ Future<void> main(List<String> args) async {
   // Um guião (--dartrad-drive, fora de release) usa a pasta de definições que o guiao_ide.dart lhe dá:
   // os projetos de confiança e os recentes do utilizador não mudam.
   applyDriveSettingsDir(drive: opts.drive, env: Platform.environment);
+  // A build portátil guarda as definições ao lado do seu .exe (só nela; ver installer/portatil).
+  applyPortatilSettingsDir(portatil: kBuildPortatil, env: Platform.environment);
   final settings = StudioSettings.load();
   // Os temporários das definições que uma gravação a meio deixou (de instâncias que já fecharam): nunca os
   // de outra instância viva, e sem esperar nem falhar o arranque.

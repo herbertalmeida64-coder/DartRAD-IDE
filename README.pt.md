@@ -26,6 +26,20 @@ flutter run -d windows
 O instalador faz-se com o Inno Setup 6, a partir da pasta `installer/` (ver "Estrutura do código do IDE").
 O setup completo junta também o LaLa e as bibliotecas dele, que não fazem parte deste repositório.
 
+### Versão portátil
+
+Um só `.exe` que abre o IDE sem o instalar (corre antes `flutter pub get` uma vez: a compilação não usa a rede):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File installer\compilar_pasta_neutra.ps1 -Portatil -Destino C:\build\dartrad-portatil
+powershell -ExecutionPolicy Bypass -File installer\compilar_portatil.ps1
+```
+
+- As definições ficam na pasta `DartRAD-Portatil-Dados`, ao lado do `.exe`. Não se atualiza sozinho.
+- Para executar as apps (F9), esse computador continua a precisar do Flutter e das ferramentas C++.
+- Guarda o `.exe` numa pasta só dele, e não uses uma cópia portátil (nem a pasta das definições) que venha de
+  alguém em quem não confias.
+
 ## Abrir
 
 Depois de `flutter build windows`:

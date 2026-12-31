@@ -26,6 +26,8 @@ param(
     [switch]$SemBiblioteca,
     # A build da Microsoft Store (compilar_setup.ps1 -Loja): só o exe, para o compilar_msix.ps1.
     [switch]$Loja,
+    # A build portátil (compilar_setup.ps1 -Portatil): só o exe, para o compilar_portatil.ps1.
+    [switch]$Portatil,
     [string[]]$Definir = @(),
     [ValidatePattern('^[A-Za-z0-9._-]*$')] [string]$Sufixo = '',
     [string]$Flutter = (Join-Path $env:USERPROFILE 'flutter\bin'),
@@ -65,7 +67,7 @@ if (-not $Registos -and -not $Teste -and -not $SoProcurar) {
     $mv = [regex]::Match($pub, '(?m)^version:\s*([0-9]+\.[0-9]+\.[0-9]+)(?:\+([0-9]+))?')
     if (-not $mv.Success) { Falha "Não encontrei a linha 'version:' em pubspec.yaml." }
     $vb = $mv.Groups[1].Value + '+' + $(if ($mv.Groups[2].Success) { $mv.Groups[2].Value } else { '0' })
-    $tipo = if ($Loja) { 'loja' } else { 'setup' }
+    $tipo = if ($Loja) { 'loja' } elseif ($Portatil) { 'portatil' } else { 'setup' }
     try { $Registos = Get-PastaRegistos -Raiz $raiz -Nome "$vb\$(Get-Date -Format 'yyyyMMdd-HHmmss')-$tipo" }
     catch { Falha "Sem sítio para o registo do build: $($_.Exception.Message)" }
 }
@@ -184,6 +186,7 @@ if (-not $SoProcurar) {
     if ($SemClean) { $argsSetup += '-SemClean' }
     if ($SemBiblioteca) { $argsSetup += '-SemBiblioteca' }
     if ($Loja) { $argsSetup += '-Loja' }
+    if ($Portatil) { $argsSetup += '-Portatil' }
     if ($Sufixo) { $argsSetup += @('-Sufixo', $Sufixo) }
     if ($Definir.Count) { $argsSetup += @('-Definir', ($Definir -join ',')) }
     if ($Registos) {
@@ -211,7 +214,7 @@ if (-not $SoProcurar) {
     # Com -Loja não há setup Inno (nem installer\Output): só o exe, para o compilar_msix.ps1.
     $outNeutra = Join-Path $Destino 'installer\Output'
     $setups = if (Test-Path -LiteralPath $outNeutra) { @(Get-ChildItem -LiteralPath $outNeutra -Filter '*_setup.exe') } else { @() }
-    if (-not $Loja -and $setups.Count -eq 0) { Falha "O compilar_setup.ps1 não deixou nenhum *_setup.exe em $outNeutra." }
+    if (-not $Loja -and -not $Portatil -and $setups.Count -eq 0) { Falha "O compilar_setup.ps1 não deixou nenhum *_setup.exe em $outNeutra." }
     foreach ($s in $setups) {
         $alvo = Join-Path $saida $s.Name
         Copy-Item -LiteralPath $s.FullName -Destination $alvo -Force
@@ -236,6 +239,15 @@ if (-not $SoProcurar) {
         $hExe = (Get-FileHash -LiteralPath (Join-Path $release 'dartrad_studio.exe')).Hash.ToLower()
         [IO.File]::AppendAllLines((Join-Path $Registos 'registo.txt'), [string[]]@("commit=$commit", "loja_exe_sha256=$hExe"), (New-Object Text.UTF8Encoding $false))
         Write-Host "  lista da loja: $n ficheiros; registo em $Registos (dá -Registos $Registos ao compilar_msix.ps1)"
+    }
+    if ($Portatil -and $Registos) {
+        # Como na loja: a lista da Release, o HEAD e o SHA-256 do exe; o compilar_portatil.ps1 junta o do .exe único.
+        try {
+            $n = Save-ListaEntrada -Pasta $release -Csv (Join-Path $Registos 'lista-portatil.csv')
+        } catch { Falha "A lista da portátil falhou: $($_.Exception.Message)" }
+        $hExe = (Get-FileHash -LiteralPath (Join-Path $release 'dartrad_studio.exe')).Hash.ToLower()
+        [IO.File]::AppendAllLines((Join-Path $Registos 'registo.txt'), [string[]]@("commit=$commit", "portatil_ide_sha256=$hExe"), (New-Object Text.UTF8Encoding $false))
+        Write-Host "  lista da portátil: $n ficheiros; registo em $Registos (dá -Registos $Registos ao compilar_portatil.ps1)"
     }
     $sim = Join-Path $Destino 'installer\Simbolos'
     if (Test-Path -LiteralPath $sim) {

@@ -539,6 +539,21 @@ bool applyDriveSettingsDir({required String? drive, required Map<String, String>
   return true;
 }
 
+/// Na build portátil ([portatil], o kBuildPortatil), usa para as definições a pasta da variável
+/// DARTRAD_PORTATIL_DADOS, que o arrancador (installer/portatil/Arrancador.cs) põe ao lado do seu .exe. Sem a
+/// variável, com um caminho relativo ou se a pasta não se pode criar, fica a do utilizador. Devolve se mudou.
+bool applyPortatilSettingsDir({required bool portatil, required Map<String, String> env}) {
+  final dir = env['DARTRAD_PORTATIL_DADOS'];
+  if (!portatil || dir == null || !p.isAbsolute(dir)) return false;
+  try {
+    Directory(dir).createSync(recursive: true);
+  } on FileSystemException {
+    return false;
+  }
+  useDartradDataDir(dir);
+  return true;
+}
+
 /// Junta as definições desta instância ([mine]) com as do disco ([disk]), gravadas por outra instância do IDE
 /// depois de esta as ler ([seen], o que ela leu ou gravou da última vez):
 /// - a confiança (gitTrusted) é a união: só cresce;

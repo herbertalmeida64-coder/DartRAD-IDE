@@ -35,6 +35,8 @@ param(
     [switch]$SemCompilarExe,
     # A build da Microsoft Store: o exe com DARTRAD_LOJA=true e a marca dartrad_loja.json, sem setup Inno.
     [switch]$Loja,
+    # A build portátil: o exe com DARTRAD_PORTATIL=true e a marca dartrad_portatil.json, sem setup Inno e sem rede.
+    [switch]$Portatil,
     [string[]]$Definir = @(),
     [ValidatePattern('^[A-Za-z0-9._-]*$')] [string]$Sufixo = '',
     [string]$Flutter = (Join-Path $env:USERPROFILE 'flutter\bin'),
@@ -176,6 +178,7 @@ Write-Host "  Flutter, Inno Setup, LaLa, acervo, ícone e BOM do .iss: está tud
 
 # ---------------------------------------------------------------- 3. O exe do IDE
 if ($Loja -and $SemCompilarExe) { Falha '-Loja precisa de compilar o exe: sem -SemCompilarExe.' }
+if ($Portatil -and ($Loja -or $SemCompilarExe)) { Falha '-Portatil não se junta a -Loja nem a -SemCompilarExe.' }
 $release = Join-Path $raiz 'build\windows\x64\runner\Release'
 $exe = Join-Path $release 'dartrad_studio.exe'
 $env:Path = "$Flutter;$env:Path"
@@ -189,7 +192,9 @@ try {
             $codigo = Correr $flutterBat @('clean') 15
             if ($codigo -ne 0) { Falha "O 'flutter clean' falhou (código $codigo). Há algum dartrad_studio.exe aberto a partir de build\?" }
         }
-        $codigo = Correr $flutterBat @('pub', 'get') 20
+        $argsPub = @('pub', 'get')
+        if ($Portatil) { $argsPub += '--offline' }
+        $codigo = Correr $flutterBat $argsPub 20
         if ($codigo -ne 0) { Falha "O 'flutter pub get' falhou (código $codigo)." }
         # Ofuscado: os nomes das classes e funções do IDE deixam de ir legíveis no app.so. Os símbolos
         # ficam fora do setup (o .iss empacota a pasta Release inteira) e nunca se publicam.
@@ -197,6 +202,7 @@ try {
         $argsBuild = @('build', 'windows', '--release', '--obfuscate', "--split-debug-info=$simbolos")
         # -Loja: sem a procura de atualizações própria (lib/core/loja.dart); a build normal fica igual.
         if ($Loja) { $argsBuild += '--dart-define=DARTRAD_LOJA=true' }
+        if ($Portatil) { $argsBuild += @('--no-pub', '--dart-define=DARTRAD_PORTATIL=true') }
         $codigo = Correr $flutterBat $argsBuild 60
         if ($codigo -ne 0) { Falha "O 'flutter build windows --release --obfuscate' falhou (código $codigo)." }
         Write-Host "  símbolos (não publicar): $simbolos"
@@ -247,6 +253,18 @@ if ($Loja) {
     [IO.File]::WriteAllText($marcaLoja, "{ `"loja`": true, `"sha256_exe`": `"$hExe`" }", (New-Object Text.UTF8Encoding $false))
     Write-Host ''
     Write-Host "FEITO: build da Store (DARTRAD_LOJA) em $release, sem setup Inno; marca $marcaLoja" -ForegroundColor Green
+    Stop-CorridaTemp
+    exit 0
+}
+
+# A marca da build portátil, igual à da Store: o compilar_portatil.ps1 exige-a.
+$marcaPortatil = Join-Path (Split-Path -Parent $release) 'dartrad_portatil.json'
+if (Test-Path -LiteralPath $marcaPortatil) { Remove-Item -LiteralPath $marcaPortatil -Force }
+if ($Portatil) {
+    $hExe = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLower()
+    [IO.File]::WriteAllText($marcaPortatil, "{ `"portatil`": true, `"sha256_exe`": `"$hExe`" }", (New-Object Text.UTF8Encoding $false))
+    Write-Host ''
+    Write-Host "FEITO: build portátil (DARTRAD_PORTATIL) em $release, sem setup Inno; marca $marcaPortatil" -ForegroundColor Green
     Stop-CorridaTemp
     exit 0
 }
